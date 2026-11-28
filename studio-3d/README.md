@@ -70,6 +70,8 @@ Sur le plateau :
 - pluie en traits, sol mouillé et brillant, neige, nappes de brume, poussière en suspension ;
 - éclairage « trois points » qui suit chaque plan : lumière principale de trois quarts et contre-jour qui détache la silhouette.
 
+Personnages en style cartoon : ombrage en aplats (toon shading), contours encrés, grosse tête, grands yeux avec iris et reflets, joues roses, mèche, couettes, mains arrondies et grosses chaussures.
+
 Mise en scène :
 - **visages** : sourcils et bouche expressifs selon l'émotion, reflets dans les yeux, synchronisation labiale calée sur les lettres de la réplique ;
 - **écoute** : l'interlocuteur réagit (hochements, expression en écho) et les longues répliques sont coupées par un plan de réaction ;
@@ -86,7 +88,7 @@ Mise en scène :
 ## Limites actuelles
 
 - La voix de synthèse utilise l'API du navigateur : elle sert à l'aperçu, mais elle n'est **pas** enregistrée dans la vidéo exportée, qui est muette.
-- Les personnages sont des mannequins stylisés générés par le code, sans import de modèles 3D.
+- Les personnages sont des figurines cartoon générées par le code, sans import de modèles 3D.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.
 - Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images. La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
 - La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.

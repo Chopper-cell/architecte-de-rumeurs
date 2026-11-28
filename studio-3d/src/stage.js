@@ -31,6 +31,9 @@
   // Bruit pseudo-aléatoire déterministe (pour les éclairs et la bouche).
   function bruit(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
 
+  // Hauteur de repos des sourcils dans le repère de la tête.
+  const BASE_SOURCIL = 0.178;
+
   const PEAUX = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#a0673f'];
   const CHEVEUX = ['#2b1b10', '#5a3825', '#a55728', '#1c1c1c', '#d6b370', '#7a7a7a'];
   const TENUES = ['#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085', '#7f8c8d'];
@@ -559,79 +562,145 @@
 
     // ---------- Personnages articulés ----------
 
+    // ---------- Style cartoon ----------
+
+    // Ombrage en aplats : paliers de lumière au lieu d'un dégradé continu.
+    // Three.js lit ce dégradé avec (N·L)·0,5 + 0,5 : la moitié gauche correspond aux faces
+    // tournées à l'opposé de la lumière, qui doivent rester dans l'ombre (sinon le contre-jour
+    // éclairerait aussi le visage).
+    const paliersToon = (() => {
+      const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255, 0, 0, 0, 255, 120, 120, 120, 255, 215, 215, 215, 255]), 4, 1, THREE.RGBAFormat);
+      t.minFilter = t.magFilter = THREE.NearestFilter;
+      t.generateMipmaps = false;
+      t.needsUpdate = true;
+      return t;
+    })();
+    const cacheToon = new Map();
+    function toon(couleur) {
+      if (!cacheToon.has(couleur)) cacheToon.set(couleur, new THREE.MeshToonMaterial({ color: couleur, gradientMap: paliersToon }));
+      return cacheToon.get(couleur);
+    }
+
+    // Contour encré : coque inversée gonflée le long des normales (épaisseur constante, en mètres).
+    const materiauContour = new THREE.ShaderMaterial({
+      uniforms: { epaisseur: { value: 0.011 }, couleur: { value: new THREE.Color('#1d1424') } },
+      vertexShader: `uniform float epaisseur;
+        void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normalize(normal) * epaisseur, 1.0); }`,
+      fragmentShader: `uniform vec3 couleur; void main() { gl_FragColor = vec4(couleur, 1.0); }`,
+      side: THREE.BackSide
+    });
+
+    function encrer(racine) {
+      const meshes = [];
+      racine.traverse(o => { if (o.isMesh && o.userData.contour !== false) meshes.push(o); });
+      for (const m of meshes) {
+        const c = new THREE.Mesh(m.geometry, materiauContour);
+        c.userData.contour = false;
+        m.add(c);
+      }
+    }
+
     function creerPersonnage(def) {
       const peau = def.peau || PEAUX[Math.floor(hash(def.id + 'p') * PEAUX.length)];
       const cheveux = def.cheveux || CHEVEUX[Math.floor(hash(def.id + 'c') * CHEVEUX.length)];
       const tenue = def.couleur || TENUES[Math.floor(hash(def.id + 't') * TENUES.length)];
       const pantalon = new THREE.Color(tenue).multiplyScalar(0.35).getStyle();
+      const chaussures = new THREE.Color(tenue).multiplyScalar(0.2).lerp(new THREE.Color('#2a1f1a'), 0.6).getStyle();
       const femme = hash(def.id + 'g') > 0.5;
 
       const racineP = new THREE.Group();
       const echelle = (def.taille || 1.7) / 1.75;
       racineP.scale.setScalar(echelle);
 
-      const capsule = (r, l, couleur) => {
-        const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 12), mat(couleur, 0.8));
+      const forme = (geo, couleur) => {
+        const m = new THREE.Mesh(geo, toon(couleur));
         m.castShadow = true; m.receiveShadow = true;
         return m;
       };
+      const capsule = (r, l, couleur) => forme(new THREE.CapsuleGeometry(r, l, 6, 14), couleur);
+      const boule = (r, couleur, segments = 20) => forme(new THREE.SphereGeometry(r, segments, Math.round(segments * 0.75)), couleur);
+      const detail = (m) => { m.userData.contour = false; m.castShadow = false; return m; };
       const articulation = (parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 
       const bassin = articulation(racineP, 0, 0.95, 0);
       const hanches = capsule(0.17, 0.12, pantalon); hanches.rotation.z = Math.PI / 2; bassin.add(hanches);
 
+      // Buste en poire : plus large en bas, épaules arrondies.
       const buste = articulation(bassin, 0, 0.05, 0);
-      const torse = capsule(0.2, 0.34, tenue); torse.position.y = 0.3; torse.scale.set(1.15, 1, 0.75); buste.add(torse);
+      const torse = capsule(0.21, 0.3, tenue); torse.position.y = 0.28; torse.scale.set(1.2, 1, 0.85); buste.add(torse);
+      const col = detail(capsule(0.09, 0.02, tenue)); col.position.y = 0.55; buste.add(col);
 
+      // Tête agrandie : toutes les proportions du visage suivent l'échelle du groupe.
       const cou = articulation(buste, 0, 0.58, 0);
       const tete = articulation(cou, 0, 0.05, 0);
-      const crane = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 18), mat(peau, 0.6));
-      crane.position.y = 0.1; crane.scale.set(1, 1.12, 1.02); crane.castShadow = true; tete.add(crane);
-      const chevelure = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(cheveux, 0.9));
+      tete.scale.setScalar(1.35);
+      const crane = boule(0.145, peau, 28); crane.position.y = 0.1; crane.scale.set(1.04, 1.02, 1); tete.add(crane);
+      const chevelure = forme(new THREE.SphereGeometry(0.157, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), cheveux);
       // Chevelure basculée vers l'arrière : le front dégagé laisse voir les sourcils.
-      chevelure.position.set(0, 0.12, -0.02); chevelure.rotation.x = -0.42; chevelure.scale.set(1.04, 1.12, 1.06); chevelure.castShadow = true; tete.add(chevelure);
+      chevelure.position.set(0, 0.115, -0.02); chevelure.rotation.x = -0.5; chevelure.scale.set(1.05, 1.08, 1.06); tete.add(chevelure);
+      // Mèche rebelle sur le dessus.
+      const meche = forme(new THREE.ConeGeometry(0.035, 0.09, 10), cheveux);
+      meche.position.set(0.02, 0.27, 0.0); meche.rotation.set(-0.5, 0, -0.4); tete.add(meche);
       if (femme) {
-        const longs = capsule(0.12, 0.18, cheveux); longs.position.set(0, 0.02, -0.07); longs.scale.set(1.25, 1, 0.7); tete.add(longs);
+        // Couettes de part et d'autre.
+        for (const c of [-1, 1]) {
+          const couette = boule(0.06, cheveux, 16); couette.position.set(c * 0.16, 0.08, -0.05); couette.scale.set(0.9, 1.3, 0.9); tete.add(couette);
+        }
       }
-      const oeilMat = mat('#1a1a1a', 0.3);
+      const oreilles = [-1, 1].map(c => { const o = boule(0.035, peau, 12); o.position.set(c * 0.148, 0.09, 0); o.scale.set(0.5, 1, 0.8); tete.add(o); return o; });
+
+      // Grands yeux : blanc, iris coloré, pupille et deux reflets.
       const yeux = [];
-      for (const s of [-1, 1]) {
-        const o = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), oeilMat);
-        o.position.set(s * 0.05, 0.13, 0.135); tete.add(o); yeux.push(o);
-        // Reflet spéculaire dans l'œil : il donne vie au regard en gros plan.
-        const reflet = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 6, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
-        reflet.position.set(0.007, 0.008, 0.018); o.add(reflet);
+      const iris = new THREE.Color(cheveux).lerp(new THREE.Color('#3a6ea5'), 0.5).getStyle();
+      for (const c of [-1, 1]) {
+        const blanc = boule(0.038, '#d9d4ca', 18); blanc.position.set(c * 0.054, 0.12, 0.112); blanc.scale.set(0.9, 1.1, 0.7); tete.add(blanc); yeux.push(blanc);
+        const disque = detail(new THREE.Mesh(new THREE.SphereGeometry(0.025, 14, 10), toon(iris)));
+        disque.position.set(0, 0, 0.028); disque.scale.set(1, 1, 0.5); blanc.add(disque);
+        const pupille = detail(new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 8), new THREE.MeshBasicMaterial({ color: '#0d0a12' })));
+        pupille.position.set(0, 0, 0.01); disque.add(pupille);
+        for (const [x, y, r] of [[0.009, 0.01, 0.006], [-0.006, -0.008, 0.003]]) {
+          const reflet = detail(new THREE.Mesh(new THREE.SphereGeometry(r, 6, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' })));
+          reflet.position.set(x, y, 0.016); disque.add(reflet);
+        }
       }
       const sourcils = [];
-      for (const s of [-1, 1]) {
-        const b = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.013, 0.014), mat(cheveux, 0.9));
-        b.position.set(s * 0.052, 0.162, 0.134); b.userData.cote = s; tete.add(b); sourcils.push(b);
+      for (const c of [-1, 1]) {
+        const b = detail(capsule(0.009, 0.045, cheveux)); b.rotation.z = Math.PI / 2;
+        const g = new THREE.Group(); g.position.set(c * 0.054, BASE_SOURCIL, 0.13); g.userData.cote = c; g.add(b); tete.add(g); sourcils.push(g);
       }
-      const bouche = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), mat('#5a1f1f', 0.5));
-      bouche.position.set(0, 0.04, 0.138); bouche.scale.set(1, 0.25, 0.4); tete.add(bouche);
-      const nez = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), mat(peau, 0.6));
-      nez.position.set(0, 0.09, 0.15); tete.add(nez);
+      const bouche = detail(new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), new THREE.MeshBasicMaterial({ color: '#4a1420' })));
+      bouche.position.set(0, 0.035, 0.135); bouche.scale.set(1, 0.25, 0.4); tete.add(bouche);
+      const nez = boule(0.02, peau, 10); nez.position.set(0, 0.075, 0.145); nez.scale.set(1.1, 0.9, 1); tete.add(nez);
+      // Joues roses.
+      for (const c of [-1, 1]) {
+        const joue = detail(new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 8),
+          new THREE.MeshBasicMaterial({ color: '#ff7f8a', transparent: true, opacity: 0.45, depthWrite: false })));
+        joue.position.set(c * 0.088, 0.065, 0.118); joue.scale.set(1, 0.6, 0.35); tete.add(joue);
+      }
 
       function bras(cote) {
-        const epaule = articulation(buste, cote * 0.27, 0.52, 0);
-        const haut = capsule(0.06, 0.22, tenue); haut.position.y = -0.15; epaule.add(haut);
-        const coude = articulation(epaule, 0, -0.31, 0);
-        const avant = capsule(0.05, 0.2, peau); avant.position.y = -0.13; coude.add(avant);
-        const main = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), mat(peau, 0.6));
-        main.position.y = -0.29; main.castShadow = true; coude.add(main);
+        const epaule = articulation(buste, cote * 0.27, 0.5, 0);
+        const haut = capsule(0.065, 0.2, tenue); haut.position.y = -0.14; epaule.add(haut);
+        const coude = articulation(epaule, 0, -0.3, 0);
+        const avant = capsule(0.055, 0.18, peau); avant.position.y = -0.12; coude.add(avant);
+        // Main « moufle » arrondie avec un pouce.
+        const main = boule(0.075, peau, 16); main.position.y = -0.29; main.scale.set(0.9, 1, 0.8); coude.add(main);
+        const pouce = boule(0.028, peau, 10); pouce.position.set(-cote * 0.05, -0.26, 0.04); coude.add(pouce);
         return { epaule, coude };
       }
       function jambe(cote) {
         const hanche = articulation(bassin, cote * 0.1, -0.04, 0);
-        const cuisse = capsule(0.08, 0.3, pantalon); cuisse.position.y = -0.22; hanche.add(cuisse);
+        const cuisse = capsule(0.085, 0.28, pantalon); cuisse.position.y = -0.22; hanche.add(cuisse);
         const genou = articulation(hanche, 0, -0.45, 0);
-        const tibia = capsule(0.065, 0.3, pantalon); tibia.position.y = -0.2; genou.add(tibia);
-        const pied = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.07, 0.24), mat('#2a2522', 0.7));
-        pied.position.set(0, -0.44, 0.05); pied.castShadow = true; genou.add(pied);
+        const tibia = capsule(0.07, 0.28, pantalon); tibia.position.y = -0.2; genou.add(tibia);
+        // Grosse chaussure arrondie.
+        const pied = capsule(0.065, 0.16, chaussures); pied.rotation.x = Math.PI / 2; pied.position.set(0, -0.44, 0.07); pied.scale.set(1.15, 1, 0.85);
+        genou.add(pied);
         return { hanche, genou };
       }
       const brasG = bras(1), brasD = bras(-1); // gauche du personnage = +x (il regarde vers +z)
       const jambeG = jambe(1), jambeD = jambe(-1);
+      encrer(racineP);
 
       // Tabouret de secours quand un personnage s'assoit sans siège dans le décor.
       const tabouret = new THREE.Group();
@@ -644,7 +713,7 @@
       scene3d.add(groupe);
 
       return {
-        def, groupe, racine: racineP, echelle, bassin, buste, cou, tete, bouche, yeux, sourcils, brasG, brasD, jambeG, jambeD, tabouret,
+        def, groupe, racine: racineP, echelle, bassin, buste, cou, tete, bouche, yeux, sourcils, oreilles, brasG, brasD, jambeG, jambeD, tabouret,
         orientation: 0, phaseMarche: 0
       };
     }
@@ -655,7 +724,7 @@
       r.bassin.position.set(0, 0.95, 0);
       r.bouche.scale.set(1, 0.25, 0.4);
       r.yeux.forEach(o => o.scale.set(1, 1, 1));
-      r.sourcils.forEach(b => { b.rotation.set(0, 0, 0); b.position.y = 0.162; });
+      r.sourcils.forEach(b => { b.rotation.set(0, 0, 0); b.position.y = BASE_SOURCIL; });
     }
 
     // Expressions du visage : sourcils et forme de la bouche selon l'émotion.
@@ -677,7 +746,7 @@
       for (const b of r.sourcils) {
         const s = b.userData.cote;
         b.rotation.z = lerp(b.rotation.z, s * e.rot, w);
-        b.position.y = lerp(b.position.y, 0.162 + e.haut + (e.unSeul && s > 0 ? e.unSeul : 0), w);
+        b.position.y = lerp(b.position.y, BASE_SOURCIL + e.haut + (e.unSeul && s > 0 ? e.unSeul : 0), w);
       }
       r.bouche.scale.x = lerp(r.bouche.scale.x, e.bouche[0], w);
       r.bouche.userData.ouverture = lerp(1, e.bouche[1], w);
