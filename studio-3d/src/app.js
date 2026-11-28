@@ -86,6 +86,11 @@
     function afficherMessages(scenario) {
       const s = plan.scenes.length, d = plan.temps.filter(b => b.type === 'dialogue').length;
       const items = [`<li class="ok">${s} scène${s > 1 ? 's' : ''}, ${plan.personnages.length} personnage${plan.personnages.length > 1 ? 's' : ''}, ${d} réplique${d > 1 ? 's' : ''}, ${plan.temps.length} plans — durée ${formaterTemps(plan.duree)}.</li>`];
+      // Règle absolue du studio : chaque personnage est contrôlé par la bible graphique.
+      const controles = plateau.conformite();
+      const valides = controles.filter(c => c.rapport.conforme && c.audit.ratio === 1).length;
+      items.push(`<li class="${valides === controles.length ? 'ok' : 'erreur'}">Bible graphique : ${valides}/${controles.length} personnage${controles.length > 1 ? 's' : ''} conforme${valides > 1 ? 's' : ''}, cartoon intégral (${controles.map(c => `${echapper(c.nom)} ${Math.round(c.audit.ratio * 100)} %`).join(', ')}).</li>`);
+      for (const c of controles) for (const x of c.rapport.corrections) items.push(`<li class="alerte">${echapper(c.nom)} : ${echapper(x)}.</li>`);
       for (const a of plan.avertissements) items.push(`<li class="alerte">${echapper(a)}</li>`);
       messages.innerHTML = items.join('');
     }
@@ -291,6 +296,43 @@
     $('#export-video').addEventListener('click', exporterVideo);
     $('#export-image').addEventListener('click', exporterImage);
     $('#export-plan').addEventListener('click', exporterPlan);
+
+    // ---------- Atelier : planches de validation des personnages ----------
+    const dialogue = $('#atelier');
+    const choixPersonnage = $('#atelier-personnage');
+    const toileAtelier = $('#atelier-canvas');
+    let atelier = null;
+
+    function dessinerPlanche() {
+      const p = plan && plan.personnages.find(x => x.id === choixPersonnage.value);
+      if (!p) return;
+      $('#atelier-etat').textContent = 'Rendu de la planche…';
+      // Laisse le navigateur afficher le message avant le rendu (quelques centaines de ms).
+      setTimeout(() => {
+        try {
+          atelier = atelier || racine.Atelier.creerAtelier(racine.THREE);
+          const r = atelier.rendrePlanche(p, toileAtelier);
+          $('#atelier-etat').textContent = r.conforme
+            ? `${p.nom} : conforme à la bible graphique, ${Math.round(r.audit.ratio * 100)} % cartoon.`
+            : `${p.nom} : non conforme, voir la planche.`;
+        } catch (e) {
+          $('#atelier-etat').textContent = 'Impossible de rendre la planche : ' + e.message;
+        }
+      }, 30);
+    }
+
+    $('#ouvrir-atelier').addEventListener('click', () => {
+      if (!plan || !plan.personnages.length) { etatExport.textContent = 'Aucun personnage dans le scénario.'; return; }
+      arreter();
+      choixPersonnage.innerHTML = plan.personnages.map(p => `<option value="${echapper(p.id)}">${echapper(p.nom)}</option>`).join('');
+      dialogue.showModal();
+      dessinerPlanche();
+    });
+    choixPersonnage.addEventListener('change', dessinerPlanche);
+    $('#atelier-fermer').addEventListener('click', () => dialogue.close());
+    $('#atelier-png').addEventListener('click', () => {
+      toileAtelier.toBlob(b => telecharger(nomFichier('planche-' + choixPersonnage.value, 'png'), b), 'image/png');
+    });
     editeur.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); arreter(); t = 0; generer(); jouer(); }
     });

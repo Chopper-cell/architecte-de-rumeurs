@@ -207,6 +207,21 @@
     body.export-en-cours button:not(#lecture), body.export-en-cours input, body.export-en-cours select,
     body.export-en-cours textarea { pointer-events: none; opacity: 0.5; }
 
+    dialog#atelier {
+      width: min(1400px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      background: var(--panneau);
+      color: var(--encre);
+      border: 1px solid var(--bordure);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    dialog#atelier::backdrop { background: rgba(0, 0, 0, 0.7); }
+    .atelier-entete { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .atelier-entete h2 { margin: 0 auto 0 0; }
+    #atelier-canvas { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 8px; }
+    #atelier-etat { margin: 8px 0 0; color: var(--encre-douce); font-size: 0.9rem; min-height: 1.2em; }
+
     @media (max-width: 1000px) {
       main { grid-template-columns: 1fr; padding: 16px; }
       .grille-bas { grid-template-columns: 1fr; }
@@ -250,7 +265,10 @@
           <summary>Syntaxe du scénario</summary>
           <ul>
             <li><code>TITRE: Mon film</code></li>
-            <li><code>PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | peau=#8d5524 | voix=aigue</code></li>
+            <li><code>PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | voix=aigue | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe</code>
+              — âges : enfant, ado, adulte, senior ; silhouettes : equilibree, fine, ronde, costaud, grande ; coiffures : courte, herissee,
+              couettes, chignon, longue, frange, bouclee, chauve ; accessoires : lunettes, chapeau, casquette, echarpe, tablier, cravate, noeud.
+              Tous les personnages sont en cartoon et contrôlés par la bible graphique.</li>
             <li>En-tête de scène : <code>SCÈNE 2 — INT. CAFÉ — NUIT</code> ou <code>EXT. RUE - JOUR</code>.
               Le lieu choisit le décor (place, rue, forêt, salon, café, bureau) ; INT/EXT et le moment choisissent l'éclairage.</li>
             <li>Dialogue : <code>ALICE: (en colère) Texte de la réplique</code> — l'indication entre parenthèses règle l'émotion
@@ -301,6 +319,7 @@
           <button type="button" id="export-video" class="principal">Exporter la vidéo (WebM)</button>
           <button type="button" id="export-image">Capture PNG</button>
           <button type="button" id="export-plan">Plan de tournage (JSON)</button>
+          <button type="button" id="ouvrir-atelier">Planches personnages</button>
         </div>
         <p id="etat-export" role="status"></p>
       </div>
@@ -326,13 +345,27 @@
     </section>
   </main>
 
+  <dialog id="atelier" aria-labelledby="titre-atelier">
+    <div class="atelier-entete">
+      <h2 id="titre-atelier">Planches de validation — character design</h2>
+      <label>Personnage <select id="atelier-personnage"></select></label>
+      <button type="button" id="atelier-png">Télécharger la planche (PNG)</button>
+      <button type="button" id="atelier-fermer" class="principal">Fermer</button>
+    </div>
+    <p id="atelier-etat" role="status"></p>
+    <canvas id="atelier-canvas" width="1800" height="1320" aria-label="Planche de validation du personnage"></canvas>
+  </dialog>
+
   <!-- Scripts classiques : le studio fonctionne en ouvrant ce fichier directement, sans serveur ni connexion. -->
   <script src="vendor/three.min.js"></script>
   <script src="exemples/la-rumeur-du-boulanger.js"></script>
   <script src="src/parser.js"></script>
   <script src="src/director.js"></script>
+  <script src="src/bible.js"></script>
+  <script src="src/personnages.js"></script>
   <script src="src/vfx.js"></script>
   <script src="src/stage.js"></script>
+  <script src="src/atelier.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>

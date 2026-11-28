@@ -17,6 +17,9 @@ texte du scénario
                   postures, découpage caméra, éclairages  →  « plan de tournage » (JSON)
   → stage.js      plateau 3D : évalue le plan à l'instant t (décor, animation, lumière,
                   météo, caméra) puis compose l'image (sous-titres, cartons, fondus)
+  → bible.js      bible graphique : normalise et contrôle chaque personnage (cartoon obligatoire)
+  → personnages.js modélisation cartoon, rig facial, mains, squash and stretch
+  → atelier.js    planches de validation des personnages
   → vfx.js        post-production HDR : bloom, flares, rayons, profondeur de champ, étalonnage
   → app.js        interface : lecture, frise, découpage, voix, exports
 ```
@@ -41,6 +44,7 @@ LUMIÈRE: orage
 | Élément | Effet |
 |---|---|
 | `SCÈNE n — INT./EXT. LIEU — MOMENT` | Nouveau décor. Le lieu choisit le décor (place, rue, forêt, salon, café, bureau), INT/EXT et le moment (jour, aube, soir, nuit) choisissent l'éclairage. |
+| `PERSONNAGE: NOM \| couleur=… \| taille=… \| age=… \| silhouette=… \| coiffure=… \| accessoire=…` | Fiche de personnage. Âges : enfant, ado, adulte, senior. Silhouettes : equilibree, fine, ronde, costaud, grande. Coiffures : courte, herissee, couettes, chignon, longue, frange, bouclee, chauve. Accessoires : lunettes, chapeau, casquette, echarpe, tablier, cravate, noeud. Autres attributs : `cheveux`, `peau`, `iris`, `accent`, `voix`, `stylisation` (modere, marque, extreme). |
 | `NOM: (indication) réplique` | Dialogue. L'indication fixe l'émotion jouée : colère, peur, inquiétude, tristesse, joie, surprise, chuchote, ironie, calme. Le format classique (nom seul sur une ligne, réplique dessous) est aussi accepté. |
 | `[action]` | Verbes reconnus : entre, sort, marche/va/rejoint, court, s'assoit, se lève, salue, pointe, hoche la tête, secoue la tête, croise les bras, se retourne, sursaute, rit, pleure, réfléchit, danse, regarde, chuchote. Destinations : un personnage ou un repère du décor (porte, banc, table, fontaine, comptoir, gauche, droite, centre, fond…). |
 | `CAMÉRA:` | Impose le cadrage du plan suivant : large, plan moyen, plan à deux, amorce, gros plan, plongée, contre-plongée, travelling. |
@@ -70,7 +74,20 @@ Sur le plateau :
 - pluie en traits, sol mouillé et brillant, neige, nappes de brume, poussière en suspension ;
 - éclairage « trois points » qui suit chaque plan : lumière principale de trois quarts et contre-jour qui détache la silhouette.
 
-Personnages en style cartoon : ombrage en aplats (toon shading), contours encrés, grosse tête, grands yeux avec iris et reflets, joues roses, mèche, couettes, mains arrondies et grosses chaussures.
+## Personnages et décors cartoon 3D
+
+Tout le plateau est en cartoon : les personnages comme les décors utilisent un ombrage en aplats (toon shading) et des contours encrés. Les arbres sont en boules et les volumes arrondis.
+
+Chaque personnage suit la **[bible graphique](BIBLE-GRAPHIQUE.md)** du studio (`src/bible.js`). Elle fixe les proportions selon l'âge et la silhouette, les formes dominantes, les palettes, les matériaux, les coiffures, les accessoires et les niveaux de stylisation. Avant chaque création, la bible normalise le personnage et vérifie sa conformité. Après la construction, un audit contrôle que 100 % du corps est cartoon.
+
+Le module `src/personnages.js` construit le corps entier : tête, visage, cou, torse, bras, mains à trois doigts et un pouce, jambes, chaussures, vêtements, cheveux et accessoires. Il fournit aussi le rig :
+- sourcils et paupières articulés, regard, pupilles ;
+- bouche déformable par blend shapes ;
+- joues, doigts ;
+- squash and stretch et éléments souples pour le follow-through.
+
+Le bouton **Planches personnages** produit la planche de validation de chaque personnage : face, profil, trois-quarts, dos, corps complet, expressions, éclairage cinéma et contrôle de conformité. La planche s'exporte en PNG.
+
 
 Mise en scène :
 - **visages** : sourcils et bouche expressifs selon l'émotion, reflets dans les yeux, synchronisation labiale calée sur les lettres de la réplique ;
@@ -88,7 +105,8 @@ Mise en scène :
 ## Limites actuelles
 
 - La voix de synthèse utilise l'API du navigateur : elle sert à l'aperçu, mais elle n'est **pas** enregistrée dans la vidéo exportée, qui est muette.
-- Les personnages sont des figurines cartoon générées par le code, sans import de modèles 3D.
+- Les personnages et les décors sont modélisés par le code, à partir de formes simples (sphères, capsules, cônes). On ne peut pas importer de modèles faits dans Blender ou Maya, et le niveau de détail reste celui d'une figurine, loin d'un film de grand studio.
+- Les déformations sont celles d'un rig articulé : articulations rigides, squash and stretch appliqué à tout le corps, blend shapes sur la bouche. Il n'y a pas de peau déformée par un squelette (skinning) : les coudes et genoux sont des volumes qui pivotent.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.
 - Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images. La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
 - La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.

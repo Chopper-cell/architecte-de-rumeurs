@@ -22,6 +22,15 @@
     return lisser(Math.min((t - debut) / m, (fin - t) / m, 1));
   }
 
+  // Enveloppe avec dépassement à l'entrée (easeOutBack) : exagération et follow-through.
+  function enveloppeRebond(t, debut, fin, montee = 0.35) {
+    if (t < debut || t > fin) return 0;
+    const m = Math.min(montee, (fin - debut) / 2);
+    const k = (t - debut) / m;
+    const entree = k >= 1 ? 1 : 1 + 2.70158 * (k - 1) ** 3 + 1.70158 * (k - 1) ** 2;
+    return Math.min(entree, lisser((fin - t) / m) * (k >= 1 ? 1 : 1.2));
+  }
+
   function hash(texte) {
     let h = 2166136261;
     for (let i = 0; i < texte.length; i++) { h ^= texte.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -30,13 +39,6 @@
 
   // Bruit pseudo-aléatoire déterministe (pour les éclairs et la bouche).
   function bruit(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
-
-  // Hauteur de repos des sourcils dans le repère de la tête.
-  const BASE_SOURCIL = 0.178;
-
-  const PEAUX = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#a0673f'];
-  const CHEVEUX = ['#2b1b10', '#5a3825', '#a55728', '#1c1c1c', '#d6b370', '#7a7a7a'];
-  const TENUES = ['#c0392b', '#2980b9', '#27ae60', '#8e44ad', '#d35400', '#16a085', '#7f8c8d'];
 
   // ---------- Éclairages ----------
 
@@ -139,11 +141,10 @@
     };
 
     // ---------- Matériaux ----------
-    const cacheMateriaux = new Map();
-    function mat(couleur, rugosite = 0.85, extra = {}) {
-      const cle = couleur + '|' + rugosite + '|' + JSON.stringify(extra);
-      if (!cacheMateriaux.has(cle)) cacheMateriaux.set(cle, new THREE.MeshStandardMaterial({ color: couleur, roughness: rugosite, ...extra }));
-      return cacheMateriaux.get(cle);
+    // Tout le plateau est en cartoon : ombrage en aplats et contours encrés (personnages.js).
+    const outils = racine.Personnages.creerOutils(THREE);
+    function mat(couleur) {
+      return outils.toon(couleur);
     }
 
     function boite(l, h, p, couleur, x, y, z, parent, ombre = true) {
@@ -222,12 +223,15 @@
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.scale.setScalar(echelle);
-      cylindre(0.15, 0.22, 1.6, '#5a3d27', 0, 0.8, 0, g, 8);
-      const teinte = ['#2f6b3a', '#3c7d43', '#285c34'][Math.floor(hash(x + ':' + z) * 3)];
-      for (let i = 0; i < 3; i++) {
-        const c = new THREE.Mesh(new THREE.ConeGeometry(1.2 - i * 0.3, 1.6, 9), mat(teinte));
-        c.position.y = 1.9 + i * 0.75; c.castShadow = true;
-        g.add(c);
+      // Arbre cartoon : tronc légèrement penché et feuillage en grappe de boules.
+      const tronc = cylindre(0.13, 0.24, 1.8, '#7a4a2a', 0, 0.9, 0, g, 12);
+      tronc.rotation.z = (hash(x + 't' + z) - 0.5) * 0.15;
+      const teinte = ['#4caf50', '#66bb3a', '#2e9e6a'][Math.floor(hash(x + ':' + z) * 3)];
+      const boules = [[0, 2.5, 0, 1.0], [-0.65, 2.15, 0.2, 0.7], [0.7, 2.2, -0.1, 0.72], [0.1, 3.15, 0.05, 0.68], [0.2, 2.3, 0.6, 0.6]];
+      for (const [bx, by, bz, r] of boules) {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(teinte));
+        b.position.set(bx, by, bz); b.castShadow = true; b.receiveShadow = true;
+        g.add(b);
       }
       parent.add(g);
     }
@@ -267,7 +271,7 @@
 
     // Les sols ont leur propre matériau : ils deviennent brillants et mouillés sous la pluie.
     function sol(l, p, couleur, parent, rugosite = 0.95) {
-      const materiauSol = new THREE.MeshStandardMaterial({ color: couleur, roughness: rugosite });
+      const materiauSol = new THREE.MeshToonMaterial({ color: couleur, gradientMap: outils.paliers });
       materiauSol.userData.base = { couleur: new THREE.Color(couleur), rugosite };
       etat.sols.push(materiauSol);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(l, p), materiauSol);
@@ -384,6 +388,7 @@
       etat.lampes = []; etat.vitres = []; etat.fenetres = []; etat.sols = [];
       const g = new THREE.Group();
       (CONSTRUCTEURS[scene.decor] || CONSTRUCTEURS.place)(g);
+      outils.encrer(g, 0.02);
       scene3d.add(g);
       etat.groupeDecor = g;
       etat.decorCourant = scene.index;
@@ -562,195 +567,30 @@
 
     // ---------- Personnages articulés ----------
 
-    // ---------- Style cartoon ----------
-
-    // Ombrage en aplats : paliers de lumière au lieu d'un dégradé continu.
-    // Three.js lit ce dégradé avec (N·L)·0,5 + 0,5 : la moitié gauche correspond aux faces
-    // tournées à l'opposé de la lumière, qui doivent rester dans l'ombre (sinon le contre-jour
-    // éclairerait aussi le visage).
-    const paliersToon = (() => {
-      const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255, 0, 0, 0, 255, 120, 120, 120, 255, 215, 215, 215, 255]), 4, 1, THREE.RGBAFormat);
-      t.minFilter = t.magFilter = THREE.NearestFilter;
-      t.generateMipmaps = false;
-      t.needsUpdate = true;
-      return t;
-    })();
-    const cacheToon = new Map();
-    function toon(couleur) {
-      if (!cacheToon.has(couleur)) cacheToon.set(couleur, new THREE.MeshToonMaterial({ color: couleur, gradientMap: paliersToon }));
-      return cacheToon.get(couleur);
-    }
-
-    // Contour encré : coque inversée gonflée le long des normales (épaisseur constante, en mètres).
-    const materiauContour = new THREE.ShaderMaterial({
-      uniforms: { epaisseur: { value: 0.011 }, couleur: { value: new THREE.Color('#1d1424') } },
-      vertexShader: `uniform float epaisseur;
-        void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normalize(normal) * epaisseur, 1.0); }`,
-      fragmentShader: `uniform vec3 couleur; void main() { gl_FragColor = vec4(couleur, 1.0); }`,
-      side: THREE.BackSide
-    });
-
-    function encrer(racine) {
-      const meshes = [];
-      racine.traverse(o => { if (o.isMesh && o.userData.contour !== false) meshes.push(o); });
-      for (const m of meshes) {
-        const c = new THREE.Mesh(m.geometry, materiauContour);
-        c.userData.contour = false;
-        m.add(c);
-      }
-    }
+    // ---------- Personnages ----------
+    // Règle absolue du studio : chaque personnage passe par la bible graphique (bible.js),
+    // qui le normalise et vérifie sa conformité cartoon, avant d'être construit (personnages.js).
+    const P = racine.Personnages;
 
     function creerPersonnage(def) {
-      const peau = def.peau || PEAUX[Math.floor(hash(def.id + 'p') * PEAUX.length)];
-      const cheveux = def.cheveux || CHEVEUX[Math.floor(hash(def.id + 'c') * CHEVEUX.length)];
-      const tenue = def.couleur || TENUES[Math.floor(hash(def.id + 't') * TENUES.length)];
-      const pantalon = new THREE.Color(tenue).multiplyScalar(0.35).getStyle();
-      const chaussures = new THREE.Color(tenue).multiplyScalar(0.2).lerp(new THREE.Color('#2a1f1a'), 0.6).getStyle();
-      const femme = hash(def.id + 'g') > 0.5;
-
-      const racineP = new THREE.Group();
-      const echelle = (def.taille || 1.7) / 1.75;
-      racineP.scale.setScalar(echelle);
-
-      const forme = (geo, couleur) => {
-        const m = new THREE.Mesh(geo, toon(couleur));
-        m.castShadow = true; m.receiveShadow = true;
-        return m;
-      };
-      const capsule = (r, l, couleur) => forme(new THREE.CapsuleGeometry(r, l, 6, 14), couleur);
-      const boule = (r, couleur, segments = 20) => forme(new THREE.SphereGeometry(r, segments, Math.round(segments * 0.75)), couleur);
-      const detail = (m) => { m.userData.contour = false; m.castShadow = false; return m; };
-      const articulation = (parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
-
-      const bassin = articulation(racineP, 0, 0.95, 0);
-      const hanches = capsule(0.17, 0.12, pantalon); hanches.rotation.z = Math.PI / 2; bassin.add(hanches);
-
-      // Buste en poire : plus large en bas, épaules arrondies.
-      const buste = articulation(bassin, 0, 0.05, 0);
-      const torse = capsule(0.21, 0.3, tenue); torse.position.y = 0.28; torse.scale.set(1.2, 1, 0.85); buste.add(torse);
-      const col = detail(capsule(0.09, 0.02, tenue)); col.position.y = 0.55; buste.add(col);
-
-      // Tête agrandie : toutes les proportions du visage suivent l'échelle du groupe.
-      const cou = articulation(buste, 0, 0.58, 0);
-      const tete = articulation(cou, 0, 0.05, 0);
-      tete.scale.setScalar(1.35);
-      const crane = boule(0.145, peau, 28); crane.position.y = 0.1; crane.scale.set(1.04, 1.02, 1); tete.add(crane);
-      const chevelure = forme(new THREE.SphereGeometry(0.157, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), cheveux);
-      // Chevelure basculée vers l'arrière : le front dégagé laisse voir les sourcils.
-      chevelure.position.set(0, 0.115, -0.02); chevelure.rotation.x = -0.5; chevelure.scale.set(1.05, 1.08, 1.06); tete.add(chevelure);
-      // Mèche rebelle sur le dessus.
-      const meche = forme(new THREE.ConeGeometry(0.035, 0.09, 10), cheveux);
-      meche.position.set(0.02, 0.27, 0.0); meche.rotation.set(-0.5, 0, -0.4); tete.add(meche);
-      if (femme) {
-        // Couettes de part et d'autre.
-        for (const c of [-1, 1]) {
-          const couette = boule(0.06, cheveux, 16); couette.position.set(c * 0.16, 0.08, -0.05); couette.scale.set(0.9, 1.3, 0.9); tete.add(couette);
-        }
-      }
-      const oreilles = [-1, 1].map(c => { const o = boule(0.035, peau, 12); o.position.set(c * 0.148, 0.09, 0); o.scale.set(0.5, 1, 0.8); tete.add(o); return o; });
-
-      // Grands yeux : blanc, iris coloré, pupille et deux reflets.
-      const yeux = [];
-      const iris = new THREE.Color(cheveux).lerp(new THREE.Color('#3a6ea5'), 0.5).getStyle();
-      for (const c of [-1, 1]) {
-        const blanc = boule(0.038, '#d9d4ca', 18); blanc.position.set(c * 0.054, 0.12, 0.112); blanc.scale.set(0.9, 1.1, 0.7); tete.add(blanc); yeux.push(blanc);
-        const disque = detail(new THREE.Mesh(new THREE.SphereGeometry(0.025, 14, 10), toon(iris)));
-        disque.position.set(0, 0, 0.028); disque.scale.set(1, 1, 0.5); blanc.add(disque);
-        const pupille = detail(new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 8), new THREE.MeshBasicMaterial({ color: '#0d0a12' })));
-        pupille.position.set(0, 0, 0.01); disque.add(pupille);
-        for (const [x, y, r] of [[0.009, 0.01, 0.006], [-0.006, -0.008, 0.003]]) {
-          const reflet = detail(new THREE.Mesh(new THREE.SphereGeometry(r, 6, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' })));
-          reflet.position.set(x, y, 0.016); disque.add(reflet);
-        }
-      }
-      const sourcils = [];
-      for (const c of [-1, 1]) {
-        const b = detail(capsule(0.009, 0.045, cheveux)); b.rotation.z = Math.PI / 2;
-        const g = new THREE.Group(); g.position.set(c * 0.054, BASE_SOURCIL, 0.13); g.userData.cote = c; g.add(b); tete.add(g); sourcils.push(g);
-      }
-      const bouche = detail(new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), new THREE.MeshBasicMaterial({ color: '#4a1420' })));
-      bouche.position.set(0, 0.035, 0.135); bouche.scale.set(1, 0.25, 0.4); tete.add(bouche);
-      const nez = boule(0.02, peau, 10); nez.position.set(0, 0.075, 0.145); nez.scale.set(1.1, 0.9, 1); tete.add(nez);
-      // Joues roses.
-      for (const c of [-1, 1]) {
-        const joue = detail(new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 8),
-          new THREE.MeshBasicMaterial({ color: '#ff7f8a', transparent: true, opacity: 0.45, depthWrite: false })));
-        joue.position.set(c * 0.088, 0.065, 0.118); joue.scale.set(1, 0.6, 0.35); tete.add(joue);
-      }
-
-      function bras(cote) {
-        const epaule = articulation(buste, cote * 0.27, 0.5, 0);
-        const haut = capsule(0.065, 0.2, tenue); haut.position.y = -0.14; epaule.add(haut);
-        const coude = articulation(epaule, 0, -0.3, 0);
-        const avant = capsule(0.055, 0.18, peau); avant.position.y = -0.12; coude.add(avant);
-        // Main « moufle » arrondie avec un pouce.
-        const main = boule(0.075, peau, 16); main.position.y = -0.29; main.scale.set(0.9, 1, 0.8); coude.add(main);
-        const pouce = boule(0.028, peau, 10); pouce.position.set(-cote * 0.05, -0.26, 0.04); coude.add(pouce);
-        return { epaule, coude };
-      }
-      function jambe(cote) {
-        const hanche = articulation(bassin, cote * 0.1, -0.04, 0);
-        const cuisse = capsule(0.085, 0.28, pantalon); cuisse.position.y = -0.22; hanche.add(cuisse);
-        const genou = articulation(hanche, 0, -0.45, 0);
-        const tibia = capsule(0.07, 0.28, pantalon); tibia.position.y = -0.2; genou.add(tibia);
-        // Grosse chaussure arrondie.
-        const pied = capsule(0.065, 0.16, chaussures); pied.rotation.x = Math.PI / 2; pied.position.set(0, -0.44, 0.07); pied.scale.set(1.15, 1, 0.85);
-        genou.add(pied);
-        return { hanche, genou };
-      }
-      const brasG = bras(1), brasD = bras(-1); // gauche du personnage = +x (il regarde vers +z)
-      const jambeG = jambe(1), jambeD = jambe(-1);
-      encrer(racineP);
+      const { fiche, rapport } = racine.Bible.normaliser(def);
+      const rig = P.construire(THREE, outils, fiche);
 
       // Tabouret de secours quand un personnage s'assoit sans siège dans le décor.
       const tabouret = new THREE.Group();
-      boite(0.42, 0.05, 0.42, '#6b4a2f', 0, 0.45, -0.05, tabouret);
-      cylindre(0.04, 0.05, 0.43, '#4a3220', 0, 0.22, -0.05, tabouret, 8);
+      boite(0.42, 0.05, 0.42, '#8a5a35', 0, 0.45, -0.05, tabouret);
+      cylindre(0.04, 0.05, 0.43, '#5b3a22', 0, 0.22, -0.05, tabouret, 8);
+      outils.encrer(tabouret, 0.012);
       tabouret.visible = false;
 
       const groupe = new THREE.Group();
-      groupe.add(racineP); groupe.add(tabouret);
+      groupe.add(rig.racine); groupe.add(tabouret);
       scene3d.add(groupe);
-
-      return {
-        def, groupe, racine: racineP, echelle, bassin, buste, cou, tete, bouche, yeux, sourcils, oreilles, brasG, brasD, jambeG, jambeD, tabouret,
-        orientation: 0, phaseMarche: 0
-      };
+      return Object.assign(rig, { def, groupe, tabouret, rapport, audit: P.audit(rig), orientation: 0 });
     }
 
-    function reinitialiserPose(r) {
-      for (const o of [r.bassin, r.buste, r.cou, r.tete, r.brasG.epaule, r.brasG.coude, r.brasD.epaule, r.brasD.coude,
-                       r.jambeG.hanche, r.jambeG.genou, r.jambeD.hanche, r.jambeD.genou]) o.rotation.set(0, 0, 0);
-      r.bassin.position.set(0, 0.95, 0);
-      r.bouche.scale.set(1, 0.25, 0.4);
-      r.yeux.forEach(o => o.scale.set(1, 1, 1));
-      r.sourcils.forEach(b => { b.rotation.set(0, 0, 0); b.position.y = BASE_SOURCIL; });
-    }
-
-    // Expressions du visage : sourcils et forme de la bouche selon l'émotion.
-    const EXPRESSIONS = {
-      colere:     { rot: 0.42, haut: -0.012, bouche: [1.25, 1] },
-      peur:       { rot: -0.25, haut: 0.016, bouche: [0.85, 1.2] },
-      inquietude: { rot: -0.28, haut: 0.006, bouche: [0.85, 1] },
-      tristesse:  { rot: -0.38, haut: 0.006, bouche: [0.8, 0.8] },
-      joie:       { rot: 0, haut: 0.008, bouche: [1.55, 1] },
-      surprise:   { rot: 0, haut: 0.024, bouche: [0.8, 1.6] },
-      chuchote:   { rot: -0.1, haut: 0, bouche: [0.8, 0.7] },
-      ironie:     { rot: 0.15, haut: 0, unSeul: 0.022, bouche: [1.2, 0.9] },
-      calme:      { rot: 0, haut: 0.002, bouche: [1.15, 0.9] }
-    };
-
-    function appliquerExpression(r, emotion, w) {
-      const e = EXPRESSIONS[emotion];
-      if (!e || w <= 0) return;
-      for (const b of r.sourcils) {
-        const s = b.userData.cote;
-        b.rotation.z = lerp(b.rotation.z, s * e.rot, w);
-        b.position.y = lerp(b.position.y, BASE_SOURCIL + e.haut + (e.unSeul && s > 0 ? e.unSeul : 0), w);
-      }
-      r.bouche.scale.x = lerp(r.bouche.scale.x, e.bouche[0], w);
-      r.bouche.userData.ouverture = lerp(1, e.bouche[1], w);
-    }
+    function reinitialiserPose(r) { P.reinitialiser(r); }
+    function appliquerExpression(r, emotion, w) { P.expression(r, emotion, w); }
 
     // Synchronisation labiale approximative : voyelles ouvertes, labiales fermées, pauses sur la ponctuation.
     function ouvertureBouche(texte, u) {
@@ -770,42 +610,27 @@
       return lerp(forme(texte[i]), forme(texte[i + 1]), lisser(f));
     }
 
-    // Applique une pose partielle avec un poids (0 = rien, 1 = pose complète).
-    function appliquer(r, pose, w) {
-      if (w <= 0) return;
-      const cibles = {
-        bassin: r.bassin, buste: r.buste, cou: r.cou, tete: r.tete,
-        epauleG: r.brasG.epaule, coudeG: r.brasG.coude, epauleD: r.brasD.epaule, coudeD: r.brasD.coude,
-        hancheG: r.jambeG.hanche, genouG: r.jambeG.genou, hancheD: r.jambeD.hanche, genouD: r.jambeD.genou
-      };
-      for (const cle in pose) {
-        if (cle === 'hauteur') { r.bassin.position.y = lerp(r.bassin.position.y, pose.hauteur, w); continue; }
-        const o = cibles[cle];
-        const [x, y, z] = pose[cle];
-        o.rotation.x = lerp(o.rotation.x, x, w);
-        o.rotation.y = lerp(o.rotation.y, y, w);
-        o.rotation.z = lerp(o.rotation.z, z, w);
-      }
-    }
+    // Pose partielle pondérée (un poids négatif donne l'anticipation, > 1 le dépassement).
+    function appliquer(r, pose, w) { P.appliquerPose(r, pose, w); }
 
     // Les gestes : fonctions (temps local, temps absolu) → pose.
     const GESTES = {
-      saluer: (u, t) => ({ epauleD: [0, 0, -2.6], coudeD: [0, 0, -0.4 + Math.sin(t * 9) * 0.45], tete: [-0.05, 0, 0.08] }),
-      pointer: () => ({ epauleD: [-1.5, 0, -0.15], coudeD: [-0.05, 0, 0], buste: [0, -0.15, 0] }),
+      saluer: (u, t) => ({ epauleD: [0, 0, -2.6], coudeD: [0, 0, -0.4 + Math.sin(t * 9) * 0.45], tete: [-0.05, 0, 0.08], mainD: 'ouverte' }),
+      pointer: () => ({ epauleD: [-1.5, 0, -0.15], coudeD: [-0.05, 0, 0], buste: [0, -0.15, 0], mainD: 'pointe' }),
       acquiescer: (u, t) => ({ tete: [Math.sin(t * 10) * 0.22 + 0.1, 0, 0] }),
       refuser: (u, t) => ({ tete: [0, Math.sin(t * 10) * 0.35, 0] }),
       sursauter: (u) => ({ hauteur: 0.95 + Math.sin(clamp(u * 2.2, 0, 1) * Math.PI) * 0.12, epauleG: [-0.4, 0, 1.1], epauleD: [-0.4, 0, -1.1],
-                           coudeG: [-0.8, 0, 0], coudeD: [-0.8, 0, 0], buste: [-0.15, 0, 0], tete: [-0.2, 0, 0] }),
+                           coudeG: [-0.8, 0, 0], coudeD: [-0.8, 0, 0], buste: [-0.15, 0, 0], tete: [-0.2, 0, 0], mainG: 'ouverte', mainD: 'ouverte' }),
       rire: (u, t) => ({ buste: [-0.12 + Math.abs(Math.sin(t * 12)) * 0.08, 0, 0], tete: [-0.3, 0, 0],
-                         epauleG: [-0.5, 0, 0.3], coudeG: [-1.6, 0, 0], epauleD: [-0.5, 0, -0.3], coudeD: [-1.6, 0, 0], bouche: 1 }),
+                         epauleG: [-0.5, 0, 0.3], coudeG: [-1.6, 0, 0], epauleD: [-0.5, 0, -0.3], coudeD: [-1.6, 0, 0], bouche: 1, visage: 'joie' }),
       pleurer: (u, t) => ({ buste: [0.35, 0, 0], tete: [0.45, 0, 0], epauleG: [-1.2, 0, -0.35], coudeG: [-2.1, 0, 0],
-                            epauleD: [-1.2, 0, 0.35], coudeD: [-2.1, 0, 0], hauteur: 0.95 + Math.sin(t * 7) * 0.01 }),
-      reflechir: () => ({ epauleD: [-0.9, 0, 0.35], coudeD: [-2.3, 0, 0], epauleG: [-0.3, 0, -0.5], coudeG: [-1.6, 0, 0], tete: [0.1, 0, 0.12] }),
+                            epauleD: [-1.2, 0, 0.35], coudeD: [-2.1, 0, 0], hauteur: 0.95 + Math.sin(t * 7) * 0.01, mainG: 'ouverte', mainD: 'ouverte', visage: 'tristesse' }),
+      reflechir: () => ({ epauleD: [-0.9, 0, 0.35], coudeD: [-2.3, 0, 0], epauleG: [-0.3, 0, -0.5], coudeG: [-1.6, 0, 0], tete: [0.1, 0, 0.12], mainD: 'tenir', visage: 'inquietude' }),
       danser: (u, t) => ({ bassin: [0, Math.sin(t * 5) * 0.3, Math.sin(t * 5) * 0.08], hauteur: 0.95 + Math.abs(Math.sin(t * 5)) * 0.05,
                            epauleG: [0, 0, 2.4 + Math.sin(t * 5) * 0.4], epauleD: [0, 0, -2.4 + Math.sin(t * 5) * 0.4],
-                           hancheG: [Math.max(0, Math.sin(t * 5)) * -0.5, 0, 0], genouG: [Math.max(0, Math.sin(t * 5)) * 0.8, 0, 0] }),
+                           hancheG: [Math.max(0, Math.sin(t * 5)) * -0.5, 0, 0], genouG: [Math.max(0, Math.sin(t * 5)) * 0.8, 0, 0], mainG: 'ouverte', mainD: 'ouverte', visage: 'joie' }),
       regarder: () => ({ tete: [0, 0, 0], buste: [0.05, 0, 0] }),
-      chuchoter: () => ({ buste: [0.25, 0, 0.08], tete: [0, 0, 0.15], epauleD: [-1.0, 0, 0.3], coudeD: [-1.9, 0, 0] }),
+      chuchoter: () => ({ buste: [0.25, 0, 0.08], tete: [0, 0, 0.15], epauleD: [-1.0, 0, 0.3], coudeD: [-1.9, 0, 0], mainD: 'ouverte', visage: 'chuchote' }),
       retourner: () => ({})
     };
 
@@ -814,19 +639,19 @@
       const s1 = Math.sin(t * 3.1 + graine * 10), s2 = Math.sin(t * 2.3 + graine * 7);
       switch (emotion) {
         case 'colere': return { buste: [0.18, 0, 0], tete: [0.1 + s1 * 0.05, 0, 0], epauleD: [-1.2 + s1 * 0.25, 0, -0.2], coudeD: [-1.4, 0, 0],
-                                epauleG: [-0.2, 0, 0.25], coudeG: [-0.8, 0, 0] };
+                                epauleG: [-0.2, 0, 0.25], coudeG: [-0.8, 0, 0], mainD: 'poing', mainG: 'poing' };
         case 'peur': return { buste: [-0.2, 0, 0], tete: [-0.1, s1 * 0.15, 0], epauleG: [-1.3, 0, 0.3], coudeG: [-1.6, 0, 0],
-                              epauleD: [-1.3, 0, -0.3], coudeD: [-1.6, 0, 0], hauteur: 0.92 };
+                              epauleD: [-1.3, 0, -0.3], coudeD: [-1.6, 0, 0], hauteur: 0.92, mainG: 'ouverte', mainD: 'ouverte' };
         case 'inquietude': return { tete: [0.12, s2 * 0.1, 0.05], epauleG: [-0.55, 0, -0.25], coudeG: [-1.3, 0, 0],
-                                    epauleD: [-0.55, 0, 0.25], coudeD: [-1.3, 0, 0] };
+                                    epauleD: [-0.55, 0, 0.25], coudeD: [-1.3, 0, 0], mainG: 'tenir', mainD: 'tenir' };
         case 'tristesse': return { buste: [0.22, 0, 0], tete: [0.35, 0, 0], epauleG: [0, 0, 0.05], epauleD: [0, 0, -0.05] };
         case 'joie': return { buste: [-0.08, 0, 0], tete: [-0.1, s2 * 0.1, 0], epauleG: [-0.4, 0, 0.9 + s1 * 0.2], coudeG: [-0.6, 0, 0],
-                              epauleD: [-0.4, 0, -0.9 - s1 * 0.2], coudeD: [-0.6, 0, 0], hauteur: 0.95 + Math.abs(s1) * 0.02 };
+                              epauleD: [-0.4, 0, -0.9 - s1 * 0.2], coudeD: [-0.6, 0, 0], hauteur: 0.95 + Math.abs(s1) * 0.02, mainG: 'ouverte', mainD: 'ouverte' };
         case 'surprise': return { buste: [-0.15, 0, 0], tete: [-0.2, 0, 0], epauleG: [-0.6, 0, 1.0], coudeG: [-1.4, 0, 0],
-                                  epauleD: [-0.6, 0, -1.0], coudeD: [-1.4, 0, 0], yeux: 1.5 };
+                                  epauleD: [-0.6, 0, -1.0], coudeD: [-1.4, 0, 0], mainG: 'ouverte', mainD: 'ouverte' };
         case 'chuchote': return { buste: [0.22, 0, 0], tete: [0.05, 0, 0.12], epauleD: [-1.0, 0, 0.25], coudeD: [-1.9, 0, 0] };
         case 'ironie': return { tete: [-0.05, 0.15, 0.15], epauleG: [-0.3, 0, 0.6], coudeG: [-1.0, 0, 0] };
-        default: return { tete: [s2 * 0.06, s1 * 0.08, 0], epauleD: [-0.6 + s1 * 0.2, 0, -0.15], coudeD: [-1.1 + s2 * 0.3, 0, 0] };
+        default: return { tete: [s2 * 0.06, s1 * 0.08, 0], epauleD: [-0.6 + s1 * 0.2, 0, -0.15], coudeD: [-1.1 + s2 * 0.3, 0, 0], mainD: 'ouverte' };
       }
     }
 
@@ -899,6 +724,11 @@
         if (saut) r.orientation = cap;
         else r.orientation += differenceAngle(r.orientation, cap) * clamp(dt * 6, 0, 1);
         r.groupe.rotation.y = r.orientation;
+        const virage = saut ? 0 : differenceAngle(r.orientation, cap);
+
+        // Principes d'animation cartoon accumulés pendant l'évaluation :
+        // étirement (squash and stretch), balancement des éléments souples, rebond du buste.
+        let etirement = 0, balanceX = Math.sin(t * 2.1 + graine * 9) * 0.04, balanceZ = 0, reboundBuste = 0;
 
         // Base : respiration et balancement léger.
         const respire = Math.sin(t * 1.6 + graine * 6);
@@ -907,6 +737,15 @@
         appliquer(r, { buste: [respire * 0.015, 0, -appui * 0.6], epauleG: [0.02, 0, 0.09 + respire * 0.01], epauleD: [0.02, 0, -0.09 - respire * 0.01],
                        bassin: [0, 0, appui], hancheG: [0, 0, -appui], hancheD: [0, 0, -appui],
                        tete: [0, Math.sin(t * 0.4 + graine * 9) * 0.08, appui * 0.5] }, 1);
+
+        // Anticipation : on se ramasse juste avant de partir.
+        const prochain = !enMouvement && !assis && plan.deplacements.find(d => d.scene === scene.index && d.personnage === id && d.debut > t && d.debut - t < 0.35);
+        if (prochain) {
+          const k = Math.sin((1 - (prochain.debut - t) / 0.35) * Math.PI * 0.5);
+          appliquer(r, { hauteur: 0.95 - 0.06 * k, buste: [-0.14 * k, 0, 0], hancheG: [-0.18 * k, 0, 0], hancheD: [-0.18 * k, 0, 0],
+                         genouG: [0.36 * k, 0, 0], genouD: [0.36 * k, 0, 0], epauleG: [0.35 * k, 0, 0.15], epauleD: [0.35 * k, 0, -0.15] }, 1);
+          etirement -= 0.08 * k;
+        }
 
         // Marche / course.
         if (enMouvement) {
@@ -923,6 +762,22 @@
             bassin: [0, s * 0.12, c * 0.035], buste: [course ? 0.2 : 0.04, -s * 0.18, -c * 0.03],
             tete: [0, s * 0.06, 0], hauteur: 0.95 + Math.abs(c) * (course ? 0.06 : 0.035)
           }, 1);
+          // Élan au départ, rebond à chaque pas, cheveux et écharpe en retard sur le corps.
+          const depuis = t - enMouvement.debut;
+          if (depuis < 0.22) etirement += 0.07 * Math.sin(depuis / 0.22 * Math.PI);
+          etirement += (Math.abs(c) - 0.6) * (course ? 0.09 : 0.045);
+          balanceX = -0.22 - Math.sin(k - 0.9) * 0.16 * (course ? 1.6 : 1);
+          balanceZ = Math.cos(k - 0.9) * 0.08;
+        } else {
+          // Follow-through à l'arrêt : le buste et les éléments souples dépassent puis se stabilisent.
+          let arret = null;
+          for (const d of plan.deplacements) if (d.scene === scene.index && d.personnage === id && d.fin <= t && t - d.fin < 1.2) arret = d;
+          if (arret) {
+            const tau = t - arret.fin, amorti = Math.exp(-5 * tau);
+            reboundBuste = 0.2 * amorti * Math.cos(10 * tau);
+            etirement -= 0.07 * amorti * Math.cos(12 * tau);
+            balanceX += 0.4 * amorti * Math.cos(8 * tau);
+          }
         }
 
         // Postures.
@@ -949,15 +804,19 @@
         if (dialogue && dialogue.personnage === id) {
           const w = enveloppe(t, dialogue.debut, dialogue.fin, 0.4);
           const pose = poseParole(dialogue.emotion, t, graine);
-          const yeux = pose.yeux; delete pose.yeux;
           if (assis || enMouvement) { delete pose.hauteur; }
+          if (brasCroises !== false) { delete pose.mainG; delete pose.mainD; }
           appliquer(r, pose, w * (brasCroises !== false ? 0.6 : 1));
-          appliquerExpression(r, dialogue.emotion, w);
-          // Bouche synchronisée sur les lettres de la réplique.
+          // Exagération cartoon : l'expression dépasse légèrement à l'attaque de la réplique.
+          appliquerExpression(r, dialogue.emotion, enveloppeRebond(t, dialogue.debut, dialogue.fin, 0.35));
+          // Bouche (blend shape « ouvert ») synchronisée sur les lettres de la réplique.
           const u = (t - dialogue.debut) / Math.max(0.3, dialogue.fin - dialogue.debut - 0.25);
-          const ouverture = 0.2 + ouvertureBouche(dialogue.texte, u) * (dialogue.emotion === 'chuchote' ? 0.35 : 0.9);
-          r.bouche.scale.y = ouverture * (r.bouche.userData.ouverture || 1) * (dialogue.emotion === 'colere' ? 1.25 : 1);
-          if (yeux) r.yeux.forEach(o => o.scale.setScalar(lerp(1, yeux, w)));
+          const ouverture = ouvertureBouche(dialogue.texte, u) * (dialogue.emotion === 'chuchote' ? 0.35 : dialogue.emotion === 'colere' ? 1.1 : 0.85);
+          P.parler(r, ouverture * w);
+          // Petits accents de tête et de corps sur les syllabes ouvertes.
+          etirement += (ouverture - 0.4) * 0.025 * w;
+          if (dialogue.emotion === 'joie') etirement += Math.abs(Math.sin(t * 6)) * 0.03 * w;
+          balanceX += ouverture * 0.06 * w;
         } else if (dialogue && dialogue.interlocuteur === id) {
           // L'interlocuteur réagit : posture et visage en écho à l'émotion entendue.
           const w = enveloppe(t, dialogue.debut, dialogue.fin, 0.6);
@@ -978,16 +837,38 @@
           if (g.personnage !== id || t < g.debut || t > g.fin) continue;
           const f = GESTES[g.type];
           if (!f) continue;
-          const pose = f((t - g.debut) / (g.fin - g.debut), t);
+          const u = (t - g.debut) / (g.fin - g.debut);
+          const pose = f(u, t);
           const ouvrir = pose.bouche; delete pose.bouche;
+          const visage = pose.visage; delete pose.visage;
           if (assis) delete pose.hauteur;
-          const w = enveloppe(t, g.debut, g.fin, 0.3);
+          // Entrée avec dépassement (follow-through), sortie amortie.
+          const w = enveloppeRebond(t, g.debut, g.fin, 0.3);
           appliquer(r, pose, w);
-          if (ouvrir) r.bouche.scale.y = lerp(r.bouche.scale.y, 0.5 + Math.abs(Math.sin(t * 14)) * 0.5, w);
+          if (visage) appliquerExpression(r, visage, clamp(w, 0, 1));
+          if (ouvrir) P.parler(r, (0.5 + Math.abs(Math.sin(t * 14)) * 0.5) * clamp(w, 0, 1));
+          if (g.type === 'sursauter') etirement += u < 0.45 ? 0.16 * Math.sin(u / 0.45 * Math.PI) : -0.12 * Math.sin((u - 0.45) / 0.55 * Math.PI);
+          if (g.type === 'rire') etirement += Math.sin(t * 12) * 0.03;
+        }
+        // Anticipation des gestes : léger mouvement inverse juste avant le geste.
+        for (const g of plan.gestes) {
+          if (g.personnage !== id || g.debut <= t || g.debut - t > 0.25 || !GESTES[g.type]) continue;
+          const pose = GESTES[g.type](0, g.debut);
+          for (const cle of ['bouche', 'visage', 'hauteur', 'mainG', 'mainD']) delete pose[cle];
+          appliquer(r, pose, -0.3 * Math.sin((1 - (g.debut - t) / 0.25) * Math.PI));
         }
 
         // Clignement des yeux.
-        if (bruit(Math.floor(t * 4) + graine * 50) > 0.93) r.yeux.forEach(o => { o.scale.y = 0.15; });
+        // Clignement des yeux et micro-mouvements du regard (saccades).
+        if (bruit(Math.floor(t * 4) + graine * 50) > 0.93) P.cligner(r, 1);
+        P.regard(r, (bruit(Math.floor(t * 1.7) + graine * 13) - 0.5) * 0.9, (bruit(Math.floor(t * 1.7) + graine * 29) - 0.5) * 0.5);
+
+        // Overlapping action : la tête précède le corps dans les virages.
+        r.tete.rotation.y += clamp(virage * 0.8, -0.7, 0.7);
+        r.buste.rotation.x += reboundBuste;
+        P.squash(r, etirement);
+        P.balancer(r, balanceX, balanceZ);
+        r.groupe.updateMatrixWorld(true);
       }
 
       return { scene, temps, positions, dialogue };
@@ -1072,8 +953,7 @@
       const pos = id => id && positions[id] ? positions[id].pos : null;
       const hauteurTete = id => {
         const r = id && positions[id] ? positions[id].rig : null;
-        if (!r) return 1.6;
-        return (r.bassin.position.y + 0.8) * r.echelle;
+        return r ? P.hauteurYeux(THREE, r) : 1.6;
       };
       const centre = centreDe(positions);
       const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -1395,7 +1275,7 @@
         const r = creerPersonnage(p);
         etat.personnages.set(p.id, r);
         // Couleur lisible pour le nom dans les sous-titres.
-        const c = new THREE.Color(p.couleur || TENUES[Math.floor(hash(p.id + 't') * TENUES.length)]);
+        const c = new THREE.Color(r.fiche.palette.tenue);
         const hsl = {}; c.getHSL(hsl);
         p.couleurRendu = new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s + 0.1), Math.max(0.62, hsl.l)).getStyle();
       }
@@ -1437,14 +1317,15 @@
       const id = vue.cadre && vue.cadre.sujet && info.positions[vue.cadre.sujet] ? vue.cadre.sujet : null;
       const centre = id ? info.positions[id].pos : centreDe(info.positions);
       const r = id ? info.positions[id].rig : null;
-      const h = r ? (r.bassin.position.y + 0.8) * r.echelle : 1.4;
+      const h = r ? P.hauteurYeux(THREE, r) : 1.4;
       const tete = new THREE.Vector3(centre[0], h, centre[1]);
       const versCamera = new THREE.Vector3(vue.position.x - tete.x, 0, vue.position.z - tete.z).normalize();
       const lateral = new THREE.Vector3(-versCamera.z, 0, versCamera.x);
       projecteurCle.position.copy(tete).addScaledVector(versCamera, 2.0).addScaledVector(lateral, 1.6).add(new THREE.Vector3(0, 1.1, 0));
       projecteurCle.target.position.copy(tete);
       projecteurCle.color.copy(p.cle);
-      projecteurCle.intensity = p.forceCle * (id ? 1 : 0.2) * (1 + lumiere.eclair);
+      // Les matériaux toon renvoient plus de lumière que les matériaux réalistes : clé adoucie.
+      projecteurCle.intensity = p.forceCle * 0.55 * (id ? 1 : 0.2) * (1 + lumiere.eclair);
       projecteurContre.position.copy(tete).addScaledVector(versCamera, -2.2).addScaledVector(lateral, -0.9).add(new THREE.Vector3(0, 1.3, 0));
       projecteurContre.target.position.copy(tete);
       projecteurContre.color.copy(p.contre);
@@ -1519,7 +1400,11 @@
       charger, rendre, redimensionner,
       reglerOptions(o) { Object.assign(etat.options, o); },
       get vfxDisponible() { return !!postProd; },
-      get plan() { return etat.plan; }
+      get plan() { return etat.plan; },
+      // Conformité de chaque personnage à la bible graphique (fiche, règles, audit des matériaux).
+      conformite() {
+        return [...etat.personnages.values()].map(r => ({ nom: r.def.nom, fiche: r.fiche, rapport: r.rapport, audit: r.audit }));
+      }
     };
   }
 

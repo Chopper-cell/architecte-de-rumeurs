@@ -2,10 +2,10 @@
 (function (racine) {
   const texte = `TITRE: La Rumeur du boulanger
 
-# Déclaration des personnages (couleur des vêtements, taille en mètres, voix)
-PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue
-PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave
-PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.60 | cheveux=#5a2a14 | peau=#8d5524
+# Personnages : couleur, taille (m), voix, et fiche de la bible graphique (âge, silhouette, coiffure, accessoires)
+PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe
+PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate
+PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes
 
 SCÈNE 1 — EXT. PLACE DU VILLAGE — AUBE
 AMBIANCE: brouillard

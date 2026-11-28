@@ -122,6 +122,7 @@
       cheveux: a.cheveux || null,
       taille: isFinite(taille) ? Math.min(2.2, Math.max(1.2, taille)) : null,
       voix: a.voix ? normaliser(a.voix) : null,
+      attributs: a,
       declare: !!declare
     };
   }
