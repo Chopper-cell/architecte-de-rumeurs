@@ -1379,7 +1379,9 @@
       projecteurContre.position.copy(tete).addScaledVector(versCamera, -2.2).addScaledVector(lateral, -0.9).add(new THREE.Vector3(0, 1.3, 0));
       projecteurContre.target.position.copy(tete);
       projecteurContre.color.copy(p.contre);
-      projecteurContre.intensity = id ? p.forceContre : 0;
+      // Le contre-jour éclaire aussi le sol derrière le sujet : on le réserve aux plans serrés.
+      const serre = { gros_plan: 1, amorce: 1, contre_plongee: 1, moyen: 0.7, plongee: 0.6, deux: 0.45 }[vue.cadre && vue.cadre.type] || 0.2;
+      projecteurContre.intensity = id ? p.forceContre * serre : 0;
     }
 
     // Réglages de post-production : ambiance lumineuse + émotion de la réplique + optique du plan.
