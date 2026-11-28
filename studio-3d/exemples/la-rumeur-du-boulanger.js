@@ -2,10 +2,10 @@
 (function (racine) {
   const texte = `TITRE: La Rumeur du boulanger
 
-# Personnages : couleur, taille (m), voix, et fiche de la bible graphique (âge, silhouette, coiffure, accessoires)
-PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe
-PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate
-PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes
+# Personnages : couleur, taille (m), voix (grave/aigue), genre de voix (homme/femme), et fiche de la bible graphique (âge, silhouette, coiffure, accessoires)
+PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe
+PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate
+PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes
 
 SCÈNE 1 — EXT. PLACE DU VILLAGE — AUBE
 AMBIANCE: brouillard

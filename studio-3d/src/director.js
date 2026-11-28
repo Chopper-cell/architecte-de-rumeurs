@@ -230,7 +230,15 @@
     return positions;
   }
 
-  function construirePlan(scenario) {
+  // Clé stable d'une réplique (pour associer un audio synthétisé à son dialogue).
+  function cleReplique(personnage, texte) { return `${personnage}|${texte}`; }
+
+  /*
+   * options.durees : { cleReplique → secondes } — durées réelles des voix synthétisées.
+   * Quand elles sont fournies, chaque réplique dure exactement le temps de sa voix.
+   */
+  function construirePlan(scenario, options = {}) {
+    const durees = options.durees || {};
     const personnages = scenario.personnages;
     const plan = {
       titre: scenario.titre,
@@ -369,7 +377,8 @@
           if (!interlocuteur && autres.length) {
             interlocuteur = autres.reduce((a, b) => distance(positions[a], positions[id]) <= distance(positions[b], positions[id]) ? a : b);
           }
-          const duree = dureeReplique(x.texte, x.emotion);
+          const dureeVoix = durees[cleReplique(x.personnage, x.texte)];
+          const duree = dureeVoix ? Math.max(1.2, Math.round(dureeVoix * 100) / 100) : dureeReplique(x.texte, x.emotion);
           let cadre;
           if (cameraImposee) {
             cadre = { ...cameraImposee, sujet: cameraImposee.sujet || id, cible: cameraImposee.cible || interlocuteur };
@@ -607,7 +616,7 @@
   }
 
   return {
-    construirePlan, tempsA, cadreA, sceneA, positionA, visibleA, postureA, eclairageA,
+    construirePlan, cleReplique, tempsA, cadreA, sceneA, positionA, visibleA, postureA, eclairageA,
     analyserAction, choisirDecor, choisirEclairage, dureeReplique, DECORS, ECLAIRAGES
   };
 });

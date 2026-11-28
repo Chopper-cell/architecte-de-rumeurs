@@ -158,6 +158,8 @@
   const ALIAS_AGES = { enfant: 'enfant', gamin: 'enfant', petit: 'enfant', petite: 'enfant', ado: 'ado', adolescent: 'ado',
                        adolescente: 'ado', jeune: 'ado', adulte: 'adulte', senior: 'senior', age: 'senior', agee: 'senior',
                        vieux: 'senior', vieille: 'senior', ancien: 'senior' };
+  const ALIAS_GENRES = { homme: 'homme', masculin: 'homme', h: 'homme', m: 'homme', garcon: 'homme', femme: 'femme', feminin: 'femme',
+                         f: 'femme', fille: 'femme', neutre: 'neutre', autre: 'neutre', nb: 'neutre' };
   const ALIAS_SILHOUETTES = { equilibree: 'equilibree', normale: 'equilibree', moyenne: 'equilibree', fine: 'fine', mince: 'fine',
                               svelte: 'fine', ronde: 'ronde', rond: 'ronde', gros: 'ronde', grosse: 'ronde', costaud: 'costaud',
                               musclee: 'costaud', muscle: 'costaud', fort: 'costaud', forte: 'costaud', grande: 'grande', grand: 'grande', elancee: 'grande' };
@@ -184,6 +186,16 @@
     if (coiffureBrute && !coiffureDemandee) corrections.push(`coiffure « ${a.coiffure} » inconnue : « ${coiffure} » retenue`);
     const accessoires = normaliserTexte(a.accessoire || a.accessoires).split(/[,+ ]+/).filter(Boolean)
       .map(x => Object.keys(ACCESSOIRES).find(k => k.startsWith(x.slice(0, 5)))).filter(Boolean);
+    // Voix : le genre se déclare (genre=homme|femme). À défaut, le timbre grave/aigu sert d'indice ;
+    // sinon la voix reste neutre (choisie de façon stable d'après l'identifiant).
+    const genreBrut = normaliserTexte(a.genre || a.sexe);
+    const timbre = normaliserTexte(def.voix || a.voix);
+    let genre = ALIAS_GENRES[genreBrut] || null;
+    if (genreBrut && !genre) corrections.push(`genre « ${a.genre || a.sexe} » inconnu`);
+    if (!genre) {
+      genre = timbre === 'grave' ? 'homme' : timbre === 'aigue' ? 'femme' : 'neutre';
+      corrections.push(`genre de voix non précisé : voix ${genre === 'neutre' ? 'neutre' : 'd\'' + genre} attribuée (ajoute genre=homme ou genre=femme)`);
+    }
     const niveau = REGLES.niveaux[normaliserTexte(a.stylisation)] ? normaliserTexte(a.stylisation) : 'marque';
 
     const base = AGES[age], sil = SILHOUETTES[silhouette];
@@ -221,7 +233,13 @@
         membres: base.membres * sil.membres, jambes: base.jambes * (silhouette === 'grande' ? 1.12 : 1), voute: base.voute
       },
       palette: { peau, cheveux, iris, tenue, accent, bas: assombrir(tenue, 0.45), chaussures: assombrir(accent, 0.55) },
-      voix: def.voix || null
+      voix: {
+        genre,
+        timbre: timbre === 'grave' || timbre === 'aigue' ? timbre : null,
+        // Hauteur et débit de base : les enfants parlent plus haut, les seniors plus posément.
+        hauteur: (timbre === 'grave' ? 0.88 : timbre === 'aigue' ? 1.12 : 1) * (age === 'enfant' ? 1.22 : age === 'ado' ? 1.06 : age === 'senior' ? 0.95 : 1),
+        debit: age === 'enfant' ? 1.05 : age === 'senior' ? 0.92 : 1
+      }
     };
     return { fiche, rapport: verifier(fiche, corrections) };
   }
@@ -239,6 +257,7 @@
       { regle: 'Coiffure de la bible', ok: !!COIFFURES[fiche.coiffure], detail: fiche.coiffure },
       { regle: 'Accessoires de la bible', ok: fiche.accessoires.every(x => ACCESSOIRES[x]), detail: fiche.accessoires.join(', ') || 'aucun' },
       { regle: 'Tenue dans la gamme de couleurs', ok: dansGamme(fiche.palette.tenue), detail: fiche.palette.tenue },
+      { regle: 'Voix définie', ok: !!fiche.voix && ['homme', 'femme', 'neutre'].includes(fiche.voix.genre), detail: fiche.voix ? fiche.voix.genre + (fiche.voix.timbre ? ', ' + fiche.voix.timbre : '') : '—' },
       { regle: 'Taille plausible', ok: fiche.taille >= REGLES.tailleMin && fiche.taille <= REGLES.tailleMax, detail: fiche.taille.toFixed(2) + ' m' }
     ];
     return { conforme: regles.every(r => r.ok), regles, corrections };

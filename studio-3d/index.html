@@ -160,6 +160,8 @@
     .options label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 
     #etat-export { color: var(--alerte); font-size: 0.9rem; margin: 10px 0 0; min-height: 1.2em; }
+    #etat-voix { color: var(--encre-douce); font-size: 0.9rem; margin: 10px 0 0; }
+    #etat-voix:empty { display: none; }
 
     .grille-bas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
 
@@ -265,10 +267,10 @@
           <summary>Syntaxe du scénario</summary>
           <ul>
             <li><code>TITRE: Mon film</code></li>
-            <li><code>PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | voix=aigue | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe</code>
+            <li><code>PERSONNAGE: ALICE | genre=femme | couleur=#d1495b | taille=1.66 | voix=aigue | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe</code>
               — âges : enfant, ado, adulte, senior ; silhouettes : equilibree, fine, ronde, costaud, grande ; coiffures : courte, herissee,
               couettes, chignon, longue, frange, bouclee, chauve ; accessoires : lunettes, chapeau, casquette, echarpe, tablier, cravate, noeud.
-              Tous les personnages sont en cartoon et contrôlés par la bible graphique.</li>
+              Tous les personnages sont en cartoon et contrôlés par la bible graphique. <code>genre=homme</code> ou <code>genre=femme</code> choisit la voix.</li>
             <li>En-tête de scène : <code>SCÈNE 2 — INT. CAFÉ — NUIT</code> ou <code>EXT. RUE - JOUR</code>.
               Le lieu choisit le décor (place, rue, forêt, salon, café, bureau) ; INT/EXT et le moment choisissent l'éclairage.</li>
             <li>Dialogue : <code>ALICE: (en colère) Texte de la réplique</code> — l'indication entre parenthèses règle l'émotion
@@ -304,7 +306,14 @@
         </div>
         <div class="options">
           <label><input type="checkbox" id="opt-soustitres" checked> Sous-titres</label>
-          <label><input type="checkbox" id="opt-voix"> Voix de synthèse (aperçu)</label>
+          <label>Voix
+            <select id="opt-voix">
+              <option value="aucune">Aucune</option>
+              <option value="navigateur" selected>Voix du navigateur</option>
+              <option value="piper">Voix neuronales (Piper)</option>
+            </select>
+          </label>
+          <button type="button" id="preparer-voix" hidden title="Télécharge les modèles de voix (première fois) puis synthétise toutes les répliques">Préparer les voix</button>
           <label><input type="checkbox" id="opt-cinema" checked> Format 2.39:1</label>
           <label title="Bloom, profondeur de champ, flares, rayons de lumière, étalonnage, grain"><input type="checkbox" id="opt-vfx" checked> Post-production cinéma (VFX)</label>
           <label>Rendu
@@ -321,6 +330,7 @@
           <button type="button" id="export-plan">Plan de tournage (JSON)</button>
           <button type="button" id="ouvrir-atelier">Planches personnages</button>
         </div>
+        <p id="etat-voix" role="status"></p>
         <p id="etat-export" role="status"></p>
       </div>
 
@@ -365,6 +375,7 @@
   <script src="src/personnages.js"></script>
   <script src="src/vfx.js"></script>
   <script src="src/stage.js"></script>
+  <script src="src/voix.js"></script>
   <script src="src/atelier.js"></script>
   <script src="src/app.js"></script>
 </body>

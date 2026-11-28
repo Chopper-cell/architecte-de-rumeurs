@@ -132,10 +132,14 @@ Avant d'utiliser un personnage, ouvre « Planches personnages » dans le studio.
 
 Elle affiche aussi le contrôle de conformité (chaque règle et l'audit « 100 % cartoon ») et la palette. Le bandeau final indique « PERSONNAGE VALIDÉ » ou « NON CONFORME ». La planche s'exporte en PNG.
 
+## Voix
+
+Chaque fiche contient une voix : genre (`homme`, `femme` ou `neutre`), timbre (`grave`, `aigue`) et hauteur et débit de base selon l'âge. Un enfant parle plus haut, un senior plus posément. Si `genre=` n'est pas précisé, le timbre sert d'indice (`grave` donne une voix d'homme, `aigue` une voix de femme). Sinon la voix reste neutre, et la bible le signale.
+
 ## Déclarer un personnage
 
 ```text
-PERSONNAGE: LÉA | couleur=#9b5de5 | taille=1.20 | age=enfant | silhouette=ronde | coiffure=bouclee | accessoire=casquette | stylisation=extreme
+PERSONNAGE: LÉA | genre=femme | couleur=#9b5de5 | taille=1.20 | age=enfant | silhouette=ronde | coiffure=bouclee | accessoire=casquette | stylisation=extreme
 ```
 
 Tous les attributs sont facultatifs. Quand un attribut manque, la bible choisit une valeur conforme. Elle part du nom du personnage, donc le même nom donne toujours la même apparence.

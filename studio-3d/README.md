@@ -19,6 +19,7 @@ texte du scénario
                   météo, caméra) puis compose l'image (sous-titres, cartons, fondus)
   → bible.js      bible graphique : normalise et contrôle chaque personnage (cartoon obligatoire)
   → personnages.js modélisation cartoon, rig facial, mains, squash and stretch
+  → voix.js       voix homme / femme : navigateur ou Piper, intonation par émotion, piste audio
   → atelier.js    planches de validation des personnages
   → vfx.js        post-production HDR : bloom, flares, rayons, profondeur de champ, étalonnage
   → app.js        interface : lecture, frise, découpage, voix, exports
@@ -44,7 +45,7 @@ LUMIÈRE: orage
 | Élément | Effet |
 |---|---|
 | `SCÈNE n — INT./EXT. LIEU — MOMENT` | Nouveau décor. Le lieu choisit le décor (place, rue, forêt, salon, café, bureau), INT/EXT et le moment (jour, aube, soir, nuit) choisissent l'éclairage. |
-| `PERSONNAGE: NOM \| couleur=… \| taille=… \| age=… \| silhouette=… \| coiffure=… \| accessoire=…` | Fiche de personnage. Âges : enfant, ado, adulte, senior. Silhouettes : equilibree, fine, ronde, costaud, grande. Coiffures : courte, herissee, couettes, chignon, longue, frange, bouclee, chauve. Accessoires : lunettes, chapeau, casquette, echarpe, tablier, cravate, noeud. Autres attributs : `cheveux`, `peau`, `iris`, `accent`, `voix`, `stylisation` (modere, marque, extreme). |
+| `PERSONNAGE: NOM \| genre=homme ou femme \| couleur=… \| taille=… \| age=… \| silhouette=… \| coiffure=… \| accessoire=…` | Fiche de personnage. Âges : enfant, ado, adulte, senior. Silhouettes : equilibree, fine, ronde, costaud, grande. Coiffures : courte, herissee, couettes, chignon, longue, frange, bouclee, chauve. Accessoires : lunettes, chapeau, casquette, echarpe, tablier, cravate, noeud. Autres attributs : `cheveux`, `peau`, `iris`, `accent`, `voix`, `stylisation` (modere, marque, extreme). |
 | `NOM: (indication) réplique` | Dialogue. L'indication fixe l'émotion jouée : colère, peur, inquiétude, tristesse, joie, surprise, chuchote, ironie, calme. Le format classique (nom seul sur une ligne, réplique dessous) est aussi accepté. |
 | `[action]` | Verbes reconnus : entre, sort, marche/va/rejoint, court, s'assoit, se lève, salue, pointe, hoche la tête, secoue la tête, croise les bras, se retourne, sursaute, rit, pleure, réfléchit, danse, regarde, chuchote. Destinations : un personnage ou un repère du décor (porte, banc, table, fontaine, comptoir, gauche, droite, centre, fond…). |
 | `CAMÉRA:` | Impose le cadrage du plan suivant : large, plan moyen, plan à deux, amorce, gros plan, plongée, contre-plongée, travelling. |
@@ -96,15 +97,28 @@ Mise en scène :
 - **caméra selon l'émotion** : caméra à l'épaule nerveuse pour la colère, effet « Vertigo » (travelling compensé) pour la peur, zoom éclair pour la surprise, profondeur de champ plus courte pour la tristesse et les chuchotements ;
 - **montage** : ouverture sur plan de grue avec titre en surimpression, incrustation du lieu à chaque scène, format 2.39:1 par défaut, plan final de grue sur le carton « FIN ».
 
+## Voix des personnages
+
+Chaque personnage a une voix d'homme ou de femme, déclarée avec `genre=homme` ou `genre=femme` dans sa ligne `PERSONNAGE:`. Le timbre (`voix=grave` ou `voix=aigue`) et l'âge ajustent la hauteur et le débit. L'émotion de chaque réplique règle l'intonation : la tristesse ralentit et baisse la voix, la peur accélère et la monte, le chuchotement baisse le volume, etc. Deux moteurs sont disponibles, au choix dans le menu « Voix » :
+
+| Moteur | Qualité | Dans la vidéo exportée | Contraintes |
+|---|---|---|---|
+| **Voix du navigateur** | Dépend de l'appareil : très naturelle sur Microsoft Edge (voix « Online (Natural) »), correcte sur Chrome et macOS | Non, aperçu seulement | Aucune. Le studio choisit la voix la plus naturelle du bon genre, différente pour chaque personnage tant que l'appareil en propose assez |
+| **Voix neuronales (Piper)** | Voix de synthèse neuronales, calculées sur l'ordinateur : femmes Siwis et Jessica, hommes Tom, Pierre et Gilles | **Oui**, mixées et synchronisées | Le bouton « Préparer les voix » télécharge d'abord les modèles depuis Hugging Face (plusieurs dizaines de Mo par voix) et les bibliothèques ONNX Runtime et espeak-ng depuis cdnjs et jsDelivr. Les modèles restent ensuite en cache dans le navigateur |
+
+Avec Piper, la durée de chaque réplique s'aligne sur la durée réelle de la voix, et l'image suit l'horloge audio : les lèvres et le son ne se décalent pas.
+
 ## Exports
 
-- **Vidéo WebM** : enregistrement du rendu (image, sous-titres, cartons) via `MediaRecorder`. L'enregistrement se fait en temps réel.
+- **Vidéo WebM** : enregistrement du rendu (image, sous-titres, cartons, et voix neuronales si elles sont préparées) via `MediaRecorder`. L'enregistrement se fait en temps réel.
 - **Capture PNG** de l'image courante.
 - **Plan de tournage JSON** : tout le découpage, réutilisable dans un autre outil (Blender, moteur de jeu…).
 
 ## Limites actuelles
 
-- La voix de synthèse utilise l'API du navigateur : elle sert à l'aperçu, mais elle n'est **pas** enregistrée dans la vidéo exportée, qui est muette.
+- Les voix du navigateur ne peuvent pas être enregistrées dans la vidéo : pour une vidéo avec son, utilise les voix neuronales Piper.
+- Les voix neuronales demandent une connexion Internet pour le premier téléchargement, et quelques secondes de calcul par réplique. Piper ne règle pas directement la hauteur de voix : le studio la module légèrement par la vitesse de lecture.
+- Il n'y a ni musique ni bruitages.
 - Les personnages et les décors sont modélisés par le code, à partir de formes simples (sphères, capsules, cônes). On ne peut pas importer de modèles faits dans Blender ou Maya, et le niveau de détail reste celui d'une figurine, loin d'un film de grand studio.
 - Les déformations sont celles d'un rig articulé : articulations rigides, squash and stretch appliqué à tout le corps, blend shapes sur la bouche. Il n'y a pas de peau déformée par un squelette (skinning) : les coudes et genoux sont des volumes qui pivotent.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.

@@ -125,3 +125,16 @@ test('le film se termine par un plan de grue « FIN » dans la dernière scène'
   assert.ok(fin.fin <= plan.scenes[plan.scenes.length - 1].fin);
   assert.ok(fin.fin <= plan.duree);
 });
+
+test('les durées réelles des voix remplacent les durées estimées', () => {
+  const scenario = Parser.analyser(exemple);
+  const sans = Director.construirePlan(scenario);
+  const premiere = sans.temps.find(b => b.type === 'dialogue');
+  const cle = Director.cleReplique(premiere.personnage, premiere.texte);
+  const avec = Director.construirePlan(scenario, { durees: { [cle]: 7.25 } });
+  const b = avec.temps.find(x => x.type === 'dialogue');
+  assert.equal(Math.round((b.fin - b.debut) * 100) / 100, 7.25);
+  assert.ok(Math.abs(avec.duree - sans.duree - (7.25 - (premiere.fin - premiere.debut))) < 0.02);
+  // Les plans suivants sont décalés d'autant.
+  assert.ok(avec.temps[avec.temps.length - 1].debut > sans.temps[sans.temps.length - 1].debut);
+});
