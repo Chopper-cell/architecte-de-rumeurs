@@ -17,6 +17,7 @@
   const VITESSE_COURSE = 3.6;
   const DUREE_ETABLISSEMENT = 2.8;
   const DUREE_TITRE = 3.2;
+  const DUREE_FIN = 4;
 
   // ---------- Décors et éclairages ----------
 
@@ -204,6 +205,16 @@
     return Math.max(1.6, Math.round((0.7 + mots * rythme + ponctuation) * 100) / 100);
   }
 
+  // Une longue réplique est coupée par un plan de réaction sur l'interlocuteur, puis revient au locuteur.
+  function coupesReplique(cadre, debut, duree, interlocuteur) {
+    const coupes = [{ t: debut, plan: cadre }];
+    if (!interlocuteur || cadre.impose || duree < 4.2) return coupes;
+    const reaction = debut + duree * 0.55;
+    coupes.push({ t: reaction, plan: { type: 'gros_plan', sujet: interlocuteur, cible: cadre.sujet, reaction: true } });
+    if (duree >= 6) coupes.push({ t: debut + duree * 0.8, plan: { ...cadre, type: cadre.type === 'deux' ? 'amorce' : cadre.type } });
+    return coupes;
+  }
+
   function distance(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
 
   function placementsInitiaux(ids, decor) {
@@ -379,7 +390,8 @@
           }
           plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'dialogue', debut: t, fin: t + duree,
                             personnage: id, interlocuteur, texte: x.texte, emotion: x.emotion, indication: x.indication,
-                            plan: cadre, description: `${nomDe(plan, id)} : « ${abreger(x.texte)} »`, ligne: x.ligne });
+                            plan: cadre, coupes: coupesReplique(cadre, t, duree, interlocuteur),
+                            description: `${nomDe(plan, id)} : « ${abreger(x.texte)} »`, ligne: x.ligne });
           finirDos(id, t);
           if (x.emotion === 'joie' && x.indication && /ri/.test(normaliser(x.indication))) {
             plan.gestes.push({ personnage: id, debut: t, fin: t + Math.min(duree, 2), type: 'rire' });
@@ -487,6 +499,13 @@
         t += duree + 0.1;
       });
 
+      // Dernière scène : plan de grue qui s'élève sur le carton « FIN ».
+      if (indexScene === scenario.scenes.length - 1) {
+        plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'fin', debut: t, fin: t + DUREE_FIN,
+                          plan: { type: 'grue' }, description: 'Plan final — FIN' });
+        t += DUREE_FIN;
+      }
+
       // Petite respiration de fin de scène.
       t += 0.6;
       scene.fin = t;
@@ -524,6 +543,15 @@
       if (liste[m].debut <= t) { trouve = liste[m]; bas = m + 1; } else haut = m - 1;
     }
     return trouve;
+  }
+
+  // Cadrage actif à l'instant t (tient compte des plans de réaction).
+  function cadreA(temps, t) {
+    if (!temps) return { type: 'large' };
+    if (!temps.coupes) return temps.plan;
+    let c = temps.coupes[0];
+    for (const x of temps.coupes) if (x.t <= t) c = x;
+    return c.plan;
   }
 
   function sceneA(plan, t) {
@@ -579,7 +607,7 @@
   }
 
   return {
-    construirePlan, tempsA, sceneA, positionA, visibleA, postureA, eclairageA,
+    construirePlan, tempsA, cadreA, sceneA, positionA, visibleA, postureA, eclairageA,
     analyserAction, choisirDecor, choisirEclairage, dureeReplique, DECORS, ECLAIRAGES
   };
 });

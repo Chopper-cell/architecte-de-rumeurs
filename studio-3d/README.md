@@ -17,6 +17,7 @@ texte du scénario
                   postures, découpage caméra, éclairages  →  « plan de tournage » (JSON)
   → stage.js      plateau 3D : évalue le plan à l'instant t (décor, animation, lumière,
                   météo, caméra) puis compose l'image (sous-titres, cartons, fondus)
+  → vfx.js        post-production HDR : bloom, flares, rayons, profondeur de champ, étalonnage
   → app.js        interface : lecture, frise, découpage, voix, exports
 ```
 
@@ -48,7 +49,33 @@ LUMIÈRE: orage
 | `DÉCOR:` | Force un décor. |
 | `PAUSE: 2` | Plan muet de 2 s. |
 
-Sans directive, le réalisateur choisit seul : plan d'ensemble à l'ouverture de chaque scène, plan à deux au premier échange, champ/contrechamp en amorce ensuite, gros plan pour les répliques longues, tristes ou chuchotées, contre-plongée pour la colère, travelling pour les déplacements, avec la règle des 180° respectée.
+Sans directive, le réalisateur choisit seul : plan d'ensemble à l'ouverture de chaque scène, plan à deux au premier échange, champ/contrechamp en amorce ensuite, gros plan pour les répliques longues, tristes ou chuchotées, contre-plongée pour la colère, travelling pour les déplacements, plan de réaction au milieu des longues répliques, avec la règle des 180° respectée.
+
+## Rendu cinématographique (VFX)
+
+L'image passe par une post-production en temps réel (`src/vfx.js`), désactivable avec la case « Post-production cinéma (VFX) » :
+
+| Effet | Rôle |
+|---|---|
+| Rendu HDR + tone mapping ACES | Hautes lumières qui saturent en douceur, comme sur pellicule. |
+| Bloom sur 3 niveaux | Halo autour des lampes, fenêtres, éclairs et reflets. |
+| Flare anamorphique | Traînées horizontales bleutées sur les sources très lumineuses. |
+| Rayons crépusculaires | Faisceaux de lumière quand le soleil est dans le champ (aube, crépuscule). |
+| Profondeur de champ | Arrière-plan flou sur les plans serrés, avec bascule de point en champ/contrechamp. |
+| Étalonnage par ambiance | Contraste, saturation, ombres bleutées et hautes lumières chaudes, selon la lumière et l'émotion. |
+| Vignettage, grain, aberration chromatique | Texture d'objectif et de pellicule. |
+
+Sur le plateau :
+- ciel en dégradé avec halo solaire, étoiles la nuit, cônes de lumière volumétriques sous les lampes ;
+- pluie en traits, sol mouillé et brillant, neige, nappes de brume, poussière en suspension ;
+- éclairage « trois points » qui suit chaque plan : lumière principale de trois quarts et contre-jour qui détache la silhouette.
+
+Mise en scène :
+- **visages** : sourcils et bouche expressifs selon l'émotion, reflets dans les yeux, synchronisation labiale calée sur les lettres de la réplique ;
+- **écoute** : l'interlocuteur réagit (hochements, expression en écho) et les longues répliques sont coupées par un plan de réaction ;
+- **corps** : report du poids d'une jambe sur l'autre, rotation des hanches et des épaules à la marche ;
+- **caméra selon l'émotion** : caméra à l'épaule nerveuse pour la colère, effet « Vertigo » (travelling compensé) pour la peur, zoom éclair pour la surprise, profondeur de champ plus courte pour la tristesse et les chuchotements ;
+- **montage** : ouverture sur plan de grue avec titre en surimpression, incrustation du lieu à chaque scène, format 2.39:1 par défaut, plan final de grue sur le carton « FIN ».
 
 ## Exports
 
@@ -61,7 +88,8 @@ Sans directive, le réalisateur choisit seul : plan d'ensemble à l'ouverture de
 - La voix de synthèse utilise l'API du navigateur : elle sert à l'aperçu, mais elle n'est **pas** enregistrée dans la vidéo exportée, qui est muette.
 - Les personnages sont des mannequins stylisés générés par le code, sans import de modèles 3D.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.
-- Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images.
+- Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images. La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
+- La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.
 
 ## Tests
 

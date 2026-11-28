@@ -16,7 +16,7 @@ ALICE: Personne. Enfin… tout le monde. On l'a vu monter dans une voiture noire
 [Bruno croise les bras.]
 BRUNO: (perplexe) Une voiture noire. C'est tout ?
 [Chloé entre et rejoint Alice.]
-CHLOÉ: (essoufflée) Vous parlez du boulanger ? Il paraît qu'il quitte le village !
+CHLOÉ: (paniquée) Vous parlez du boulanger ? Il paraît qu'il quitte le village !
 CAMÉRA: gros plan BRUNO
 BRUNO: (surpris) Voilà comment une rumeur prend trois étages en une minute.
 [Alice pointe Chloé.]

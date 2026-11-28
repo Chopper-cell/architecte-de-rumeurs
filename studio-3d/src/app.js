@@ -7,10 +7,10 @@
   const $ = sel => document.querySelector(sel);
   const CLE_STOCKAGE = 'studio3d.scenario';
 
-  const COULEURS_TYPES = { titre: '#5b4a6e', etablissement: '#3c6e71', dialogue: '#7b3f98', action: '#c27c2c', pause: '#555' };
+  const COULEURS_TYPES = { titre: '#5b4a6e', etablissement: '#3c6e71', dialogue: '#7b3f98', action: '#c27c2c', pause: '#555', fin: '#8a3b2e' };
   const NOMS_PLANS = {
     titre: 'Titre', large: 'Plan large', deux: 'Plan à deux', amorce: 'Champ / contrechamp', moyen: 'Plan moyen',
-    gros_plan: 'Gros plan', plongee: 'Plongée', contre_plongee: 'Contre-plongée', travelling: 'Travelling'
+    gros_plan: 'Gros plan', plongee: 'Plongée', contre_plongee: 'Contre-plongée', travelling: 'Travelling', grue: 'Plan de grue'
   };
 
   function formaterTemps(s) {
@@ -113,7 +113,7 @@
         li.innerHTML = `<button type="button">
             <span class="tc">${formaterTemps(b.debut)}</span>
             <span class="type" style="background:${COULEURS_TYPES[b.type]}">${NOMS_PLANS[b.plan.type] || b.plan.type}</span>
-            <span class="desc">${echapper(b.description)}${b.emotion && b.emotion !== 'neutre' ? ` <em>(${b.emotion})</em>` : ''}</span>
+            <span class="desc">${echapper(b.description)}${b.emotion && b.emotion !== 'neutre' ? ` <em>(${b.emotion})</em>` : ''}${b.coupes && b.coupes.length > 1 ? ' <em>+ réaction</em>' : ''}</span>
             ${sc && b.type === 'etablissement' ? `<span class="lieu">Sc. ${sc.numero} · ${echapper(sc.nomDecor)}</span>` : ''}
           </button>`;
         li.querySelector('button').addEventListener('click', () => sauter(b.debut + 0.01));
@@ -273,6 +273,12 @@
     });
     $('#opt-soustitres').addEventListener('change', e => plateau.reglerOptions({ sousTitres: e.target.checked }));
     $('#opt-cinema').addEventListener('change', e => plateau.reglerOptions({ cinemascope: e.target.checked }));
+    $('#opt-vfx').addEventListener('change', e => plateau.reglerOptions({ vfx: e.target.checked }));
+    if (!plateau.vfxDisponible) {
+      $('#opt-vfx').checked = false;
+      $('#opt-vfx').disabled = true;
+      etatExport.textContent = 'Post-production indisponible sur ce navigateur : rendu standard.';
+    }
     $('#opt-voix').addEventListener('change', e => {
       voixActive = e.target.checked;
       if (!racine.speechSynthesis && voixActive) etatExport.textContent = 'Synthèse vocale indisponible dans ce navigateur.';

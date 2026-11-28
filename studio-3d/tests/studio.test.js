@@ -98,3 +98,30 @@ test('tempsA trouve le plan actif par recherche binaire', () => {
   const plan = Director.construirePlan(Parser.analyser(exemple));
   for (const b of plan.temps) assert.equal(Director.tempsA(plan, b.debut + 0.001), b);
 });
+
+test('les longues répliques sont coupées par un plan de réaction', () => {
+  const plan = Director.construirePlan(Parser.analyser(exemple));
+  const longues = plan.temps.filter(b => b.type === 'dialogue' && b.fin - b.debut >= 4.2 && b.interlocuteur && !b.plan.impose);
+  assert.ok(longues.length > 0);
+  for (const b of longues) {
+    const reaction = b.coupes.find(c => c.plan.reaction);
+    assert.ok(reaction, `réaction attendue pour « ${b.texte} »`);
+    assert.equal(reaction.plan.sujet, b.interlocuteur);
+    assert.ok(reaction.t > b.debut && reaction.t < b.fin);
+    assert.equal(Director.cadreA(b, b.debut + 0.01), b.plan);
+    assert.equal(Director.cadreA(b, reaction.t + 0.01), reaction.plan);
+  }
+  // Une réplique courte garde un seul cadrage.
+  const courte = plan.temps.find(b => b.type === 'dialogue' && b.fin - b.debut < 4.2);
+  assert.equal(courte.coupes.length, 1);
+});
+
+test('le film se termine par un plan de grue « FIN » dans la dernière scène', () => {
+  const plan = Director.construirePlan(Parser.analyser(exemple));
+  const fin = plan.temps[plan.temps.length - 1];
+  assert.equal(fin.type, 'fin');
+  assert.equal(fin.plan.type, 'grue');
+  assert.equal(fin.scene, plan.scenes.length - 1);
+  assert.ok(fin.fin <= plan.scenes[plan.scenes.length - 1].fin);
+  assert.ok(fin.fin <= plan.duree);
+});

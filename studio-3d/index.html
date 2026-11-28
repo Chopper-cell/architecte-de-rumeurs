@@ -282,11 +282,13 @@
           <span><i style="background:#3c6e71"></i>Établissement</span>
           <span><i style="background:#7b3f98"></i>Dialogue</span>
           <span><i style="background:#c27c2c"></i>Action</span>
+          <span><i style="background:#8a3b2e"></i>Fin</span>
         </div>
         <div class="options">
           <label><input type="checkbox" id="opt-soustitres" checked> Sous-titres</label>
           <label><input type="checkbox" id="opt-voix"> Voix de synthèse (aperçu)</label>
-          <label><input type="checkbox" id="opt-cinema"> Format 2.39:1</label>
+          <label><input type="checkbox" id="opt-cinema" checked> Format 2.39:1</label>
+          <label title="Bloom, profondeur de champ, flares, rayons de lumière, étalonnage, grain"><input type="checkbox" id="opt-vfx" checked> Post-production cinéma (VFX)</label>
           <label>Rendu
             <select id="opt-resolution">
               <option value="1280x720" selected>1280 × 720</option>
@@ -329,6 +331,7 @@
   <script src="exemples/la-rumeur-du-boulanger.js"></script>
   <script src="src/parser.js"></script>
   <script src="src/director.js"></script>
+  <script src="src/vfx.js"></script>
   <script src="src/stage.js"></script>
   <script src="src/app.js"></script>
 </body>
