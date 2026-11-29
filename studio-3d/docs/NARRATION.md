@@ -5,7 +5,7 @@ Feuille de route : `docs/AUDIT-STUDIO-NARRATIF.md` (phases N1 → N6, validées 
 | Phase | État |
 |---|---|
 | **N1 — Socle narratif** | **Fait** : projet v3, migration, chapitres, personnages, antagonistes (fiche secrète), mystères, histoire de l'univers, protection des chapitres validés, IndexedDB et copies de sécurité, bible Markdown |
-| N2 — Tableau de bord | À faire |
+| N2 — Tableau de bord | Commencé : **sélecteur de chapitres** (`src/interface/chapitres.js` : ouvrir un chapitre, voir sa fiche, titre, statut, ajouter un chapitre ; testé de bout en bout) |
 | N3 — Validation, mémoire, continuité | À faire (la structure `effets` et `memoire.instantanes` est prête) |
 | N4 — Analyse et tableau TikTok | À faire |
 | N5 — Production TikTok | À faire |

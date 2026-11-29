@@ -105,6 +105,8 @@
     .bouton-fichier input { display: none; }
     .histoires { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bordure); font-size: 0.92rem; }
     #histoire { flex: 1 1 220px; }
+    .champ { background: var(--panneau-clair); color: var(--encre); border: 1px solid var(--bordure); border-radius: 6px; padding: 6px 8px; font-size: 0.9rem; }
+    #fiche-chapitre li { margin-bottom: 4px; }
 
     .ecran {
       position: relative;
@@ -332,6 +334,18 @@
         </div>
         <div class="histoires">
           <p id="etat-narration" class="aide" role="status"></p>
+          <label for="chapitre">Chapitre ouvert</label>
+          <div class="boutons" style="margin-top:6px">
+            <select id="chapitre" style="flex:1 1 240px" title="Choisir un chapitre l'ouvre dans le studio (annulable avec Ctrl + Z)"></select>
+            <button type="button" id="ajouter-chapitre" title="Ajoute un chapitre à la saison et l'ouvre">+ Chapitre</button>
+          </div>
+          <div class="boutons">
+            <label>Titre <input type="text" id="titre-chapitre" style="width:200px" class="champ"></label>
+            <label>Statut <select id="statut-chapitre">
+              <option value="idee">idée</option><option value="brouillon">brouillon</option><option value="pret">prêt</option><option value="valide">validé (phase N3)</option>
+            </select></label>
+          </div>
+          <ul id="fiche-chapitre" class="aide" style="padding-left:18px;margin:6px 0 10px"></ul>
           <label for="copies">Copies de sécurité (automatiques, dans ce navigateur)</label>
           <div class="boutons" style="margin-top:6px">
             <select id="copies" style="flex:1 1 220px"></select>

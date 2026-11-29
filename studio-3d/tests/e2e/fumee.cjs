@@ -244,6 +244,26 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   verifier((await page.innerText('#atelier-etat')).includes('conforme à la bible graphique, 100 % cartoon'), 'planche de validation du modèle importé');
   await page.click('#atelier-fermer');
 
+  // Série : ouvrir le projet de la série et naviguer entre ses chapitres.
+  await page.setInputFiles('#importer', path.join(racine, 'series', 'les-rumeurs-de-valbrume.studio.json'));
+  await page.waitForFunction(() => studio.plan.titre.startsWith('Chapitre 1'), null, { timeout: 15000 });
+  const nbChapitres = await page.evaluate(() => document.querySelectorAll('#chapitre option').length);
+  verifier(nbChapitres === 20, `série ouverte : ${nbChapitres} chapitres dans le sélecteur`);
+  const ch5 = await page.evaluate(() => [...document.querySelectorAll('#chapitre option')].find(o => o.textContent.startsWith('5.')).value);
+  await page.selectOption('#chapitre', ch5);
+  await page.waitForFunction(() => document.querySelector('#scenario').value.includes('Chapitre 5 — Fausse voix'), null, { timeout: 10000 });
+  verifier((await page.innerText('#fiche-chapitre')).includes('il ne respire jamais'), 'chapitre 5 ouvert : scénario et fiche (accroche) affichés');
+  await page.selectOption('#statut-chapitre', 'brouillon');
+  verifier(await page.evaluate(() => studio.historique.projet.narration.chapitres.find(c => c.numero === 5).statut === 'brouillon'), 'statut du chapitre modifié');
+  await page.click('#ajouter-chapitre');
+  verifier(await page.evaluate(() => document.querySelectorAll('#chapitre option').length === 21 && document.querySelector('#titre-chapitre').value === 'Nouveau chapitre'), 'chapitre ajouté et ouvert');
+  await page.click('#annuler');
+  await page.click('#annuler');
+  await page.click('#annuler');
+  await page.waitForTimeout(200);
+  const retourSerie = await page.evaluate(() => [document.querySelectorAll('#chapitre option').length, studio.plan.titre]);
+  verifier(retourSerie[0] === 20 && retourSerie[1].startsWith('Chapitre 1'), 'Annuler : retour à 20 chapitres et au chapitre 1');
+
   // Page de diagnostic : chargement sans erreur.
   const diag = await ctx.newPage();
   diag.on('pageerror', e => erreurs.push('diagnostic : ' + e.message));

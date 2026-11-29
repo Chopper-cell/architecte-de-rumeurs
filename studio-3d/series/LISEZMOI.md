@@ -1,5 +1,13 @@
 # Séries du studio
 
+## Ouvrir la série dans le studio
+
+1. Ouvre `studio-3d/index.html` (double-clic).
+2. Panneau **Scénario** → **Ouvrir…** → choisis `studio-3d/series/les-rumeurs-de-valbrume.studio.json`.
+3. Liste **Chapitre ouvert** : choisis un chapitre ; il s'ouvre dans le studio (scénario, rendu 3D, timeline). Sa fiche (objectif, accroche, fin prévue) s'affiche dessous.
+
+Seul le chapitre 1 est écrit pour l'instant ; les chapitres 2 à 20 sont des fiches (« à écrire »), écrits un par un après validation du précédent.
+
 | Fichier | Rôle |
 |---|---|
 | `les-rumeurs-de-valbrume.studio.json` | **Projet de la série** (source de vérité) : univers, saisons, chapitres, personnages, mystères, mémoire. Ouvrir dans le studio : « Ouvrir… ». |

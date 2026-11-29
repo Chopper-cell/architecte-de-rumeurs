@@ -13,6 +13,7 @@ import * as Projet from '../noyau/projet.ts';
 import { Historique, chargerHistoire, modifierScenario, reglerOption, remplacerProjet, changerFormat, retoucherTemps, retoucherScene, effacerRetouches } from '../noyau/commandes.ts';
 import { creerTimeline } from '../interface/timeline.js';
 import { creerGestionScenes } from '../interface/scenes.js';
+import { creerSelecteurChapitres } from '../interface/chapitres.js';
 import * as Cadrage from '../scene/cadrage.ts';
 import * as Mp4 from '../export/mp4.ts';
 import { Bibliotheque } from '../bibliotheque/bibliotheque.ts';
@@ -670,7 +671,9 @@ async function demarrer() {
     telecharger(nomFichier(historique.projet.titre + '-bible', 'md'), exporterBible(historique.projet, { avecSecrets }), 'text/markdown');
   });
 
+  const selecteurChapitres = creerSelecteurChapitres({ projet: () => historique.projet, executer: c => executer(c) });
   function afficherNarration() {
+    selecteurChapitres.afficher();
     const n = historique.projet.narration;
     const c = Projet.chapitreCourant(historique.projet);
     $('#etat-narration').textContent = n.mode === 'serie'
