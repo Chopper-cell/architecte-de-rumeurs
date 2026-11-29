@@ -112,17 +112,23 @@
           "id": "s-1",
           "numero": 1,
           "titre": "Saison 1",
-          "theme": "",
-          "conflitCentral": "Le vote sur la vente de la forêt à Helix Climat, dans trois mois, pendant que l'Architecte divise le village par des rumeurs fabriquées.",
+          "theme": "Peut-on réparer un mensonge sans en fabriquer un autre ?",
+          "conflitCentral": "En trois mois, jusqu'au vote sur la vente de la forêt, trois forces se disputent la vérité : Helix Climat veut l'étouffer, Lucas (l'Architecte) veut l'imposer par le mensonge, la troupe veut la prouver. Enjeux : la forêt et la fin de la brume (village), l'amitié (troupe), son père (Chloé).",
           "antagoniste": "lucas",
-          "intriguesSecondaires": [],
+          "intriguesSecondaires": [
+            "L'enquête sur les rumeurs (fil principal) : billets triangulaires, fausses voix, drones ; de l'Architecte jusqu'à Lucas.",
+            "La brume et Helix (aventure, science-fiction) : l'alimentation du moulin, les tunnels, Nébule ; poursuites, infiltrations, évasions.",
+            "Les secrets intimes (émotion) : l'article de 2021 entre Alice et Chloé, le passé de Bruno, le mensonge de Nadia ; chaque révélation arrive au pire moment."
+          ],
           "mysteres": [
             "m-1",
             "m-2",
             "m-3",
             "m-4"
           ],
-          "revelationsPrevues": [],
+          "revelationsPrevues": [
+            "Point de non-retour (milieu de saison) : piégée par une fausse voix, Alice publie dans L'Écho une rumeur contre le maire, qui s'avère fausse ; le village se retourne contre elle, et elle comprend qu'elle a refait l'erreur de son père."
+          ],
           "climax": "",
           "conclusion": "",
           "ouvertureSuite": "",
@@ -169,8 +175,7 @@
             "Ne lâche jamais une piste"
           ],
           "objectifs": [
-            "Sauver L'Écho de la faillite",
-            "Découvrir qui fabrique les rumeurs"
+            "Le scoop qui sauvera L'Écho"
           ],
           "motivations": [
             "Prouver qu'une information peut encore être vraie"
@@ -181,7 +186,7 @@
           "blessures": [
             "La culpabilité, enfouie, d'avoir participé à la rumeur qui a chassé les Ferrand."
           ],
-          "evolutionPrevue": "De colporteuse à chercheuse de vérité : elle devra reconnaître publiquement la faute de son père et la sienne."
+          "evolutionPrevue": "De colporteuse à chercheuse de vérité : elle devra reconnaître publiquement la faute de son père et la sienne. Obstacle : elle publie trop vite et devient, sans le savoir, l'outil de l'Architecte. Besoin : avouer l'article de 2021."
         },
         "relations": [
           {
@@ -231,8 +236,7 @@
             "Connaît le fonctionnement des machines d'Helix Climat"
           ],
           "objectifs": [
-            "Rester tranquille",
-            "Puis protéger Alice et Chloé"
+            "Rester en dehors de tout ça"
           ],
           "motivations": [
             "Se racheter"
@@ -243,7 +247,7 @@
           "blessures": [
             "Avoir fermé les yeux par confort."
           ],
-          "evolutionPrevue": "Du silence complice au lanceur d'alerte."
+          "evolutionPrevue": "Du silence complice au lanceur d'alerte. Obstacle : Iris détient les rapports qu'il a signés. Besoin : parler, même si ça lui coûte."
         },
         "relations": [
           {
@@ -295,7 +299,7 @@
             "Un regard neuf sur le village"
           ],
           "objectifs": [
-            "Construire un relais pour capter le réseau dans la vallée",
+            "Capter le réseau dans la vallée",
             "Comprendre pourquoi sa mère a peur de Valbrume"
           ],
           "motivations": [
@@ -307,7 +311,7 @@
           "blessures": [
             "L'absence de son père, et le silence de sa mère."
           ],
-          "evolutionPrevue": "De la tentation de la vengeance au choix de la vérité."
+          "evolutionPrevue": "De la tentation de la vengeance au choix de la vérité. Obstacle : Nadia lui ment ; son relais attire l'attention de Lucas. Besoin : choisir la vérité plutôt que la vengeance."
         },
         "relations": [
           {
@@ -365,8 +369,8 @@
             "Connaissance des tunnels du moulin"
           ],
           "objectifs": [
-            "Faire ressentir au village ce que la rumeur lui a fait",
-            "Empêcher Helix de récupérer la forêt et d'effacer les preuves"
+            "Que le village paie",
+            "La vérité sur 2021"
           ],
           "motivations": [
             "Réparer l'injustice de 2021",
@@ -379,7 +383,7 @@
           "blessures": [
             "Accusé à tort, rejeté par tout un village, séparé de sa fille."
           ],
-          "evolutionPrevue": "Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité."
+          "evolutionPrevue": "Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité. Obstacle : il n'a aucune preuve réelle. Besoin : laisser sa fille l'aider à la trouver."
         },
         "relations": [
           {
@@ -516,7 +520,7 @@
             "Drones de surveillance (lumière verte)"
           ],
           "objectifs": [
-            "Obtenir la forêt pour déterrer discrètement Nébule"
+            "Obtenir la forêt sans scandale"
           ],
           "motivations": [
             "Protéger Helix Climat et sa propre carrière"
@@ -525,7 +529,7 @@
             "Elle sait que Nébule tourne seule sous le moulin depuis 2021."
           ],
           "blessures": [],
-          "evolutionPrevue": "Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2)."
+          "evolutionPrevue": "Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2). Obstacles : la troupe, puis Lucas. Ne change pas cette saison."
         },
         "relations": [
           {
@@ -599,8 +603,8 @@
           "faiblesses": [],
           "forces": [],
           "objectifs": [
-            "Faire voter la vente de la forêt",
-            "Finir son mandat sans scandale"
+            "Que le vote passe",
+            "Que 2021 reste enterré"
           ],
           "motivations": [
             "L'argent d'Helix a sauvé le budget du village (et le sien)"
@@ -609,7 +613,7 @@
             "En 2021, il a accepté l'argent d'Helix et laissé accuser Lucas Ferrand."
           ],
           "blessures": [],
-          "evolutionPrevue": "Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible."
+          "evolutionPrevue": "Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible. Obstacle : les rumeurs le visent. Besoin : choisir entre sa place et sa conscience."
         },
         "relations": [
           {
@@ -654,8 +658,7 @@
           "faiblesses": [],
           "forces": [],
           "objectifs": [
-            "Empêcher Lucas d'aller trop loin",
-            "Protéger Chloé"
+            "Arrêter Lucas sans que Chloé apprenne la vérité"
           ],
           "motivations": [
             "L'amour de sa fille"
@@ -665,7 +668,7 @@
             "Elle a repris son nom de jeune fille pour effacer « Ferrand »."
           ],
           "blessures": [],
-          "evolutionPrevue": "Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation."
+          "evolutionPrevue": "Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation. Obstacle : Chloé enquête. Besoin : dire la vérité à sa fille."
         },
         "relations": [
           {
@@ -791,5 +794,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T20:00:00.000Z"
+  "modifieLe": "2026-11-29T21:00:00.000Z"
 }

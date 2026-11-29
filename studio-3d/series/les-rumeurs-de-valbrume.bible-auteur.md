@@ -99,7 +99,7 @@ _Exportée le 2026-11-29 · mode série · 1 chapitre(s)._
 
 **Forces** : Connaît tout le monde ; Ne lâche jamais une piste
 
-**Objectifs** : Sauver L'Écho de la faillite ; Découvrir qui fabrique les rumeurs
+**Objectifs** : Le scoop qui sauvera L'Écho
 
 **Motivations** :
 - Prouver qu'une information peut encore être vraie
@@ -107,7 +107,7 @@ _Exportée le 2026-11-29 · mode série · 1 chapitre(s)._
 **Blessures** :
 - La culpabilité, enfouie, d'avoir participé à la rumeur qui a chassé les Ferrand.
 
-**Évolution prévue** : De colporteuse à chercheuse de vérité : elle devra reconnaître publiquement la faute de son père et la sienne.
+**Évolution prévue** : De colporteuse à chercheuse de vérité : elle devra reconnaître publiquement la faute de son père et la sienne. Obstacle : elle publie trop vite et devient, sans le savoir, l'outil de l'Architecte. Besoin : avouer l'article de 2021.
 
 **Secrets** :
 - En 2021, l'article de son père a lancé la rumeur contre Lucas Ferrand. Alice, 14 ans, avait rapporté le bruit qui courait au café. Elle n'en a jamais parlé.
@@ -144,13 +144,13 @@ Modèle 3D : `PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b241
 **Forces** :
 - Connaît le fonctionnement des machines d'Helix Climat
 
-**Objectifs** : Rester tranquille ; Puis protéger Alice et Chloé
+**Objectifs** : Rester en dehors de tout ça
 
 **Motivations** : Se racheter
 
 **Blessures** : Avoir fermé les yeux par confort.
 
-**Évolution prévue** : Du silence complice au lanceur d'alerte.
+**Évolution prévue** : Du silence complice au lanceur d'alerte. Obstacle : Iris détient les rapports qu'il a signés. Besoin : parler, même si ça lui coûte.
 
 **Secrets** :
 - Ingénieur drones chez Helix Climat de 2028 à 2038 : il a signé des rapports de sécurité qu'il savait incomplets, concernant la vallée de Valbrume. Il a démissionné du jour au lendemain.
@@ -189,7 +189,7 @@ Modèle 3D : `PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1
 **Forces** : La technologie ; Un regard neuf sur le village
 
 **Objectifs** :
-- Construire un relais pour capter le réseau dans la vallée
+- Capter le réseau dans la vallée
 - Comprendre pourquoi sa mère a peur de Valbrume
 
 **Motivations** : Trouver sa place
@@ -197,7 +197,7 @@ Modèle 3D : `PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1
 **Blessures** :
 - L'absence de son père, et le silence de sa mère.
 
-**Évolution prévue** : De la tentation de la vengeance au choix de la vérité.
+**Évolution prévue** : De la tentation de la vengeance au choix de la vérité. Obstacle : Nadia lui ment ; son relais attire l'attention de Lucas. Besoin : choisir la vérité plutôt que la vengeance.
 
 **Secrets** :
 - Elle l'ignore au début : son père est Lucas Ferrand. Sa mère a repris son nom de jeune fille.
@@ -235,16 +235,14 @@ Modèle 3D : `PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a
 - Technologie (drones, voix de synthèse, relais satellite)
 - Connaissance des tunnels du moulin
 
-**Objectifs** :
-- Faire ressentir au village ce que la rumeur lui a fait
-- Empêcher Helix de récupérer la forêt et d'effacer les preuves
+**Objectifs** : Que le village paie ; La vérité sur 2021
 
 **Motivations** : Réparer l'injustice de 2021 ; Retrouver une place auprès de sa fille
 
 **Blessures** :
 - Accusé à tort, rejeté par tout un village, séparé de sa fille.
 
-**Évolution prévue** : Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité.
+**Évolution prévue** : Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité. Obstacle : il n'a aucune preuve réelle. Besoin : laisser sa fille l'aider à la trouver.
 
 **Secrets** :
 - Il est l'Architecte.
@@ -317,13 +315,12 @@ Modèle 3D : `PERSONNAGE: LUCAS | couleur=#5d6d4e | taille=1.88 | cheveux=#4a302
 
 **Forces** : Argent ; Avocats ; Drones de surveillance (lumière verte)
 
-**Objectifs** :
-- Obtenir la forêt pour déterrer discrètement Nébule
+**Objectifs** : Obtenir la forêt sans scandale
 
 **Motivations** :
 - Protéger Helix Climat et sa propre carrière
 
-**Évolution prévue** : Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2).
+**Évolution prévue** : Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2). Obstacles : la troupe, puis Lucas. Ne change pas cette saison.
 
 **Secrets** :
 - Elle sait que Nébule tourne seule sous le moulin depuis 2021.
@@ -366,12 +363,12 @@ Modèle 3D : `PERSONNAGE: IRIS | couleur=#2f3542 | taille=1.72 | cheveux=#d9d0c1
 
 **Peurs** : Que 2021 ressorte
 
-**Objectifs** : Faire voter la vente de la forêt ; Finir son mandat sans scandale
+**Objectifs** : Que le vote passe ; Que 2021 reste enterré
 
 **Motivations** :
 - L'argent d'Helix a sauvé le budget du village (et le sien)
 
-**Évolution prévue** : Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible.
+**Évolution prévue** : Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible. Obstacle : les rumeurs le visent. Besoin : choisir entre sa place et sa conscience.
 
 **Secrets** :
 - En 2021, il a accepté l'argent d'Helix et laissé accuser Lucas Ferrand.
@@ -400,11 +397,12 @@ Modèle 3D : `PERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9
 - Que Chloé découvre la vérité par quelqu'un d'autre
 - Que Lucas fasse l'irréparable
 
-**Objectifs** : Empêcher Lucas d'aller trop loin ; Protéger Chloé
+**Objectifs** :
+- Arrêter Lucas sans que Chloé apprenne la vérité
 
 **Motivations** : L'amour de sa fille
 
-**Évolution prévue** : Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation.
+**Évolution prévue** : Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation. Obstacle : Chloé enquête. Besoin : dire la vérité à sa fille.
 
 **Secrets** :
 - Elle est revenue à Valbrume parce que Lucas lui a écrit ; elle sait qu'il se cache au moulin.
@@ -450,9 +448,16 @@ Compréhension du spectateur : aucune
 
 ## Saison 1
 
-**Conflit central** : Le vote sur la vente de la forêt à Helix Climat, dans trois mois, pendant que l'Architecte divise le village par des rumeurs fabriquées.
+**Thème** : Peut-on réparer un mensonge sans en fabriquer un autre ?
+
+**Conflit central** : En trois mois, jusqu'au vote sur la vente de la forêt, trois forces se disputent la vérité : Helix Climat veut l'étouffer, Lucas (l'Architecte) veut l'imposer par le mensonge, la troupe veut la prouver. Enjeux : la forêt et la fin de la brume (village), l'amitié (troupe), son père (Chloé).
 
 **Antagoniste** : Lucas
+
+**Intrigues secondaires** :
+- L'enquête sur les rumeurs (fil principal) : billets triangulaires, fausses voix, drones ; de l'Architecte jusqu'à Lucas.
+- La brume et Helix (aventure, science-fiction) : l'alimentation du moulin, les tunnels, Nébule ; poursuites, infiltrations, évasions.
+- Les secrets intimes (émotion) : l'article de 2021 entre Alice et Chloé, le passé de Bruno, le mensonge de Nadia ; chaque révélation arrive au pire moment.
 
 ### Chapitre 1 — À écrire (idée)
 
