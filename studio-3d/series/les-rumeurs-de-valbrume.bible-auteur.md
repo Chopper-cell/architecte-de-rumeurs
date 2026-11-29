@@ -446,7 +446,7 @@ Compréhension du spectateur : aucune
 
 **Savent** : Nadia ; Lucas
 
-## Saison 1
+## Saison 1 — L'Architecte
 
 **Thème** : Peut-on réparer un mensonge sans en fabriquer un autre ?
 
@@ -458,6 +458,10 @@ Compréhension du spectateur : aucune
 - L'enquête sur les rumeurs (fil principal) : billets triangulaires, fausses voix, drones ; de l'Architecte jusqu'à Lucas.
 - La brume et Helix (aventure, science-fiction) : l'alimentation du moulin, les tunnels, Nébule ; poursuites, infiltrations, évasions.
 - Les secrets intimes (émotion) : l'article de 2021 entre Alice et Chloé, le passé de Bruno, le mensonge de Nadia ; chaque révélation arrive au pire moment.
+
+**Climax** : La nuit du vote : course dans les tunnels pour récupérer la vraie preuve (le journal de bord de Nébule) avant que les équipes d'Iris démontent la machine ; Chloé doit convaincre son père de ne pas diffuser son mensonge.
+
+**Conclusion** : Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.
 
 ### Chapitre 1 — À écrire (idée)
 

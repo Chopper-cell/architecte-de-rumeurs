@@ -111,7 +111,7 @@
         {
           "id": "s-1",
           "numero": 1,
-          "titre": "Saison 1",
+          "titre": "Saison 1 — L'Architecte",
           "theme": "Peut-on réparer un mensonge sans en fabriquer un autre ?",
           "conflitCentral": "En trois mois, jusqu'au vote sur la vente de la forêt, trois forces se disputent la vérité : Helix Climat veut l'étouffer, Lucas (l'Architecte) veut l'imposer par le mensonge, la troupe veut la prouver. Enjeux : la forêt et la fin de la brume (village), l'amitié (troupe), son père (Chloé).",
           "antagoniste": "lucas",
@@ -127,11 +127,17 @@
             "m-4"
           ],
           "revelationsPrevues": [
-            "Point de non-retour (milieu de saison) : piégée par une fausse voix, Alice publie dans L'Écho une rumeur contre le maire, qui s'avère fausse ; le village se retourne contre elle, et elle comprend qu'elle a refait l'erreur de son père."
+            "Point de non-retour (milieu de saison) : piégée par une fausse voix, Alice publie dans L'Écho une rumeur contre le maire, qui s'avère fausse ; le village se retourne contre elle, et elle comprend qu'elle a refait l'erreur de son père.",
+            "Format : 20 chapitres d'environ 60 s (le final peut aller jusqu'à 90 s).",
+            "Acte 1 — Les rumeurs (ch. 1–5). Tournant ch. 5 : Chloé prouve que la voix du maire est fausse ; la troupe est née.",
+            "Acte 2a — La brume (ch. 6–10). Milieu ch. 10 : Alice publie une fausse rumeur contre le maire ; le village se retourne contre elle.",
+            "Acte 2b — Les secrets (ch. 11–15). Point le plus bas ch. 15 : la troupe est brisée ; Chloé descend seule dans les tunnels.",
+            "Acte 3 — La vérité (ch. 16–20). Climax ch. 19 (nuit du vote), conclusion ch. 20.",
+            "Exigence de l'utilisateur : le final doit être exceptionnel (chaque arc atteint son sommet, chaque indice paie, le plus grand spectacle de la saison)."
           ],
-          "climax": "",
-          "conclusion": "",
-          "ouvertureSuite": "",
+          "climax": "La nuit du vote : course dans les tunnels pour récupérer la vraie preuve (le journal de bord de Nébule) avant que les équipes d'Iris démontent la machine ; Chloé doit convaincre son père de ne pas diffuser son mensonge.",
+          "conclusion": "Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.",
+          "ouvertureSuite": "Les supérieurs d'Iris ont fait disparaître le journal de bord original : Nébule n'était qu'un prototype. Un nouveau billet triangulaire apparaît… qui n'est pas de Lucas.",
           "chapitres": [
             "ch-1"
           ]
@@ -794,5 +800,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T21:00:00.000Z"
+  "modifieLe": "2026-11-29T22:00:00.000Z"
 }
