@@ -21,8 +21,10 @@ Historique : e8d8cbf, f76cf5b, 7df11c3, 8b107e7 (jeu, 2026-07-23) → ccaaedc (S
 inchangé, SHA-256 ce438f49… vérifié avant et après), produit par `studio-3d/blender/exemples/styliser_kaito.py`, réexporté dans
 `studio-3d/bibliotheque/kaito/`. Mesures (extension Blender) : tête sans cheveux 0,139 → **0,169** ; avec cheveux 0,25 ;
 hauteur 1,912 m (cheveux compris) ; **56 664 triangles ; 0 erreur, 0 avertissement** ; planche du studio : conforme, 100 % cartoon (vérif. manuelle de la planche).
-Limites : textures d'origine toujours absentes (aplats), traits du visage MakeHuman inchangés, peau rendue très pâle dans le studio (à examiner),
-genre de voix non renseigné (`studio_genre` absent : je ne l'ai pas deviné).
+Puis, à la demande « refais le visage … naturel dans un style cartoon, puis donne-lui une voix d'homme » : yeux ×1,3, nez ×0,8,
+sourcils figés puis amincis, peau (0.60, 0.36, 0.24) et lèvres (0.45, 0.19, 0.15) linéaires, `studio_genre = homme` (studio : Piper Tom).
+Rig vérifié cohérent dans Blender (écart pose/repos ≤ 1,6 mm, tous les os DEF à 0). Réexport : 0 avertissement, 56 856 triangles.
+Limites : textures d'origine absentes (aplats) ; visage stylisé par déformation, pas re-sculpté ; validation visuelle par l'utilisateur à faire.
 
 **Phase 2, étape 1** (après la passation) : retouches du réalisateur et timeline.
 - `src/noyau/projet.ts` : `VERSION_PROJET = 2`, types `CadreRetouche`, `RetoucheTemps`, `RetoucheScene`, `Retouches`,

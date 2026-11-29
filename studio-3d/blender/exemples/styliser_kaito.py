@@ -8,9 +8,12 @@ Le fichier d'entrée n'est jamais modifié : le résultat est enregistré sous u
 
 1. Tête agrandie (facteur 1,25 par défaut) : maillages, 175 formes (shape keys), os du visage, yeux, dents,
    langue, cuir chevelu. Le raccord au cou suit les poids de peau (aucune cassure).
+1 bis. Visage cartoon « naturel » : yeux agrandis (globes, paupières, cils, os des yeux, clignements compris),
+   nez affiné ; peau et lèvres plus chaleureuses.
 2. Cheveux cartoon : une mèche effilée en maillage par courbe guide (les courbes de cheveux ne passent pas en glTF).
 3. Aplats de couleur repris des nœuds du fichier (les textures d'origine ne sont pas dans le fichier), iris et pupilles.
 4. Au plus 4 os par sommet (poids normalisés).
+5. Voix d'homme (propriété studio_genre de l'armature).
 """
 import math
 import re
@@ -90,14 +93,22 @@ def transformer_maillage(o, w):
 
 journal = []
 
+# Sourcils collés par « Surface Deform » : on les fige sur la peau d'origine AVANT toute modification
+# (sinon ils explosent quand le visage change), puis ils suivent le squelette par leurs groupes de sommets.
+for o in [x for x in bpy.data.objects if x.type == "MESH" and any(m.type == "SURFACE_DEFORM" for m in x.modifiers)]:
+    for m in [m for m in o.modifiers if m.type == "SURFACE_DEFORM"]:
+        with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
+            bpy.ops.object.modifier_apply(modifier=m.name)
+    if not any(m.type == "ARMATURE" for m in o.modifiers):
+        o.modifiers.new("Armature", "ARMATURE").object = rig
+    journal.append(f"{o.name} : figé sur la peau, suit le squelette")
+
 # Objets attachés à un os : on mémorise leur place, qui changerait avec les os.
 attaches = {o: o.matrix_world.copy() for o in bpy.data.objects if o.parent == rig and o.parent_type == "BONE"}
 
-# 1a. Maillages déformés par le squelette (sauf les sourcils, collés au corps par « Surface Deform » : ils suivent).
+# 1a. Maillages déformés par le squelette.
 for o in bpy.data.objects:
     if o.type != "MESH" or o.parent != rig or o.parent_type == "BONE":
-        continue
-    if any(m.type == "SURFACE_DEFORM" for m in o.modifiers):
         continue
     w = poids_tete(o)
     if w.max() > 0:
@@ -109,9 +120,11 @@ bpy.context.view_layer.objects.active = rig
 for o in bpy.context.view_layer.objects:
     o.select_set(o == rig)
 bpy.ops.object.mode_set(mode="EDIT")
+# Positions lues AVANT toute écriture : déplacer la queue d'un os déplace aussi la tête de ses enfants connectés.
+origines = {eb.name: (eb.head.copy(), eb.tail.copy()) for eb in rig.data.edit_bones}
 for eb in rig.data.edit_bones:
     if eb.name in os_tete:
-        tete, queue = agrandir(np.array([eb.head[:], eb.tail[:]]), np.ones(2))
+        tete, queue = agrandir(np.array([origines[eb.name][0][:], origines[eb.name][1][:]]), np.ones(2))
         eb.head, eb.tail = Vector(tete), Vector(queue)
 bpy.ops.object.mode_set(mode="OBJECT")
 journal.append(f"{len(os_tete)} os de la tête déplacés")
@@ -134,6 +147,113 @@ for o in attaches:
         for i, pt in enumerate(o.data.points):
             pt.position = loc[i]
     journal.append(f"{o.name} : agrandi avec la tête")
+
+# ---------- 1 bis. Visage cartoon ----------
+# Déformations locales à décroissance douce : facteur plein jusqu'à r_in, nul au-delà de r_out.
+# Les distances sont mesurées sur la forme RÉELLE (mélange des formes morphologiques MakeHuman actives),
+# puis la même mise à l'échelle est appliquée à chaque shape key : le mélange et les expressions restent cohérents.
+YEUX, NEZ = 1.30, 0.80
+
+
+def positions_reelles(o):
+    n = len(o.data.vertices)
+    m = np.array(o.matrix_world)
+
+    def lire(bloc):
+        a = np.empty(n * 3, dtype=np.float32)
+        bloc.data.foreach_get("co", a)
+        return a.reshape(-1, 3).astype(np.float64)
+
+    if o.data.shape_keys:
+        blocs = o.data.shape_keys.key_blocks
+        co = lire(blocs[0])
+        for b in blocs[1:]:
+            if b.value and not b.mute:
+                co += b.value * (lire(b) - lire(b.relative_key))
+    else:
+        co = np.array([v.co[:] for v in o.data.vertices])
+    return (np.c_[co, np.ones(n)] @ m.T)[:, :3]
+
+
+def zone(p, centre, r_in, r_out):
+    d = np.linalg.norm(p - np.array(centre), axis=-1)
+    x = np.clip((r_out - d) / (r_out - r_in), 0.0, 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def deformer_zone(centre, r_in, r_out, facteur, nom):
+    c = np.array(centre)
+    total = 0
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.parent != rig or o.parent_type == "BONE" or o.name == "KAITO_Hair_Cartoon":
+            continue
+        w = zone(positions_reelles(o), c, r_in, r_out)
+        if w.max() <= 0:
+            continue
+        mw = np.array(o.matrix_world)
+        inv = np.linalg.inv(mw)
+        k = 1.0 + (facteur - 1.0) * w
+        n = len(o.data.vertices)
+
+        def appliquer(local):
+            p = (np.c_[local, np.ones(n)] @ mw.T)[:, :3]
+            p = c + (p - c) * k[:, None]
+            return (np.c_[p, np.ones(n)] @ inv.T)[:, :3].astype(np.float32).ravel()
+
+        blocs = list(o.data.shape_keys.key_blocks) if o.data.shape_keys else []
+        for bloc in blocs:
+            a = np.empty(n * 3, dtype=np.float32)
+            bloc.data.foreach_get("co", a)
+            bloc.data.foreach_set("co", appliquer(a.reshape(-1, 3)))
+        a = np.empty(n * 3, dtype=np.float32)
+        o.data.vertices.foreach_get("co", a)
+        o.data.vertices.foreach_set("co", appliquer(a.reshape(-1, 3)))
+        o.data.update()
+        total += int((w > 0.01).sum())
+    # Os dans la zone (os des yeux) : même transformation.
+    bpy.ops.object.mode_set(mode="EDIT")
+    origines = {eb.name: (eb.head.copy(), eb.tail.copy()) for eb in rig.data.edit_bones}
+    for eb in rig.data.edit_bones:
+        # Même champ de déformation que la peau, évalué séparément à la tête et à la queue de l'os.
+        points = np.array([origines[eb.name][0][:], origines[eb.name][1][:]])
+        kk = 1.0 + (facteur - 1.0) * zone(points, c, r_in, r_out)
+        if kk.min() != 1.0 or kk.max() != 1.0:
+            tete, queue = c + (points - c) * kk[:, None]
+            eb.head, eb.tail = Vector(tete), Vector(queue)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    journal.append(f"visage : {nom} (×{facteur}) — {total} sommets")
+
+
+bpy.context.view_layer.objects.active = rig
+yeux_co = positions_reelles(bpy.data.objects["KAITO_Eyes"])
+for cote in (1, -1):
+    oeil = yeux_co[(yeux_co[:, 0] > 0) == (cote > 0)]
+    centre_oeil = oeil.mean(axis=0)
+    rayon_oeil = (oeil[:, 0].max() - oeil[:, 0].min()) / 2
+    deformer_zone(centre_oeil, rayon_oeil * 1.2, rayon_oeil * 2.5, YEUX, f"œil {'gauche' if cote > 0 else 'droit'} agrandi")
+
+# Nez : la pointe est le point le plus en avant de l'axe du visage, entre la bouche et les yeux.
+corps = positions_reelles(bpy.data.objects["KAITO_Body"])
+z_yeux = float(yeux_co[:, 2].mean())
+axe = corps[(np.abs(corps[:, 0]) < 0.004) & (corps[:, 2] < z_yeux - 0.02) & (corps[:, 2] > z_yeux - 0.09)]
+pointe = axe[axe[:, 1].argmin()]
+deformer_zone((0.0, pointe[1] + 0.03, pointe[2]), 0.012, 0.045, NEZ, "nez affiné")
+
+# Sourcils plus fins : sans leur texture transparente, la carte entière se voit ; on l'amincit autour de sa ligne médiane.
+sourcils = bpy.data.objects.get("KAITO_Eyebrows")
+if sourcils is not None:
+    mw = np.array(sourcils.matrix_world)
+    co = np.array([v.co[:] for v in sourcils.data.vertices])
+    p = (np.c_[co, np.ones(len(co))] @ mw.T)[:, :3]
+    for cote in (p[:, 0] >= 0, p[:, 0] < 0):
+        q = p[cote]
+        milieu = np.polyval(np.polyfit(q[:, 0], q[:, 2], 2), q[:, 0])
+        q[:, 2] = milieu + (q[:, 2] - milieu) * 0.6
+        p[cote] = q
+    loc = (np.c_[p, np.ones(len(p))] @ np.linalg.inv(mw).T)[:, :3]
+    sourcils.data.vertices.foreach_set("co", loc.astype(np.float32).ravel())
+    sourcils.data.update()
+    journal.append("sourcils amincis")
 
 # ---------- 2. Cheveux cartoon : une mèche effilée par courbe guide ----------
 guides = bpy.data.objects["KAITO_Hair_Guides"]
@@ -207,11 +327,14 @@ def aplat(nom, couleur, rugosite=0.65):
     return mat
 
 
-PEAU = tuple(bpy.data.materials["KAITO_MAT_Skin"].diffuse_color[:3])   # couleur d'affichage choisie dans le fichier
+# Peau naturelle chaleureuse (la couleur d'affichage d'origine, 0.72/0.57/0.43, ressortait presque blanche en cartoon).
+PEAU = (0.60, 0.36, 0.24)
+LEVRES = (0.45, 0.19, 0.15)
 COULEURS = {
     # Peau MPFB (groupe de nœuds illisible en glTF) : couleur d'affichage du fichier.
-    **{n: PEAU for n in ["KAITO_MAT_Skin", "KAITO_Body.body", "KAITO_Body.ears", "KAITO_Body.lips",
+    **{n: PEAU for n in ["KAITO_MAT_Skin", "KAITO_Body.body", "KAITO_Body.ears",
                          "KAITO_Body.fingernails", "KAITO_Body.toenails", "KAITO_Body.nipple"]},
+    "KAITO_Body.lips": LEVRES,
     # Rampes de couleur des matériaux procéduraux du fichier (valeur médiane).
     "KAITO_MAT_HairStrands": (0.16, 0.10, 0.04),
     "KAITO_MAT_ScalpTint": (0.13, 0.08, 0.03),
@@ -270,6 +393,25 @@ for o in bpy.data.objects:
             o.vertex_groups[gi].add([v.index], w / total, "REPLACE")
         corriges += 1
 journal.append(f"{corriges} sommets ramenés à 4 os")
+
+# ---------- Contraintes Rigify : longueurs de repos recalculées ----------
+# « Stretch To » et « Limit Distance » mémorisent une longueur de repos : après le déplacement des os,
+# on la remet à zéro, ce qui demande à Blender de la recalculer (comme les boutons « Reset » de l'interface).
+remises = 0
+for pb in rig.pose.bones:
+    for k in pb.constraints:
+        if k.type == "STRETCH_TO":
+            k.rest_length = 0.0
+            remises += 1
+        elif k.type == "LIMIT_DISTANCE":
+            k.distance = 0.0
+            remises += 1
+bpy.context.view_layer.update()
+journal.append(f"{remises} contraintes Rigify recalculées")
+
+# ---------- 5. Voix ----------
+rig["studio_genre"] = "homme"
+journal.append("voix : homme")
 
 bpy.ops.wm.save_as_mainfile(filepath=SORTIE, copy=True, compress=True)
 print("\n".join(journal))

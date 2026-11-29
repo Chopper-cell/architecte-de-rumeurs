@@ -6,7 +6,7 @@
   "source": {
     "blender": "5.2.3 LTS",
     "fichier": "Kaito_v002.blend",
-    "exporte_le": "2026-11-29T15:55:49+00:00"
+    "exporte_le": "2026-11-29T16:13:14+00:00"
   },
   "squelette": "studio-humanoide/1",
   "os": {
@@ -35,7 +35,7 @@
   "pose_repos": "A",
   "hauteur_m": 1.912,
   "proportion_tete": 0.25,
-  "triangles": 56664,
+  "triangles": 56856,
   "formes": {
     "visemes": {
       "ouvert": "jawOpen",
@@ -63,7 +63,7 @@
     "KAITO_TestAnim_Body"
   ],
   "voix": {
-    "genre": null,
+    "genre": "homme",
     "timbre": null
   },
   "licence": "création personnelle",
@@ -99,7 +99,7 @@
       "pose_repos": "A",
       "hauteur_m": 1.912,
       "proportion_tete": 0.25,
-      "triangles": 56664,
+      "triangles": 56856,
       "formes": {
         "visemes": {
           "ouvert": "jawOpen",
@@ -139,7 +139,6 @@
         "viseme_PP"
       ],
       "accessoires": [
-        "KAITO_Eyebrows",
         "KAITO_Hair_ScalpTint",
         "KAITO_Scabbard",
         "KAITO_Scabbard_Chape",
@@ -168,8 +167,6 @@
         "KAITO_Body : 10461 sommets masqués supprimés.",
         "KAITO_CargoPocket_L : modificateur « Bevel » appliqué.",
         "KAITO_CargoPocket_R : modificateur « Bevel » appliqué.",
-        "KAITO_Eyebrows : modificateur « KAITO_FollowSkin » appliqué.",
-        "KAITO_Eyebrows : rattaché au squelette par ses groupes de sommets.",
         "KAITO_Glove_L : modificateur « Offset » appliqué.",
         "KAITO_Glove_L : modificateur « Thickness » appliqué.",
         "KAITO_Glove_R : modificateur « Offset » appliqué.",

@@ -21,6 +21,7 @@ Statuts : **VALIDÉ (utilisateur)** = choisi ou confirmé explicitement par l'ut
 | U11 | Kaito : **option A** — l'utilisateur stylise Kaito dans Blender (tête ≥ 16 %), pas d'exception ni de stylisation automatique | « Option A et lance la phase 2 » |
 | U12 | Fusion de 628d52b + passation dans `main` | « Oui fusionne dans main » |
 | U13 | Phase 2 lancée (après la phase 1) | « lance la phase 2 » |
+| U15 | Visage de Kaito refait « naturel, style cartoon » ; voix d'homme | « refais le visage en le rendant naturelle dans un style cartoon, puis donne-lui une voix d'homme » |
 | U14 | L'assistant stylise lui-même Kaito (option A) | « Peux-tu modifier toi-même Kaito » → fait sur une copie `Kaito_v002.blend` (règle : ne jamais modifier v001) |
 
 ## Choix techniques adoptés (en place, testés)
