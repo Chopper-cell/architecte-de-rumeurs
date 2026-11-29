@@ -263,6 +263,18 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   await page.waitForTimeout(200);
   const retourSerie = await page.evaluate(() => [document.querySelectorAll('#chapitre option').length, studio.plan.titre]);
   verifier(retourSerie[0] === 20 && retourSerie[1].startsWith('Chapitre 1'), 'Annuler : retour à 20 chapitres et au chapitre 1');
+  // Validation du chapitre 1 : verrouillage, mémoire, refus de modification, annulation.
+  const dejaValide = await page.evaluate(() => studio.historique.projet.narration.chapitres[0].statut === 'valide');
+  if (!dejaValide) {
+    page.once('dialog', d => d.accept());
+    await page.click('#valider-chapitre');
+    await page.waitForTimeout(200);
+  }
+  const v = await page.evaluate(() => ({ statut: studio.historique.projet.narration.chapitres[0].statut, memoire: studio.historique.projet.narration.memoire.instantanes.length, bouton: document.querySelector('#valider-chapitre').disabled }));
+  verifier(v.statut === 'valide' && v.memoire >= 1 && v.bouton, `chapitre 1 validé : verrouillé, ${v.memoire} instantané(s) de mémoire`);
+  await page.fill('#scenario', 'TITRE: Modification interdite\n');
+  await page.waitForTimeout(150);
+  verifier((await page.innerText('#etat-export')).includes('validé') && (await page.inputValue('#scenario')).startsWith('TITRE: Chapitre 1'), 'modifier un chapitre validé est refusé et expliqué')
 
   // Page de diagnostic : chargement sans erreur.
   const diag = await ctx.newPage();

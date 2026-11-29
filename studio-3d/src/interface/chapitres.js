@@ -4,7 +4,8 @@
  * (accroche, fin prévue), et permet de changer son titre, son statut, ou d'ajouter un chapitre.
  * Toutes les actions passent par des commandes annulables.
  */
-import { ajouterChapitre, modifierChapitre, ouvrirChapitre } from '../narration/commandes-narration.ts';
+import { ajouterChapitre, modifierChapitre, ouvrirChapitre, validerChapitre } from '../narration/commandes-narration.ts';
+import { analyserContinuite } from '../narration/memoire.ts';
 
 const STATUTS = { idee: 'idée', brouillon: 'brouillon', pret: 'prêt', valide: 'validé' };
 
@@ -29,6 +30,9 @@ export function creerSelecteurChapitres(o) {
   const titre = document.querySelector('#titre-chapitre');
   const statut = document.querySelector('#statut-chapitre');
   const ajouter = document.querySelector('#ajouter-chapitre');
+  const valider = document.querySelector('#valider-chapitre');
+  const continuite = document.querySelector('#continuite');
+  const GRAVITES = { critique: 'Critique', important: 'Important', mineur: 'Mineur' };
 
   function afficher() {
     const n = o.projet().narration;
@@ -54,6 +58,14 @@ export function creerSelecteurChapitres(o) {
     if (f.cliffhanger && f.cliffhanger.texte) lignes.push(`<strong>Fin</strong> (${echapper(f.cliffhanger.type || 'libre')}) : ${echapper(f.cliffhanger.texte)}`);
     if (!estEcrit(c)) lignes.push('<em>Ce chapitre n\'est pas encore écrit : le scénario ne contient que la troupe et la première scène.</em>');
     fiche.innerHTML = lignes.length ? lignes.map(l => `<li>${l}</li>`).join('') : '<li class="aide">Fiche vide.</li>';
+    // Analyse de continuité (mémoire des chapitres validés appliquée à ce chapitre).
+    valider.disabled = verrou;
+    valider.textContent = verrou ? `Validé le ${new Date(c.valideLe).toLocaleDateString('fr-FR')}` : 'Valider le chapitre';
+    if (verrou) { continuite.innerHTML = ''; return; }
+    const problemes = analyserContinuite(n, c.id);
+    continuite.innerHTML = problemes.length
+      ? problemes.map(p => `<li><strong>${GRAVITES[p.gravite]}</strong> : ${echapper(p.message)} <em>${echapper(p.correction)}</em></li>`).join('')
+      : '<li>Continuité : aucun problème détecté sur les effets déclarés.</li>';
   }
 
   choix.addEventListener('change', () => o.executer(ouvrirChapitre(choix.value)));
@@ -71,6 +83,22 @@ export function creerSelecteurChapitres(o) {
     const courant = n.chapitres.find(c => c.id === n.chapitreOuvert);
     const saison = (courant && courant.saison) || n.serie.saisons[0].id;
     o.executer(ajouterChapitre(saison, 'Nouveau chapitre'));
+  });
+
+  valider.addEventListener('click', () => {
+    const n = o.projet().narration;
+    const c = n.chapitres.find(x => x.id === n.chapitreOuvert);
+    const problemes = analyserContinuite(n, c.id);
+    if (problemes.some(p => p.gravite === 'critique' && p.message.startsWith('Chapitres précédents'))) {
+      o.executer(validerChapitre(c.id));   // refus expliqué par l'interface
+      return;
+    }
+    const critiques = problemes.filter(p => p.gravite === 'critique');
+    const question = critiques.length
+      ? `${critiques.length} problème(s) critique(s) de continuité :\n- ${critiques.map(p => p.message).join('\n- ')}\n\nValider quand même ? (C'est ta décision ; annulable avec Ctrl + Z.)`
+      : `Valider le chapitre ${c.numero} « ${c.titre} » ?\nIl sera verrouillé et la mémoire de l'histoire sera mise à jour (annulable avec Ctrl + Z).`;
+    if (!confirm(question)) return;
+    o.executer(validerChapitre(c.id, { forcer: critiques.length > 0 }));
   });
 
   return { afficher };

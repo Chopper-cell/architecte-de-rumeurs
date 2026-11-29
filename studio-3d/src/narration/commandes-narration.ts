@@ -9,6 +9,7 @@ import type { Commande } from '../noyau/commandes.js';
 import type { Projet } from '../noyau/projet.js';
 import { titreDuScenario } from '../noyau/projet.js';
 import * as Parser from '../scenario/parser.js';
+import { analyserContinuite, calculerEtat, type Probleme } from './memoire.js';
 import {
   nouveauChapitre, nouveauMystere, nouveauPersonnage, nouvelIdentifiant, nouvelleFicheSecrete, nouvelleSaison, verifierModifiable,
   type Chapitre, type EvenementHistorique, type Mystere, type Narration, type Personnage, type RolePersonnage,
@@ -184,6 +185,47 @@ export function supprimerChapitre(id: string, maintenant = new Date()): Commande
       });
       const chapitreOuvert = n.chapitreOuvert === id ? chapitres[0].id : n.chapitreOuvert;
       return avecNarration(p, { ...n, chapitres, chapitreOuvert, serie: { ...n.serie, saisons } }, maintenant);
+    }
+  };
+}
+
+// ---------- Validation et mémoire (étapes 10 et 11 de la méthode) ----------
+
+export class ValidationRefusee extends Error {
+  constructor(message: string, readonly problemes: Probleme[]) {
+    super(message);
+    this.name = 'ValidationRefusee';
+  }
+}
+
+/**
+ * Valide un chapitre : il est verrouillé, et la mémoire narrative (état du monde après lui) est enregistrée.
+ * - Les chapitres précédents de la saison doivent être validés (mode série) : non contournable.
+ * - Les autres problèmes critiques de continuité bloquent, sauf si l'utilisateur décide de passer outre (`forcer`).
+ * La note éditoriale ne bloque jamais : c'est l'utilisateur qui décide.
+ */
+export function validerChapitre(id: string, options: { forcer?: boolean; maintenant?: Date } = {}): Commande {
+  return {
+    type: 'valider-chapitre', description: 'valider le chapitre',
+    appliquer: p => {
+      const n = p.narration;
+      const c = n.chapitres.find(x => x.id === id);
+      if (!c) throw new Error(`Chapitre inconnu : ${id}`);
+      verifierModifiable(c);
+      const problemes = analyserContinuite(n, id);
+      const ordre = problemes.filter(x => x.gravite === 'critique' && x.message.startsWith('Chapitres précédents non validés'));
+      if (ordre.length) throw new ValidationRefusee(ordre[0].message + ' ' + ordre[0].correction, ordre);
+      const critiques = problemes.filter(x => x.gravite === 'critique');
+      if (critiques.length && !options.forcer) {
+        throw new ValidationRefusee(`${critiques.length} problème(s) critique(s) de continuité : ${critiques.map(x => x.message).join(' ')}`, critiques);
+      }
+      const maintenant = options.maintenant || new Date();
+      const valide: Chapitre = { ...c, statut: 'valide', valideLe: maintenant.toISOString() };
+      const chapitres = n.chapitres.map(x => (x.id === id ? valide : x));
+      const apres = { ...n, chapitres };
+      const { etat } = calculerEtat(apres);
+      const instantane = { chapitre: id, version: c.version, date: maintenant.toISOString(), donnees: { etat, problemes } as Record<string, unknown> };
+      return avecNarration(p, { ...apres, memoire: { instantanes: [...n.memoire.instantanes, instantane] } }, maintenant);
     }
   };
 }

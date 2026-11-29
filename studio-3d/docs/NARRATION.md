@@ -6,7 +6,7 @@ Feuille de route : `docs/AUDIT-STUDIO-NARRATIF.md` (phases N1 → N6, validées 
 |---|---|
 | **N1 — Socle narratif** | **Fait** : projet v3, migration, chapitres, personnages, antagonistes (fiche secrète), mystères, histoire de l'univers, protection des chapitres validés, IndexedDB et copies de sécurité, bible Markdown |
 | N2 — Tableau de bord | Commencé : **sélecteur de chapitres** (`src/interface/chapitres.js` : ouvrir un chapitre, voir sa fiche, titre, statut, ajouter un chapitre ; testé de bout en bout) |
-| N3 — Validation, mémoire, continuité | À faire (la structure `effets` et `memoire.instantanes` est prête) |
+| N3 — Validation, mémoire, continuité | **Cœur fait** : `src/narration/memoire.ts` (état du monde calculé à partir des effets des chapitres validés ; contrôle de continuité classé critique / important / mineur, avec correction proposée) ; commande `validerChapitre` (ordre obligatoire, verrouillage, instantané de mémoire, passer outre possible pour les problèmes critiques hors ordre) ; bouton « Valider le chapitre ». Reste : nouvelles versions d'un chapitre validé, analyse des 12 critères (N4) |
 | N4 — Analyse et tableau TikTok | À faire |
 | N5 — Production TikTok | À faire |
 | N6 — Écriture de la première série (Alice, Bruno, Chloé) | Commence après N1, avec l'utilisateur |

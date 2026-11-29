@@ -806,7 +806,7 @@
         "numero": 1,
         "titre": "La voix dans la brume",
         "saison": "s-1",
-        "statut": "brouillon",
+        "statut": "valide",
         "fiche": {
           "objectif": "Lancer le mystère : quelqu'un fait parler le maire.",
           "resume": "Un soir de brume, sur la place, la voix du maire annonce la vente de la forêt — alors qu'il est à Sarlenne. Josette s'emporte, Bruno doute, Alice flaire le scoop. Un billet plié en triangle l'attend sur le banc.",
@@ -942,42 +942,174 @@
           }
         ],
         "version": 1,
-        "valideLe": null
+        "valideLe": "2026-11-30T11:00:00.000Z"
       },
       {
         "id": "ch-2",
         "numero": 2,
         "titre": "Le démenti",
         "saison": "s-1",
-        "statut": "idee",
+        "statut": "brouillon",
         "fiche": {
           "objectif": "Montrer la force de la rumeur ; présenter Chloé.",
-          "resume": "",
-          "lienPrecedent": "Suite directe du chapitre 1 « La voix dans la brume ».",
-          "situationInitiale": "",
+          "resume": "Le lendemain matin, le maire dément sur la place ; personne ne le croit. Alice lui pose la question du billet — « Et en 2021, vous étiez où ? » — et il se trouble avant de fuir dans la mairie. Arrive Chloé, la nouvelle, qui cherche du réseau : la veille au soir, elle a enregistré la voix.",
+          "lienPrecedent": "Lendemain du chapitre 1 : Alice utilise aussitôt le billet triangulaire (« Demande-lui où il était en 2021 »).",
+          "situationInitiale": "Matin sur la place ; le village a passé la nuit à commenter la voix du maire.",
           "accroche": "Le maire, furieux, sur la place : « Je n'ai jamais dit ça ! »",
           "evenementPrincipal": "Personne ne le croit ; Chloé, nouvelle au village, tente de capter le réseau avec une antenne bricolée.",
-          "conflit": "",
-          "obstacles": [],
-          "evolutionPersonnages": [],
-          "informations": [],
-          "indices": [],
-          "climax": "",
-          "conclusion": "",
+          "conflit": "Le maire contre le village ; Alice face à un maire qui se trouble.",
+          "obstacles": [
+            "Personne ne croit le maire",
+            "Le maire esquive la question sur 2021"
+          ],
+          "evolutionPersonnages": [
+            "Alice suit le billet sans savoir qui le lui envoie (elle devient, sans le savoir, l'outil de l'Architecte).",
+            "Chloé entre dans l'histoire : drôle, débrouillarde, observatrice."
+          ],
+          "informations": [
+            "Le maire se trouble quand on évoque 2021.",
+            "Chloé, nouvelle au village, a enregistré la voix la veille."
+          ],
+          "indices": [
+            "La gêne du maire sur 2021 (fausse piste : il est coupable de 2021, pas des rumeurs)."
+          ],
+          "climax": "La question sur 2021 et la fuite du maire.",
+          "conclusion": "Alice rencontre Chloé.",
           "cliffhanger": {
             "type": "annonce de révélation",
             "texte": "« J'ai tout enregistré. Et il y a un truc bizarre dans cette voix. »"
           },
-          "consequences": []
+          "consequences": [
+            "L'analyse de l'enregistrement (chapitres 4 et 5).",
+            "Le village soupçonne de plus en plus le maire."
+          ]
         },
-        "sequences": [],
-        "scenario": "TITRE: Chapitre 2 — Le démenti\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "sequences": [
+          {
+            "id": "seq-1",
+            "titre": "Le démenti et la nouvelle",
+            "scenes": [
+              0
+            ]
+          }
+        ],
+        "scenario": "TITRE: Chapitre 2 — Le démenti\nSÉRIE: Les Rumeurs de Valbrume\nOUVERTURE: froide\nFIN: à suivre\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\nPERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9a9a | voix=grave | genre=homme | age=senior | silhouette=ronde | coiffure=chauve | accessoire=echarpe\nPERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c8c8 | voix=aigue | genre=femme | age=senior | silhouette=ronde | coiffure=courte | accessoire=tablier\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — MATIN\nLUMIÈRE: jour\nCAMÉRA: contre-plongée GÉRARD\nGÉRARD: (furieux) Je n'ai jamais dit ça ! Jamais !\n[Josette croise les bras.]\nJOSETTE: (ironique) Bien sûr. Et c'est la brume qui parle toute seule, peut-être ?\nGÉRARD: (en colère) J'étais à Sarlenne ! Demandez à n'importe qui !\n[Alice marche vers Gérard.]\nALICE: (calme) Monsieur le maire… Et en 2021, vous étiez où ?\n[Gérard sursaute.]\nGÉRARD: (nerveux) En 2021 ? À la mairie, comme toujours. Pourquoi cette question ?\n[Gérard sort par la porte.]\n[Chloé court vers Alice.]\nCHLOÉ: (essoufflée) Pardon ! Quelqu'un a vu passer du réseau par ici ?\nJOSETTE: (étonnée) Du quoi ?\nALICE: (amusée) Tu dois être la nouvelle. Chloé, c'est ça ?\nCHLOÉ: (joyeuse) Chloé Benali. Seize ans, zéro barre de réseau, et beaucoup d'idées.\nCHLOÉ: (sérieuse) Hier soir, je testais mon antenne sur la place. Et j'ai entendu le maire.\nCAMÉRA: gros plan CHLOÉ\nCHLOÉ: (chuchote) J'ai tout enregistré. Et il y a un truc bizarre dans cette voix.\n",
         "retouches": {
-          "temps": {},
-          "scenes": {}
+          "temps": {
+            "0|dialogue|alice|Monsieur le maire… Et en 2021, vous étiez où ?|0": {
+              "plan": {
+                "type": "gros_plan",
+                "sujet": "alice",
+                "cible": "gerard"
+              }
+            }
+          },
+          "scenes": {
+            "0": {
+              "positions": {
+                "gerard": [
+                  0,
+                  -0.6
+                ],
+                "josette": [
+                  -1.6,
+                  0.6
+                ],
+                "alice": [
+                  1.4,
+                  0.9
+                ],
+                "chloe": [
+                  4.6,
+                  -1.8
+                ]
+              }
+            }
+          }
         },
-        "effets": [],
-        "moments": [],
+        "effets": [
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "Le maire dément publiquement ; le village ne le croit pas."
+          },
+          {
+            "type": "emotion",
+            "sujet": "gerard",
+            "valeur": "Humilié ; troublé par la question sur 2021."
+          },
+          {
+            "type": "apprend",
+            "sujet": "gerard",
+            "valeur": "Quelqu'un a imité sa voix sur la place."
+          },
+          {
+            "type": "apprend",
+            "sujet": "alice",
+            "valeur": "Le maire se trouble quand on parle de 2021."
+          },
+          {
+            "type": "apprend",
+            "sujet": "alice",
+            "valeur": "Chloé a enregistré la voix."
+          },
+          {
+            "type": "objet_gagne",
+            "sujet": "chloe",
+            "valeur": "Enregistrement de la voix du maire (nuit du chapitre 1)."
+          },
+          {
+            "type": "relation",
+            "sujet": "alice",
+            "cible": "chloe",
+            "valeur": "Première rencontre : curiosité, sympathie.",
+            "delta": 1
+          },
+          {
+            "type": "relation",
+            "sujet": "chloe",
+            "cible": "alice",
+            "valeur": "Première rencontre : elle l'amuse.",
+            "delta": 1
+          },
+          {
+            "type": "lieu",
+            "sujet": "chloe",
+            "valeur": "Place du village, matin."
+          },
+          {
+            "type": "lieu",
+            "sujet": "alice",
+            "valeur": "Place du village, matin."
+          }
+        ],
+        "moments": [
+          {
+            "t": 0,
+            "type": "accroche",
+            "note": "Le maire, furieux : « Je n'ai jamais dit ça ! »"
+          },
+          {
+            "t": 18.48997572751298,
+            "type": "revelation",
+            "note": "La question sur 2021 ; le maire se trouble."
+          },
+          {
+            "t": 47.85282290558452,
+            "type": "humour",
+            "note": "« Seize ans, zéro barre de réseau, et beaucoup d'idées. »"
+          },
+          {
+            "t": 59.39282290558452,
+            "type": "cliffhanger",
+            "note": "« Il y a un truc bizarre dans cette voix. »"
+          },
+          {
+            "t": 18.48997572751298,
+            "type": "partageable",
+            "note": "Théorie : que cache le maire sur 2021 ?"
+          }
+        ],
         "version": 1,
         "valideLe": null
       },
@@ -1658,11 +1790,81 @@
         "valideLe": null
       }
     ],
-    "chapitreOuvert": "ch-1",
+    "chapitreOuvert": "ch-2",
     "memoire": {
-      "instantanes": []
+      "instantanes": [
+        {
+          "chapitre": "ch-1",
+          "version": 1,
+          "date": "2026-11-30T11:00:00.000Z",
+          "donnees": {
+            "etat": {
+              "jusquAu": 1,
+              "personnages": {
+                "alice": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [
+                    "Billet triangulaire : « Demande-lui où il était en 2021. »"
+                  ],
+                  "connaissances": [
+                    "Quelqu'un fait parler le maire."
+                  ],
+                  "emotion": null,
+                  "lieu": "Place du village, nuit.",
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {},
+                  "premiereApparition": 1,
+                  "derniereApparition": 1
+                },
+                "josette": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [],
+                  "connaissances": [],
+                  "emotion": "Furieuse contre le maire.",
+                  "lieu": null,
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {
+                    "gerard": {
+                      "delta": -1,
+                      "note": "Elle le croit traître."
+                    }
+                  },
+                  "premiereApparition": 1,
+                  "derniereApparition": 1
+                },
+                "bruno": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [],
+                  "connaissances": [
+                    "Quelqu'un fait parler le maire."
+                  ],
+                  "emotion": null,
+                  "lieu": null,
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {},
+                  "premiereApparition": 1,
+                  "derniereApparition": 1
+                }
+              },
+              "evenements": [
+                {
+                  "chapitre": 1,
+                  "valeur": "La voix du maire résonne sur la place, dans la brume, alors qu'il est à Sarlenne (fausse voix)."
+                }
+              ]
+            },
+            "problemes": []
+          }
+        }
+      ]
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-30T09:00:00.000Z"
+  "modifieLe": "2026-11-30T12:00:00.000Z"
 }

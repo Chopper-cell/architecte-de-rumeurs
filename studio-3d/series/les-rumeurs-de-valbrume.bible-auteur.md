@@ -475,7 +475,7 @@ Compréhension du spectateur : aucune
 
 **Conclusion** : Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.
 
-### Chapitre 1 — La voix dans la brume (brouillon)
+### Chapitre 1 — La voix dans la brume (validé, v1)
 
 **Objectif** : Lancer le mystère : quelqu'un fait parler le maire.
 
@@ -519,17 +519,54 @@ Compréhension du spectateur : aucune
 - objet_gagne — Alice : Billet triangulaire : « Demande-lui où il était en 2021. »
 - lieu — Alice : Place du village, nuit.
 
-### Chapitre 2 — Le démenti (idée)
+### Chapitre 2 — Le démenti (brouillon)
 
 **Objectif** : Montrer la force de la rumeur ; présenter Chloé.
 
-**Lien avec le précédent** : Suite directe du chapitre 1 « La voix dans la brume ».
+**Résumé** : Le lendemain matin, le maire dément sur la place ; personne ne le croit. Alice lui pose la question du billet — « Et en 2021, vous étiez où ? » — et il se trouble avant de fuir dans la mairie. Arrive Chloé, la nouvelle, qui cherche du réseau : la veille au soir, elle a enregistré la voix.
+
+**Lien avec le précédent** : Lendemain du chapitre 1 : Alice utilise aussitôt le billet triangulaire (« Demande-lui où il était en 2021 »).
 
 **Accroche** : Le maire, furieux, sur la place : « Je n'ai jamais dit ça ! »
 
 **Événement principal** : Personne ne le croit ; Chloé, nouvelle au village, tente de capter le réseau avec une antenne bricolée.
 
+**Conflit** : Le maire contre le village ; Alice face à un maire qui se trouble.
+
+**Obstacles** : Personne ne croit le maire ; Le maire esquive la question sur 2021
+
+**Évolution des personnages** :
+- Alice suit le billet sans savoir qui le lui envoie (elle devient, sans le savoir, l'outil de l'Architecte).
+- Chloé entre dans l'histoire : drôle, débrouillarde, observatrice.
+
+**Informations** :
+- Le maire se trouble quand on évoque 2021.
+- Chloé, nouvelle au village, a enregistré la voix la veille.
+
+**Indices** :
+- La gêne du maire sur 2021 (fausse piste : il est coupable de 2021, pas des rumeurs).
+
+**Climax** : La question sur 2021 et la fuite du maire.
+
+**Conclusion** : Alice rencontre Chloé.
+
 **Cliffhanger** (annonce de révélation) : « J'ai tout enregistré. Et il y a un truc bizarre dans cette voix. »
+
+**Conséquences** :
+- L'analyse de l'enregistrement (chapitres 4 et 5).
+- Le village soupçonne de plus en plus le maire.
+
+**Effets sur le monde** :
+- evenement : Le maire dément publiquement ; le village ne le croit pas.
+- emotion — Gérard : Humilié ; troublé par la question sur 2021.
+- apprend — Gérard : Quelqu'un a imité sa voix sur la place.
+- apprend — Alice : Le maire se trouble quand on parle de 2021.
+- apprend — Alice : Chloé a enregistré la voix.
+- objet_gagne — Chloé : Enregistrement de la voix du maire (nuit du chapitre 1).
+- relation — Alice : Première rencontre : curiosité, sympathie. (avec Chloé)
+- relation — Chloé : Première rencontre : elle l'amuse. (avec Alice)
+- lieu — Chloé : Place du village, matin.
+- lieu — Alice : Place du village, matin.
 
 ### Chapitre 3 — Le premier numéro (idée)
 
