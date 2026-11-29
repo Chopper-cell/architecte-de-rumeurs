@@ -140,21 +140,35 @@ Chaque personnage a une voix d'homme ou de femme, déclarée avec `genre=homme` 
 
 Avec Piper, la durée de chaque réplique s'aligne sur la durée réelle de la voix, et l'image suit l'horloge audio : les lèvres et le son ne se décalent pas.
 
+## Vidéos TikTok et Shorts (9:16)
+
+Le menu **Format** passe la même scène en vertical, sans rien reconstruire :
+- **Cadrage adapté** (`src/scene/cadrage.ts`) :
+  - pendant un dialogue, le plan à deux devient un champ/contrechamp en amorce ;
+  - les plans larges élargissent la focale (62° au plus), puis reculent la caméra pour garder 72 à 85 % du champ du 16:9 ;
+  - les plans serrés gardent leur focale.
+- **Sous-titres façon TikTok** (`src/montage/sous-titres.ts`) : morceaux de 2 à 4 mots en gros caractères gras avec contour, et le mot prononcé en jaune. Ils sont placés aux deux tiers de la hauteur, hors du bas et de la droite de l'écran, que l'interface de TikTok recouvre. Les dimensions exactes de ces zones varient selon l'appareil.
+- **Habillage :** titre sur plusieurs lignes, lieu sous la barre d'onglets, pas de bandes cinéma.
+
+Chaque changement de format est une commande : on l'annule en une étape.
+
 ## Exports
 
-- **Vidéo WebM** : enregistrement du rendu (image, sous-titres, cartons, et voix neuronales si elles sont préparées) via `MediaRecorder`. L'enregistrement se fait en temps réel.
+- **Vidéo MP4** (`src/export/mp4.ts`) : H.264 en **1080 × 1920** (9:16) ou **1920 × 1080** (16:9), 30 images/s, rendu **image par image**. La vidéo a toujours la bonne durée et toutes ses images, quelle que soit la puissance de l'ordinateur ; seul le temps d'export varie. Le son des voix neuronales est mixé hors temps réel et placé à l'image près : AAC si le navigateur sait l'encoder, sinon Opus. L'assemblage du fichier MP4 est fait par [Mediabunny](https://mediabunny.dev) (MPL-2.0). Un bouton permet d'annuler l'export.
+- **Vidéo WebM en temps réel** : solution de secours, automatique si le navigateur ne sait pas encoder en H.264.
 - **Capture PNG** de l'image courante.
 - **Plan de tournage JSON** : tout le découpage, réutilisable dans un autre outil (Blender, moteur de jeu…).
 
 ## Limites actuelles
 
 - Les voix du navigateur ne peuvent pas être enregistrées dans la vidéo : pour une vidéo avec son, utilise les voix neuronales Piper.
+- Dans mon environnement de test, l'encodeur H.264 logiciel de Chromium marque la vidéo en couleurs « pleine plage » (`yuvj420p`). Ce format est valide, mais je n'ai pas vérifié ce que produit l'encodeur matériel de ta carte graphique, ni comment TikTok le traite.
 - Les voix neuronales demandent une connexion Internet pour le premier téléchargement, et quelques secondes de calcul par réplique. Piper ne règle pas directement la hauteur de voix : le studio la module légèrement par la vitesse de lecture.
 - Il n'y a ni musique ni bruitages.
 - Les personnages et les décors sont modélisés par le code, à partir de formes simples (sphères, capsules, cônes). On ne peut pas importer de modèles faits dans Blender ou Maya, et le niveau de détail reste celui d'une figurine, loin d'un film de grand studio.
 - Les déformations sont celles d'un rig articulé : articulations rigides, squash and stretch appliqué à tout le corps, blend shapes sur la bouche. Il n'y a pas de peau déformée par un squelette (skinning) : les coudes et genoux sont des volumes qui pivotent.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.
-- Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images. La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
+- L'export MP4 se fait image par image, donc sans saut d'image. Sa durée dépend de la machine : il est rapide avec une carte graphique, lent sans (environ 6 minutes pour 13 secondes de vidéo dans mon environnement de test, qui n'a pas de carte graphique). La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
 - La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.
 
 ## Diagnostic de la machine

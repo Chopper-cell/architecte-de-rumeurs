@@ -113,6 +113,9 @@
     }
 
     canvas#rendu { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    /* Aperçu vertical (9:16) : la hauteur est limitée pour garder les commandes visibles. */
+    .ecran.vertical { width: min(100%, calc(72vh * 9 / 16)); margin: 0 auto; }
+    .ecran.vertical canvas#rendu { aspect-ratio: 9 / 16; }
 
     .transport {
       display: grid;
@@ -207,7 +210,7 @@
     details code { background: #100e14; padding: 1px 5px; border-radius: 4px; color: #e9e2f5; }
     details ul { padding-left: 18px; margin: 6px 0; }
 
-    body.export-en-cours button:not(#lecture), body.export-en-cours input, body.export-en-cours select,
+    body.export-en-cours button:not(#annuler-export), body.export-en-cours input, body.export-en-cours select,
     body.export-en-cours textarea { pointer-events: none; opacity: 0.5; }
 
     dialog#atelier {
@@ -321,18 +324,21 @@
             </select>
           </label>
           <button type="button" id="preparer-voix" hidden title="Télécharge les modèles de voix (première fois) puis synthétise toutes les répliques">Préparer les voix</button>
-          <label><input type="checkbox" id="opt-cinema" checked> Format 2.39:1</label>
-          <label title="Bloom, profondeur de champ, flares, rayons de lumière, étalonnage, grain"><input type="checkbox" id="opt-vfx" checked> Post-production cinéma (VFX)</label>
-          <label>Rendu
-            <select id="opt-resolution">
-              <option value="1280x720" selected>1280 × 720</option>
-              <option value="1920x1080">1920 × 1080</option>
-              <option value="854x480">854 × 480</option>
+          <label>Format
+            <select id="opt-format">
+              <option value="16:9">16:9 — cinéma, YouTube</option>
+              <option value="9:16">9:16 — TikTok, Shorts</option>
             </select>
+          </label>
+          <label title="Bandes noires cinéma (16:9 uniquement)"><input type="checkbox" id="opt-cinema" checked> Bandes 2.39:1</label>
+          <label title="Bloom, profondeur de champ, flares, rayons de lumière, étalonnage, grain"><input type="checkbox" id="opt-vfx" checked> Post-production cinéma (VFX)</label>
+          <label title="Résolution de l'aperçu (l'export MP4 se fait toujours à la résolution finale du format)">Aperçu
+            <select id="opt-resolution"></select>
           </label>
         </div>
         <div class="boutons">
-          <button type="button" id="export-video" class="principal">Exporter la vidéo (WebM)</button>
+          <button type="button" id="export-video" class="principal" title="MP4 H.264, 1080 × 1920 en 9:16 ou 1920 × 1080 en 16:9, rendu image par image">Exporter la vidéo (MP4)</button>
+          <button type="button" id="annuler-export" hidden>Annuler l'export</button>
           <button type="button" id="export-image">Capture PNG</button>
           <button type="button" id="export-plan">Plan de tournage (JSON)</button>
           <button type="button" id="ouvrir-atelier">Planches personnages</button>

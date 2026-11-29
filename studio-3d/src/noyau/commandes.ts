@@ -4,7 +4,7 @@
  * Une commande est une fonction pure (projet → nouveau projet), ce qui donne gratuitement
  * l'annulation, le rétablissement et la garantie que personne ne modifie le projet « en douce ».
  */
-import { titreDuScenario, type Projet, type ReglagesProjet } from './projet.js';
+import { titreDuScenario, type FormatImage, type Projet, type ReglagesProjet } from './projet.js';
 
 export interface Commande {
   /** Identifiant du type, pour le journal et les tests. */
@@ -34,6 +34,15 @@ export function reglerOption<K extends keyof ReglagesProjet>(cle: K, valeur: Reg
     type: 'regler-option',
     description: `régler « ${String(cle)} »`,
     appliquer: p => touche(p, { reglages: { ...p.reglages, [cle]: valeur } }, maintenant)
+  };
+}
+
+/** Change le format de sortie et la résolution associée en une seule commande (une seule annulation). */
+export function changerFormat(format: FormatImage, resolution: string, maintenant = new Date()): Commande {
+  return {
+    type: 'changer-format',
+    description: `passer en ${format}`,
+    appliquer: p => touche(p, { reglages: { ...p.reglages, format, resolution } }, maintenant)
   };
 }
 

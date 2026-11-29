@@ -8,6 +8,8 @@ import * as D from '../scenario/director.js';
 import * as Bible from '../personnages/bible.js';
 import * as Personnages from '../personnages/personnages.js';
 import * as VFX from '../scene/vfx.js';
+import * as Cadrage from './cadrage.ts';
+import * as SousTitres from '../montage/sous-titres.ts';
 
 
 
@@ -139,7 +141,7 @@ function creerPlateau(THREE, options) {
   const etat = {
     plan: null, decorCourant: -1, groupeDecor: null, lampes: [], personnages: new Map(),
     vitres: [], fenetres: [], sols: [], pluie: null, poussieres: null, brumes: null, dernierT: null,
-    options: { sousTitres: true, cinemascope: true, nomsLocuteurs: true, vfx: true }
+    options: { sousTitres: true, cinemascope: true, nomsLocuteurs: true, vfx: true, format: '16:9' }
   };
 
   // ---------- Matériaux ----------
@@ -945,7 +947,10 @@ function creerPlateau(THREE, options) {
   }
 
   function cadrer(temps, positions, scene, t, cadreForce) {
-    const cadre = cadreForce || D.cadreA(temps, t);
+    const format = etat.options.format;
+    const vertical = format === '9:16';
+    // L'intention de cadrage est adaptée au format (en 9:16, le plan à deux de dialogue devient une amorce).
+    const cadre = Cadrage.adapterIntention(cadreForce || D.cadreA(temps, t), format, { dialogue: !!(temps && temps.type === 'dialogue') });
     // Début et fin du plan courant : un plan de réaction découpe la réplique.
     let debutPlan = temps ? temps.debut : t, finPlan = temps ? temps.fin : t + 1;
     if (temps && temps.coupes) {
@@ -1008,7 +1013,9 @@ function creerPlateau(THREE, options) {
         // Caméra derrière l'épaule de la cible, qui reste en amorce au premier plan.
         const [nx, nz, ux, uz] = cote(sujet, cible);
         const h = hauteurTete(cadre.cible);
-        position = v3(cible[0] + ux * 1.5 + nx * 0.8, h + 0.1, cible[1] + uz * 1.5 + nz * 0.8);
+        // En vertical, la caméra se rapproche de l'axe : l'épaule au premier plan ne mange pas le cadre étroit.
+        const lateral = vertical ? 0.42 : 0.8;
+        position = v3(cible[0] + ux * 1.5 + nx * lateral, h + 0.1, cible[1] + uz * 1.5 + nz * lateral);
         regard = v3(sujet[0] + nx * 0.15, hauteurTete(cadre.sujet) - 0.05, sujet[1] + nz * 0.15);
         focale = 32 + u * 3;
         break;
@@ -1059,6 +1066,13 @@ function creerPlateau(THREE, options) {
       default:
         position = v3(centre[0], 3.4, centre[1] + 9.5);
         regard = v3(centre[0], 1.1, centre[1]);
+    }
+
+    // Optique adaptée au format : les plans larges gardent assez de champ en vertical (focale élargie, caméra reculée).
+    if (vertical) {
+      const o = Cadrage.convertirOptique(cadre.type, focale, format);
+      focale = o.focale;
+      if (o.recul !== 1) position.sub(regard).multiplyScalar(o.recul).add(regard);
     }
 
     // Mise au point et ouverture : profondeur de champ plus courte sur les plans serrés.
@@ -1137,13 +1151,20 @@ function creerPlateau(THREE, options) {
 
   function composer(t, info) {
     const W = sortie.width, H = sortie.height;
+    // État de dessin remis à zéro à chaque image : une transparence ou une transformation oubliée
+    // par un habillage ferait sinon s'accumuler les images (traînées fantômes).
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(renderer.domElement, 0, 0, W, H);
     const plan = etat.plan;
-    const echelle = H / 720;
+    const vertical = W < H;
+    // Taille des textes proportionnelle au plus petit côté (même lisibilité en 16:9 et en 9:16).
+    const echelle = Math.min(W, H) / 720;
 
     // Bandes cinéma 2.39:1.
     let bande = 0;
-    if (etat.options.cinemascope) {
+    if (etat.options.cinemascope && !vertical) {
       bande = Math.round((H - W / 2.39) / 2);
       ctx.fillStyle = '#000';
       ctx.fillRect(0, 0, W, bande); ctx.fillRect(0, H - bande, W, bande);
@@ -1170,7 +1191,9 @@ function creerPlateau(THREE, options) {
       ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18 * echelle;
       espacer(ctx, 0.06 * 58 * echelle);
       ctx.font = `600 ${Math.round(58 * echelle)}px Georgia, 'Times New Roman', serif`;
-      ctx.fillText(plan.titre, W / 2, H / 2);
+      // En vertical, le titre passe sur plusieurs lignes au-dessus du filet.
+      const lignesTitre = decouper(ctx, plan.titre, W * 0.84);
+      lignesTitre.forEach((l, i) => ctx.fillText(l, W / 2, H / 2 - (lignesTitre.length - 1 - i) * 64 * echelle));
       espacer(ctx, 0.35 * 13 * echelle);
       ctx.font = `${Math.round(13 * echelle)}px Arial, sans-serif`;
       ctx.fillStyle = '#d8c9ec';
@@ -1206,10 +1229,13 @@ function creerPlateau(THREE, options) {
       const a = clamp(Math.min((u - 0.3) / 0.5, (info.temps.fin - t) / 0.5), 0, 1);
       if (a > 0) {
         // Incrustation de lieu : filet d'accent et texte qui glisse légèrement.
+        ctx.save();
         ctx.globalAlpha = a;
         ctx.textAlign = 'left';
         const glisse = (1 - lisser(a)) * 18 * echelle;
-        const x = 44 * echelle - glisse, y = bande + 52 * echelle;
+        // En vertical, sous la barre d'onglets de TikTok (zone haute réservée par l'application).
+        const x = 44 * echelle - glisse, y = vertical ? H * 0.13 : bande + 52 * echelle;
+        if (vertical) { ctx.translate(x, y); ctx.scale(1.4, 1.4); ctx.translate(-x, -y); }
         ctx.fillStyle = '#b07ad8';
         ctx.fillRect(x - 14 * echelle, y - 30 * echelle, 3 * echelle, 46 * echelle);
         ctx.shadowColor = 'rgba(0,0,0,0.8)'; ctx.shadowBlur = 10 * echelle;
@@ -1224,11 +1250,17 @@ function creerPlateau(THREE, options) {
         espacer(ctx, 0);
         ctx.shadowBlur = 0;
         ctx.globalAlpha = 1;
+        ctx.restore();
       }
     }
 
+    // Sous-titres façon TikTok (format vertical).
+    if (etat.options.sousTitres && info.dialogue && vertical) {
+      sousTitresVerticaux(t, info.dialogue, W, H, echelle);
+    }
+
     // Sous-titres.
-    if (etat.options.sousTitres && info.dialogue) {
+    if (etat.options.sousTitres && info.dialogue && !vertical) {
       const d = info.dialogue;
       const a = clamp(Math.min((t - d.debut) / 0.15, (d.fin - t) / 0.15), 0, 1);
       if (a > 0) {
@@ -1262,6 +1294,69 @@ function creerPlateau(THREE, options) {
     }
   }
 
+  // Morceaux de 2 à 4 mots, gros caractères gras avec contour, mot prononcé en jaune.
+  // Placés au-dessus du tiers inférieur : le bas et la droite de l'écran sont masqués par l'interface de TikTok
+  // (légende, boutons) ; les valeurs exactes de ces zones varient selon l'appareil.
+  const minutages = new Map();
+  function sousTitresVerticaux(t, d, W, H, echelle) {
+    if (!minutages.has(d)) minutages.set(d, SousTitres.minuter(d.texte, d.debut, d.fin));
+    const etatMots = SousTitres.etatA(minutages.get(d), t);
+    if (!etatMots) return;
+    const taille = Math.round(44 * echelle);
+    const y = H * 0.66;
+    const perso = etat.plan.personnages.find(p => p.id === d.personnage);
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.lineJoin = 'round';
+    ctx.font = `900 ${taille}px 'Arial Black', 'Helvetica Neue', Arial, sans-serif`;
+    // Espace élargi : le contour épais des lettres mangerait un espace normal.
+    const espace = taille * 0.34;
+    const largeurs = etatMots.mots.map(m => ctx.measureText(m).width);
+    // Le morceau tient sur une ou deux lignes, dans 80 % de la largeur.
+    const lignes = [[]];
+    let largeurLigne = 0;
+    etatMots.mots.forEach((m, i) => {
+      const l = largeurs[i];
+      if (lignes[lignes.length - 1].length && largeurLigne + espace + l > W * 0.8) { lignes.push([]); largeurLigne = 0; }
+      largeurLigne += (lignes[lignes.length - 1].length ? espace : 0) + l;
+      lignes[lignes.length - 1].push(i);
+    });
+    if (etat.options.nomsLocuteurs && perso) {
+      ctx.font = `900 ${Math.round(24 * echelle)}px 'Arial Black', Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 6 * echelle;
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(perso.nom.toUpperCase(), W / 2, y - taille * 1.15);
+      ctx.fillStyle = perso.couleurRendu || '#ffd27f';
+      ctx.fillText(perso.nom.toUpperCase(), W / 2, y - taille * 1.15);
+      ctx.textAlign = 'left';
+      ctx.font = `900 ${taille}px 'Arial Black', 'Helvetica Neue', Arial, sans-serif`;
+    }
+    lignes.forEach((indices, n) => {
+      const largeur = indices.reduce((s, i, k) => s + largeurs[i] + (k ? espace : 0), 0);
+      let x = (W - largeur) / 2;
+      const yl = y + n * taille * 1.15;
+      for (const i of indices) {
+        const actif = i === etatMots.actif;
+        // Le mot prononcé grossit légèrement (petit « pop »).
+        const echelleMot = actif ? 1.08 : 1;
+        ctx.save();
+        ctx.translate(x + largeurs[i] / 2, yl - taille * 0.35);
+        ctx.scale(echelleMot, echelleMot);
+        ctx.translate(-largeurs[i] / 2, taille * 0.35);
+        ctx.lineWidth = 9 * echelle;
+        ctx.strokeStyle = '#000000';
+        ctx.strokeText(etatMots.mots[i], 0, 0);
+        ctx.fillStyle = actif ? '#ffd60a' : '#ffffff';
+        ctx.fillText(etatMots.mots[i], 0, 0);
+        ctx.restore();
+        x += largeurs[i] + espace;
+      }
+    });
+    ctx.restore();
+  }
+
   // ---------- API ----------
 
   function charger(plan) {
@@ -1271,6 +1366,7 @@ function creerPlateau(THREE, options) {
     }
     etat.personnages.clear();
     etat.plan = plan;
+    minutages.clear();
     etat.decorCourant = -1;
     etat.dernierT = null;
     for (const p of plan.personnages) {

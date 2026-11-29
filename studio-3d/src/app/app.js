@@ -9,7 +9,9 @@ import * as Voix from '../audio/voix.js';
 import * as Atelier from '../personnages/atelier.js';
 import SCENARIO_EXEMPLE from '../scenario/exemple.js';
 import * as Projet from '../noyau/projet.ts';
-import { Historique, modifierScenario, reglerOption, remplacerProjet } from '../noyau/commandes.ts';
+import { Historique, modifierScenario, reglerOption, remplacerProjet, changerFormat } from '../noyau/commandes.ts';
+import * as Cadrage from '../scene/cadrage.ts';
+import * as Mp4 from '../export/mp4.ts';
 
 const racine = globalThis;
 
@@ -114,8 +116,8 @@ function demarrer() {
     return d;
   }
 
-  // Place chaque réplique synthétisée sur la piste audio, au début de son plan.
-  function construirePiste() {
+  // Répliques synthétisées placées au début de leur plan (lecture et export).
+  function elementsAudio() {
     const elements = [];
     let manquantes = 0;
     for (const b of plan.temps) {
@@ -124,7 +126,12 @@ function demarrer() {
       if (son) elements.push({ debut: b.debut, audio: son.audio, vitesse: son.vitesse, volume: son.volume });
       else manquantes++;
     }
-    piste.definir(moteurVoix === 'piper' ? elements : []);
+    return { elements: moteurVoix === 'piper' ? elements : [], manquantes };
+  }
+
+  function construirePiste() {
+    const { elements, manquantes } = elementsAudio();
+    piste.definir(elements);
     return manquantes;
   }
 
@@ -330,6 +337,61 @@ function demarrer() {
 
   // ---------- Exports ----------
 
+  // Export principal : MP4 H.264 rendu image par image, à la résolution finale du format
+  // (1080 × 1920 en 9:16, 1920 × 1080 en 16:9), avec les voix neuronales si elles sont prêtes.
+  let exportEnCours = null;
+  async function exporterMp4() {
+    if (!plan || enregistrement || exportEnCours) return;
+    const format = historique.projet.reglages.format;
+    const [largeur, hauteur] = Cadrage.RESOLUTION_EXPORT[format];
+    const ips = 30;
+    let capacites;
+    try {
+      capacites = typeof VideoEncoder === 'undefined' ? { video: false, audio: null } : await Mp4.capacitesMp4(largeur, hauteur, ips);
+    } catch (e) { capacites = { video: false, audio: null }; }
+    if (!capacites.video) {
+      etatExport.textContent = 'Encodage H.264 indisponible dans ce navigateur : export WebM en temps réel à la place.';
+      exporterVideo();
+      return;
+    }
+    arreter();
+    const controleur = new AbortController();
+    exportEnCours = controleur;
+    document.body.classList.add('export-en-cours');
+    $('#annuler-export').hidden = false;
+    const avant = historique.projet.reglages.resolution.split('x').map(Number);
+    const debutExport = performance.now();
+    try {
+      const { elements } = elementsAudio();
+      const audio = elements.length && capacites.audio ? await Mp4.mixerBandeSon(elements, plan.duree) : null;
+      const remarqueSon = audio ? ` avec les voix (${capacites.audio.toUpperCase()})`
+        : moteurVoix === 'navigateur' ? ' — les voix du navigateur ne peuvent pas être enregistrées : vidéo muette'
+        : moteurVoix === 'piper' ? ' — voix neuronales non préparées : vidéo muette' : '';
+      plateau.redimensionner(largeur, hauteur);
+      const blob = await Mp4.exporterMp4({
+        canvas, largeur, hauteur, ips, duree: plan.duree, audio, codecAudio: capacites.audio, signal: controleur.signal,
+        rendreImage: (temps, dt) => { t = temps; plateau.rendre(temps, dt); },
+        progression: (i, total) => {
+          const ecoule = (performance.now() - debutExport) / 1000;
+          const reste = ecoule / i * (total - i);
+          etatExport.textContent = `Export MP4 ${largeur} × ${hauteur} : image ${i} / ${total} — environ ${Math.ceil(reste)} s restantes${remarqueSon}.`;
+          curseur.value = t;
+        }
+      });
+      telecharger(nomFichier(plan.titre + (format === '9:16' ? '-vertical' : ''), 'mp4'), blob);
+      etatExport.textContent = `Vidéo MP4 exportée (${largeur} × ${hauteur}, ${formaterTemps(plan.duree)}, ${(blob.size / 1048576).toFixed(1)} Mo) en ${Math.round((performance.now() - debutExport) / 1000)} s${remarqueSon}.`;
+    } catch (e) {
+      etatExport.textContent = e instanceof Mp4.ExportAnnule ? 'Export annulé.' : `Échec de l'export MP4 : ${e.message}`;
+    } finally {
+      plateau.redimensionner(avant[0], avant[1]);
+      exportEnCours = null;
+      $('#annuler-export').hidden = true;
+      document.body.classList.remove('export-en-cours');
+      t = 0;
+    }
+  }
+
+  // Secours : enregistrement en temps réel (WebM) quand l'encodage H.264 n'est pas disponible.
   function exporterVideo() {
     if (!plan || enregistrement) return;
     if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
@@ -433,6 +495,10 @@ function demarrer() {
   // Les voix du système arrivent parfois après le chargement de la page.
   moteurNavigateur.quandPret(() => { if (plan) { attribuerVoix(); afficherMessages(); } });
   $('#opt-resolution').addEventListener('change', e => historique.executer(reglerOption('resolution', e.target.value)));
+  $('#opt-format').addEventListener('change', e => {
+    const format = e.target.value;
+    historique.executer(changerFormat(format, Cadrage.RESOLUTIONS[format][0].valeur));
+  });
 
   // Le projet a changé (commande, annulation, rétablissement) : on aligne l'interface et le rendu dessus.
   let reglagesAppliques = null;
@@ -441,7 +507,15 @@ function demarrer() {
     $('#opt-cinema').checked = r.cinemascope;
     if (plateau.vfxDisponible) $('#opt-vfx').checked = r.vfx;
     $('#opt-voix').value = r.voix;
+    $('#opt-format').value = r.format;
+    // Les résolutions proposées dépendent du format ; l'écran d'aperçu prend la forme du format.
+    if (!reglagesAppliques || reglagesAppliques.format !== r.format) {
+      $('#opt-resolution').innerHTML = Cadrage.RESOLUTIONS[r.format].map(x => `<option value="${x.valeur}">${x.nom}</option>`).join('');
+      document.querySelector('.ecran').classList.toggle('vertical', r.format === '9:16');
+      plateau.reglerOptions({ format: r.format });
+    }
     $('#opt-resolution').value = r.resolution;
+    $('#opt-cinema').disabled = r.format === '9:16';
     plateau.reglerOptions({ sousTitres: r.sousTitres, cinemascope: r.cinemascope, vfx: r.vfx && plateau.vfxDisponible });
     if (!reglagesAppliques || reglagesAppliques.resolution !== r.resolution) {
       const [l, h] = r.resolution.split('x').map(Number);
@@ -471,7 +545,8 @@ function demarrer() {
   });
   appliquerReglages(historique.projet.reglages);
   mettreAJourHistorique();
-  $('#export-video').addEventListener('click', exporterVideo);
+  $('#export-video').addEventListener('click', exporterMp4);
+  $('#annuler-export').addEventListener('click', () => { if (exportEnCours) exportEnCours.abort(); });
   $('#export-image').addEventListener('click', exporterImage);
   $('#export-plan').addEventListener('click', exporterPlan);
 

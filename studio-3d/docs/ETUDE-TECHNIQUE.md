@@ -18,12 +18,23 @@ Version 1 — novembre 2026. Ce document précède tout développement. Il ne d�
 ```text
 Phase 0  Fondations (diagnostic ✔, puis TypeScript, document de projet, commandes)
 Phase 3a TikTok d'abord : cadrage 9:16 automatique, sous-titres TikTok, export MP4 H.264 1080 × 1920
-         sur le moteur actuel (scènes générées, pas encore éditables)
+         sur le moteur actuel (scènes générées, pas encore éditables) ✔
 Phase 1  Pont Blender 5.2 → studio
 Phase 2  Document de scène, timeline et interface pro (le 9:16 devient éditable)
 Phase 3b Montage, transitions, corrections de cadrage par format
 Phase 4+ IA d'interprétation (règles + modèle local facultatif), interactions, séries, R&D
 ```
+
+**Bilan de la phase 3a (terminée).** Le critère de fin est atteint. Un export de test, contrôlé avec `ffprobe`, contient :
+- vidéo H.264 profil High, 1080 × 1920, 30 images/s, 399 images pour 13,3 s ;
+- piste audio présente, avec les voix placées à l'image près (6,00 s et 7,35 s, pour 6,00 s et 7,35 s prévues).
+
+Un défaut de traînées fantômes, trouvé sur les images extraites du fichier, a été corrigé et vérifié.
+
+Points non vérifiés :
+- vitesse d'export sur ta machine ;
+- couleurs produites par l'encodeur matériel NVIDIA ;
+- traitement par TikTok de la piste Opus (sur ta machine, Chrome propose l'AAC, qui sera choisi en priorité).
 
 La phase 3a avance une partie de la phase 3 pour obtenir rapidement des vidéos TikTok publiables. Elle est conçue pour être reprise telle quelle par la phase 2 : le solveur de caméra 9:16 et l'export MP4 sont des modules indépendants de l'interface.
 

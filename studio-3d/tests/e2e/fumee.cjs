@@ -76,6 +76,25 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   await page.waitForFunction(() => window.studio && window.studio.plan, null, { timeout: 30000 });
   verifier(!(await page.isChecked('#opt-soustitres')), 'le projet est restauré après rechargement de la page');
 
+  // Format vertical 9:16 : aperçu, résolutions, annulation.
+  await page.selectOption('#opt-format', '9:16');
+  const vertical = await page.evaluate(() => {
+    const c = document.querySelector('#rendu');
+    return { l: c.width, h: c.height, classe: document.querySelector('.ecran').classList.contains('vertical'),
+             options: [...document.querySelectorAll('#opt-resolution option')].map(o => o.value) };
+  });
+  verifier(vertical.l === 720 && vertical.h === 1280 && vertical.classe, `passage en 9:16 (aperçu ${vertical.l} × ${vertical.h})`);
+  verifier(vertical.options.includes('1080x1920'), 'la résolution 1080 × 1920 est proposée');
+  await page.evaluate(() => studio.sauter(10));
+  await page.waitForTimeout(400);
+  verifier(await page.isDisabled('#opt-cinema'), 'les bandes cinéma sont désactivées en vertical');
+  await page.click('#annuler');
+  const retour = await page.evaluate(() => [document.querySelector('#rendu').width, studio.historique.projet.reglages.format]);
+  verifier(retour[0] === 1280 && retour[1] === '16:9', 'Annuler revient au 16:9 en une seule étape');
+  const h264 = await page.evaluate(async () => typeof VideoEncoder !== 'undefined' &&
+    (await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: 1080, height: 1920, bitrate: 1e7, framerate: 30 })).supported);
+  console.log('info  encodeur H.264 1080 × 1920 dans ce navigateur : ' + (h264 ? 'disponible' : 'absent (export WebM de secours)'));
+
   // Page de diagnostic : chargement sans erreur.
   const diag = await ctx.newPage();
   diag.on('pageerror', e => erreurs.push('diagnostic : ' + e.message));

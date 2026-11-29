@@ -20,6 +20,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
+    "mediabunny": "1.66.5",
     "three": "0.159.0"
   }
 }
