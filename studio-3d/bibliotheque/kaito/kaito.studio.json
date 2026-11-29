@@ -6,7 +6,7 @@
   "source": {
     "blender": "5.2.3 LTS",
     "fichier": "Kaito_v002.blend",
-    "exporte_le": "2026-11-29T16:13:14+00:00"
+    "exporte_le": "2026-11-29T16:27:17+00:00"
   },
   "squelette": "studio-humanoide/1",
   "os": {
@@ -33,7 +33,7 @@
     "orteils.R": "DEF-toe.R"
   },
   "pose_repos": "A",
-  "hauteur_m": 1.912,
+  "hauteur_m": 1.927,
   "proportion_tete": 0.25,
   "triangles": 56856,
   "formes": {
@@ -97,7 +97,7 @@
       },
       "os_non_reconnus": 160,
       "pose_repos": "A",
-      "hauteur_m": 1.912,
+      "hauteur_m": 1.927,
       "proportion_tete": 0.25,
       "triangles": 56856,
       "formes": {

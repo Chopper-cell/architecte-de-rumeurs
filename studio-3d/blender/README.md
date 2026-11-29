@@ -100,18 +100,19 @@ Le personnage importé :
 `exemples/styliser_kaito.py` produit `Kaito_v002.blend` à partir de `Kaito_v001.blend`, **sans modifier l'original** :
 
 ```bash
-python3 blender/exemples/styliser_kaito.py ../Kaito_v001.blend ../Kaito_v002.blend [facteur_tete=1.25]
+python3 blender/exemples/styliser_kaito.py ../Kaito_v001.blend ../Kaito_v002.blend [facteur_tete=1.30]
 ```
 
-- **Tête ×1,25** : maillages, 175 shape keys, os du visage, yeux, dents, langue, cuir chevelu ; le raccord au cou suit les poids de peau. Tête (menton → sommet du crâne) : **13,9 % → 16,9 %** de la hauteur ; 25 % avec les cheveux.
-- **Visage cartoon naturel** : yeux agrandis ×1,3 (globes, paupières, cils, os des yeux et clignements compris), nez affiné ×0,8, sourcils figés sur la peau puis amincis, peau et lèvres plus chaleureuses. Les déformations sont mesurées sur la forme réelle (mélange des formes MakeHuman actives) et appliquées à toutes les shape keys.
-- **Rig Rigify cohérent dans Blender** : os lus avant d'être écrits (les enfants connectés ne bougent pas deux fois), longueurs de repos des contraintes « Stretch To » et « Limit Distance » recalculées. Écart pose/repos dans Blender : 1,6 mm au plus.
+- **Tête ×1,30** : maillages, 175 shape keys, os du visage, yeux, dents, langue, cuir chevelu ; le raccord au cou suit les poids de peau. Tête (menton → sommet du crâne) : **13,9 % → 16,7 %** de la hauteur (mâchoire raccourcie comprise) ; 25 % avec les cheveux.
+- **Visage cartoon naturel** : yeux ×1,4 (globes, paupières, cils, os des yeux et clignements compris), petit nez ×0,7, mâchoire raccourcie et menton reculé (visage plus rond), joues rebondies, sourcils figés sur la peau puis amincis, peau et lèvres chaleureuses. Réglages en tête du script : `YEUX`, `NEZ`, `MACHOIRE`, `JOUES`, `MAINS`, `PIEDS`.
+- **Mains ×1,2, pieds ×1,15** (bible) : poignets et chevilles fixes, semelles au sol. Les déformations sont mesurées sur la forme réelle (mélange des formes MakeHuman actives) et appliquées à toutes les shape keys.
+- **Rig Rigify cohérent dans Blender** : os lus avant d'être écrits (les enfants connectés ne bougent pas deux fois), longueurs de repos des contraintes « Stretch To » et « Limit Distance » recalculées. Écart pose/repos dans Blender : 2,9 mm au plus sur la peau ; lèvres : 3,5° de rotation au plus.
 - **Voix d'homme** : `studio_genre = homme` sur l'armature.
 - **Cheveux cartoon** : une mèche effilée en maillage par courbe guide (334 mèches).
 - **Aplats de couleur** repris des nœuds du fichier ; sourcils et cils de la couleur des cheveux ; iris bleus (la texture d'origine s'appelait `blue_eye.png`) et pupilles.
 - **Au plus 4 os par sommet**.
 
-Résultat exporté : 0 erreur, 0 avertissement, 56 856 triangles, planche de validation conforme, voix « homme » (Piper Tom).
+Résultat exporté : 0 erreur, 0 avertissement, 56 856 triangles, 1,93 m cheveux compris, planche de validation conforme, voix « homme » (Piper Tom).
 Ce que le script ne peut pas faire : retrouver les textures d'origine (absentes du fichier). Le visage est stylisé par déformations (proportions), pas re-sculpté : la topologie et les traits de base restent ceux de MakeHuman.
 
 ## Tests

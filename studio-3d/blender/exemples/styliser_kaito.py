@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Stylisation cartoon de Kaito (option A de la bible graphique), sur une COPIE du fichier.
 
-    python3 blender/exemples/styliser_kaito.py Kaito_v001.blend Kaito_v002.blend [facteur_tete]
+    python3 blender/exemples/styliser_kaito.py Kaito_v001.blend Kaito_v002.blend [facteur_tete=1.30]
     (ou : blender -b Kaito_v001.blend --python blender/exemples/styliser_kaito.py -- Kaito_v001.blend Kaito_v002.blend)
 
 Le fichier d'entrée n'est jamais modifié : le résultat est enregistré sous un autre nom.
 
-1. Tête agrandie (facteur 1,25 par défaut) : maillages, 175 formes (shape keys), os du visage, yeux, dents,
+1. Tête agrandie (facteur 1,30 par défaut) : maillages, 175 formes (shape keys), os du visage, yeux, dents,
    langue, cuir chevelu. Le raccord au cou suit les poids de peau (aucune cassure).
 1 bis. Visage cartoon « naturel » : yeux agrandis (globes, paupières, cils, os des yeux, clignements compris),
-   nez affiné ; peau et lèvres plus chaleureuses.
+   petit nez, mâchoire raccourcie et menton adouci (visage plus rond), joues rebondies ; peau et lèvres chaleureuses.
+   Mains ×1,2 et pieds ×1,15 (bible graphique), poignets et chevilles fixes.
 2. Cheveux cartoon : une mèche effilée en maillage par courbe guide (les courbes de cheveux ne passent pas en glTF).
 3. Aplats de couleur repris des nœuds du fichier (les textures d'origine ne sont pas dans le fichier), iris et pupilles.
 4. Au plus 4 os par sommet (poids normalisés).
@@ -25,7 +26,7 @@ from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ENTREE, SORTIE = ARGS[0], ARGS[1]
-FACTEUR = float(ARGS[2]) if len(ARGS) > 2 else 1.25
+FACTEUR = float(ARGS[2]) if len(ARGS) > 2 else 1.30
 assert bpy.path.abspath(ENTREE) != bpy.path.abspath(SORTIE), "la sortie doit être un autre fichier"
 
 bpy.ops.wm.open_mainfile(filepath=ENTREE)
@@ -152,7 +153,10 @@ for o in attaches:
 # Déformations locales à décroissance douce : facteur plein jusqu'à r_in, nul au-delà de r_out.
 # Les distances sont mesurées sur la forme RÉELLE (mélange des formes morphologiques MakeHuman actives),
 # puis la même mise à l'échelle est appliquée à chaque shape key : le mélange et les expressions restent cohérents.
-YEUX, NEZ = 1.30, 0.80
+YEUX, NEZ = 1.40, 0.70
+MACHOIRE = (1.08, 0.86, 0.84)   # largeur, avancée, hauteur du bas du visage
+JOUES = 0.007                    # mètres
+MAINS, PIEDS = 1.20, 1.15
 
 
 def positions_reelles(o):
@@ -181,27 +185,33 @@ def zone(p, centre, r_in, r_out):
     return x * x * (3 - 2 * x)
 
 
-def deformer_zone(centre, r_in, r_out, facteur, nom):
-    c = np.array(centre)
+def _deformer(poids_maillage, poids_os, centre, echelle, decalage, nom):
+    """Champ de déformation p → p + w·(c + S·(p − c) + t − p), avec w entre 0 et 1.
+    poids_maillage(o) donne w par sommet (mesuré sur la forme réelle) ; poids_os(nom, points) donne w aux extrémités
+    d'un os. Le même champ s'applique à toutes les shape keys et aux os : expressions et rig restent cohérents."""
+    c = np.array(centre, dtype=float)
+    S = np.array(echelle if np.ndim(echelle) else [echelle] * 3, dtype=float)
+    T = np.array(decalage, dtype=float)
+
+    def deplacer(p, w):
+        return p + w[:, None] * ((c + (p - c) * S + T) - p)
+
     total = 0
     for o in bpy.data.objects:
         if o.type != "MESH" or o.parent != rig or o.parent_type == "BONE" or o.name == "KAITO_Hair_Cartoon":
             continue
-        w = zone(positions_reelles(o), c, r_in, r_out)
+        w = poids_maillage(o)
         if w.max() <= 0:
             continue
         mw = np.array(o.matrix_world)
         inv = np.linalg.inv(mw)
-        k = 1.0 + (facteur - 1.0) * w
         n = len(o.data.vertices)
 
         def appliquer(local):
             p = (np.c_[local, np.ones(n)] @ mw.T)[:, :3]
-            p = c + (p - c) * k[:, None]
-            return (np.c_[p, np.ones(n)] @ inv.T)[:, :3].astype(np.float32).ravel()
+            return (np.c_[deplacer(p, w), np.ones(n)] @ inv.T)[:, :3].astype(np.float32).ravel()
 
-        blocs = list(o.data.shape_keys.key_blocks) if o.data.shape_keys else []
-        for bloc in blocs:
+        for bloc in (list(o.data.shape_keys.key_blocks) if o.data.shape_keys else []):
             a = np.empty(n * 3, dtype=np.float32)
             bloc.data.foreach_get("co", a)
             bloc.data.foreach_set("co", appliquer(a.reshape(-1, 3)))
@@ -210,18 +220,49 @@ def deformer_zone(centre, r_in, r_out, facteur, nom):
         o.data.vertices.foreach_set("co", appliquer(a.reshape(-1, 3)))
         o.data.update()
         total += int((w > 0.01).sum())
-    # Os dans la zone (os des yeux) : même transformation.
     bpy.ops.object.mode_set(mode="EDIT")
+    # Positions lues avant toute écriture (les enfants connectés suivent la queue de leur parent).
     origines = {eb.name: (eb.head.copy(), eb.tail.copy()) for eb in rig.data.edit_bones}
+    nb_os = 0
     for eb in rig.data.edit_bones:
-        # Même champ de déformation que la peau, évalué séparément à la tête et à la queue de l'os.
         points = np.array([origines[eb.name][0][:], origines[eb.name][1][:]])
-        kk = 1.0 + (facteur - 1.0) * zone(points, c, r_in, r_out)
-        if kk.min() != 1.0 or kk.max() != 1.0:
-            tete, queue = c + (points - c) * kk[:, None]
+        w = poids_os(eb.name, points)
+        if w.max() > 0:
+            tete, queue = deplacer(points, w)
             eb.head, eb.tail = Vector(tete), Vector(queue)
+            nb_os += 1
     bpy.ops.object.mode_set(mode="OBJECT")
-    journal.append(f"visage : {nom} (×{facteur}) — {total} sommets")
+    journal.append(f"{nom} — {total} sommets, {nb_os} os")
+
+
+def deformer_zone(centre, r_in, r_out, echelle, nom, decalage=(0.0, 0.0, 0.0)):
+    """Zone sphérique à décroissance douce autour de `centre`."""
+    _deformer(lambda o: zone(positions_reelles(o), centre, r_in, r_out),
+              lambda n, pts: zone(pts, centre, r_in, r_out), centre, echelle, decalage, nom)
+
+
+def deformer_membre(motif, cote, centre, echelle, nom):
+    """Membre repéré par ses os (main, pied) : sommets pondérés par leur part de poids sur ces os."""
+    # Côté : « .L », y compris les doublons numérotés de Rigify (« f_index.01.L.001 », bouts des doigts).
+    ensemble = {b.name for b in os_ if re.search(motif, b.name) and re.search(r"\." + cote + r"(\.\d+)?$", b.name)}
+    deformants = {n for n in ensemble if os_[n].use_deform}
+
+    def poids_maillage(o):
+        noms = {g.index: g.name for g in o.vertex_groups}
+        w = np.zeros(len(o.data.vertices))
+        if not deformants & set(noms.values()):
+            return w
+        for v in o.data.vertices:
+            total = part = 0.0
+            for g in v.groups:
+                n = noms.get(g.group)
+                if n in os_ and os_[n].use_deform:
+                    total += g.weight
+                    part += g.weight if n in deformants else 0.0
+            w[v.index] = part / total if total > 0 else 0.0
+        return w
+
+    _deformer(poids_maillage, lambda n, pts: np.ones(2) if n in ensemble else np.zeros(2), centre, echelle, (0, 0, 0), nom)
 
 
 bpy.context.view_layer.objects.active = rig
@@ -230,14 +271,30 @@ for cote in (1, -1):
     oeil = yeux_co[(yeux_co[:, 0] > 0) == (cote > 0)]
     centre_oeil = oeil.mean(axis=0)
     rayon_oeil = (oeil[:, 0].max() - oeil[:, 0].min()) / 2
-    deformer_zone(centre_oeil, rayon_oeil * 1.2, rayon_oeil * 2.5, YEUX, f"œil {'gauche' if cote > 0 else 'droit'} agrandi")
+    deformer_zone(centre_oeil, rayon_oeil * 1.2, rayon_oeil * 2.5, YEUX, f"visage : œil {'gauche' if cote > 0 else 'droit'} ×{YEUX}")
 
-# Nez : la pointe est le point le plus en avant de l'axe du visage, entre la bouche et les yeux.
+# Repères sur l'axe du visage (forme réelle) : pointe du nez, menton.
 corps = positions_reelles(bpy.data.objects["KAITO_Body"])
 z_yeux = float(yeux_co[:, 2].mean())
-axe = corps[(np.abs(corps[:, 0]) < 0.004) & (corps[:, 2] < z_yeux - 0.02) & (corps[:, 2] > z_yeux - 0.09)]
-pointe = axe[axe[:, 1].argmin()]
-deformer_zone((0.0, pointe[1] + 0.03, pointe[2]), 0.012, 0.045, NEZ, "nez affiné")
+axe = corps[(np.abs(corps[:, 0]) < 0.004) & (corps[:, 1] < -0.1)]
+nez_zone = axe[(axe[:, 2] < z_yeux - 0.02) & (axe[:, 2] > z_yeux - 0.09)]
+pointe = nez_zone[nez_zone[:, 1].argmin()]
+menton_zone = axe[(axe[:, 2] < z_yeux - 0.11) & (axe[:, 2] > z_yeux - 0.17)]
+menton = menton_zone[menton_zone[:, 1].argmin()]
+deformer_zone((0.0, pointe[1] + 0.03, pointe[2]), 0.012, 0.045, NEZ, f"visage : nez ×{NEZ}")
+# Mâchoire plus courte et menton adouci : visage plus rond.
+deformer_zone((0.0, menton[1] + 0.06, menton[2] + 0.01), 0.03, 0.085, MACHOIRE, f"visage : mâchoire {MACHOIRE}")
+# Joues rebondies.
+for cote in (1, -1):
+    deformer_zone((cote * 0.055, pointe[1] + 0.05, pointe[2] - 0.005), 0.008, 0.035, 1.0,
+                  f"visage : joue {'gauche' if cote > 0 else 'droite'}", decalage=(cote * JOUES, -JOUES, 0.002))
+
+# Mains et pieds plus grands (bible : mains ×1,15 à 1,45, pieds ≥ ×1,1) ; poignets et chevilles fixes, semelles au sol.
+for cote in ("L", "R"):
+    poignet = rig.data.bones[f"DEF-hand.{cote}"].head_local
+    deformer_membre(r"hand|thumb|f_index|f_middle|f_ring|f_pinky|palm", cote, poignet, MAINS, f"main {cote} ×{MAINS}")
+    cheville = rig.data.bones[f"DEF-foot.{cote}"].head_local
+    deformer_membre(r"foot|toe|heel", cote, cheville, (PIEDS, PIEDS, 1.0), f"pied {cote} ×{PIEDS}")
 
 # Sourcils plus fins : sans leur texture transparente, la carte entière se voit ; on l'amincit autour de sa ligne médiane.
 sourcils = bpy.data.objects.get("KAITO_Eyebrows")

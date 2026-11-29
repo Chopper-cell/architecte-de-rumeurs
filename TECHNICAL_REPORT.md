@@ -24,7 +24,11 @@ hauteur 1,912 m (cheveux compris) ; **56 664 triangles ; 0 erreur, 0 avertisseme
 Puis, à la demande « refais le visage … naturel dans un style cartoon, puis donne-lui une voix d'homme » : yeux ×1,3, nez ×0,8,
 sourcils figés puis amincis, peau (0.60, 0.36, 0.24) et lèvres (0.45, 0.19, 0.15) linéaires, `studio_genre = homme` (studio : Piper Tom).
 Rig vérifié cohérent dans Blender (écart pose/repos ≤ 1,6 mm, tous les os DEF à 0). Réexport : 0 avertissement, 56 856 triangles.
+Puis option A (« remodelage par script », choisi par l'utilisateur après explication des limites : pas d'interface Blender, pas de sculpture) :
+tête ×1,30, yeux ×1,4, nez ×0,7, mâchoire (1,08 ; 0,86 ; 0,84), joues +7 mm, mains ×1,2, pieds ×1,15. Tête sans cheveux 16,7 %.
+Rig dans Blender : écart pose/repos ≤ 2,9 mm (peau), ≤ 3,5° (lèvres). Réexport : 0 avertissement, 56 856 triangles.
 Limites : textures d'origine absentes (aplats) ; visage stylisé par déformation, pas re-sculpté ; validation visuelle par l'utilisateur à faire.
+L'environnement n'a pas l'interface de Blender : seulement le module `bpy` (pas de vue 3D, pas de sculpture) ; contrôle par mesures et rendus du studio.
 
 **Phase 2, étape 1** (après la passation) : retouches du réalisateur et timeline.
 - `src/noyau/projet.ts` : `VERSION_PROJET = 2`, types `CadreRetouche`, `RetoucheTemps`, `RetoucheScene`, `Retouches`,
