@@ -139,7 +139,26 @@
           "conclusion": "Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.",
           "ouvertureSuite": "Les supérieurs d'Iris ont fait disparaître le journal de bord original : Nébule n'était qu'un prototype. Un nouveau billet triangulaire apparaît… qui n'est pas de Lucas.",
           "chapitres": [
-            "ch-1"
+            "ch-1",
+            "ch-2",
+            "ch-3",
+            "ch-4",
+            "ch-5",
+            "ch-6",
+            "ch-7",
+            "ch-8",
+            "ch-9",
+            "ch-10",
+            "ch-11",
+            "ch-12",
+            "ch-13",
+            "ch-14",
+            "ch-15",
+            "ch-16",
+            "ch-17",
+            "ch-18",
+            "ch-19",
+            "ch-20"
           ]
         }
       ]
@@ -759,16 +778,56 @@
       {
         "id": "ch-1",
         "numero": 1,
-        "titre": "À écrire",
+        "titre": "La voix dans la brume",
         "saison": "s-1",
         "statut": "idee",
         "fiche": {
-          "objectif": "",
+          "objectif": "Lancer le mystère : quelqu'un fait parler le maire.",
           "resume": "",
-          "lienPrecedent": "",
+          "lienPrecedent": "Premier chapitre : ouverture à froid sur le mystère.",
           "situationInitiale": "",
-          "accroche": "",
-          "evenementPrincipal": "",
+          "accroche": "Un bourdonnement, puis la voix du maire sort de la brume : « Cette forêt sera vendue, quoi qu'en pense ce village. »",
+          "evenementPrincipal": "Le village s'enflamme ; on rappelle que le maire est à Sarlenne et que la cloche est en panne ; Alice flaire le scoop.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "Le bourdonnement avant la voix",
+            "La cloche en panne depuis lundi"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "question",
+            "texte": "Un billet triangulaire : « Demande-lui où il était en 2021. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 1 (à écrire)\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — NUIT\nAMBIANCE: brouillard\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-2",
+        "numero": 2,
+        "titre": "Le démenti",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Montrer la force de la rumeur ; présenter Chloé.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 1 « La voix dans la brume ».",
+          "situationInitiale": "",
+          "accroche": "Le maire, furieux, sur la place : « Je n'ai jamais dit ça ! »",
+          "evenementPrincipal": "Personne ne le croit ; Chloé, nouvelle au village, tente de capter le réseau avec une antenne bricolée.",
           "conflit": "",
           "obstacles": [],
           "evolutionPersonnages": [],
@@ -777,13 +836,689 @@
           "climax": "",
           "conclusion": "",
           "cliffhanger": {
-            "type": "",
-            "texte": ""
+            "type": "annonce de révélation",
+            "texte": "« J'ai tout enregistré. Et il y a un truc bizarre dans cette voix. »"
           },
           "consequences": []
         },
         "sequences": [],
-        "scenario": "TITRE: Chapitre 1 (à écrire)\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — NUIT\nAMBIANCE: brouillard\n",
+        "scenario": "TITRE: Chapitre 2 — Le démenti\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-3",
+        "numero": 3,
+        "titre": "Le premier numéro",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Montrer le défaut d'Alice et la pression de la faillite.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 2 « Le démenti ».",
+          "situationInitiale": "",
+          "accroche": "La rotative de L'Écho s'emballe.",
+          "evenementPrincipal": "Alice publie la phrase ; Bruno lui dit de vérifier ; Nadia gronde Chloé pour être sortie dans la brume.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "apparition mystérieuse",
+            "texte": "Une lumière verte flotte dans la brume."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 3 — Le premier numéro\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-4",
+        "numero": 4,
+        "titre": "Ce que la machine entend",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Première analyse ; premier indice sur Bruno.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 3 « Le premier numéro ».",
+          "situationInitiale": "",
+          "accroche": "Un spectre sonore sur l'écran de Chloé.",
+          "evenementPrincipal": "Rivalité Chloé–Bruno ; Bruno reconnaît un moteur de drone dans le bourdonnement.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "La main de Bruno qui tremble"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "indice",
+            "texte": "« Connais pas ce bruit. » La main de Bruno tremble."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 4 — Ce que la machine entend\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-5",
+        "numero": 5,
+        "titre": "Fausse voix",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Tournant de l'acte 1 : la troupe est née.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 4 « Ce que la machine entend ».",
+          "situationInitiale": "",
+          "accroche": "« Écoutez : il ne respire jamais. »",
+          "evenementPrincipal": "Chloé prouve que la voix est fausse (et la cloche y sonne, alors qu'elle était en panne) ; Alice baptise l'inconnu « l'Architecte ».",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "menace",
+            "texte": "Un billet sur la porte d'Alice : « Bienvenue dans le jeu, Alice Roussel. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 5 — Fausse voix\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-6",
+        "numero": 6,
+        "titre": "Le drone",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Première scène d'action ; fausse piste Helix.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 5 « Fausse voix ».",
+          "situationInitiale": "",
+          "accroche": "Un drone fond sur la troupe dans la nuit.",
+          "evenementPrincipal": "Course-poursuite dans la forêt ; le drone s'écrase à la lisière.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "Le logo d'Helix sur le drone (fausse piste)"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "révélation",
+            "texte": "Le drone porte le logo d'Helix Climat."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 6 — Le drone\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-7",
+        "numero": 7,
+        "titre": "Les ruines",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Ouvrir le mystère du moulin.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 6 « Le drone ».",
+          "situationInitiale": "",
+          "accroche": "Le moulin calciné sort de la brume.",
+          "evenementPrincipal": "Exploration ; Bruno : « Trop de courant pour un moulin. »",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "danger",
+            "texte": "Un thermos encore chaud : quelqu'un était là."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 7 — Les ruines\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-8",
+        "numero": 8,
+        "titre": "Helix",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Faire entrer Iris ; fissure dans le passé de Bruno.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 7 « Les ruines ».",
+          "situationInitiale": "",
+          "accroche": "« Helix Climat apportera la science à Valbrume. »",
+          "evenementPrincipal": "Iris présente le projet à la mairie ; Bruno fuit la salle ; Iris : « Nos drones ont été volés il y a un an. »",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "renversement",
+            "texte": "« Toujours la cravate, Kessler ? » — Iris et Bruno se connaissent."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 8 — Helix\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-9",
+        "numero": 9,
+        "titre": "Ce que Bruno ne dit pas",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Tension dans la troupe ; Nadia sait quelque chose.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 8 « Helix ».",
+          "situationInitiale": "",
+          "accroche": "Alice coince Bruno.",
+          "evenementPrincipal": "Bruno esquive ; Nadia interdit le moulin à Chloé avec une violence inhabituelle.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "« Lucas… arrête. »"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "question",
+            "texte": "Seule à la lisière, Nadia murmure : « Lucas… arrête. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 9 — Ce que Bruno ne dit pas\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-10",
+        "numero": 10,
+        "titre": "L'édition spéciale",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Milieu de saison : point de non-retour d'Alice.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 9 « Ce que Bruno ne dit pas ».",
+          "situationInitiale": "",
+          "accroche": "Une voix : « J'ai pris l'argent d'Helix. »",
+          "evenementPrincipal": "Alice publie sans vérifier ; le village se déchaîne ; le maire était à l'hôpital (Nadia le confirme) ; les abonnés quittent L'Écho.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "conséquence inattendue",
+            "texte": "Un billet : « Maintenant, tu sais ce que ça fait. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 10 — L'édition spéciale\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-11",
+        "numero": 11,
+        "titre": "Quelqu'un vit au moulin",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Chloé trouve le repaire et le seul réseau de la vallée.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 10 « L'édition spéciale ».",
+          "situationInitiale": "",
+          "accroche": "Chloé, seule, dans les ruines, la nuit.",
+          "evenementPrincipal": "Une trappe et une antenne satellite : le seul réseau de la vallée.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "L'antenne satellite du moulin"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "danger",
+            "texte": "Une main sur son épaule (Bruno, qui l'a suivie) ; de la lumière sous la trappe."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 11 — Quelqu'un vit au moulin\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-12",
+        "numero": 12,
+        "titre": "L'article",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Rupture entre Alice et Chloé.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 11 « Quelqu'un vit au moulin ».",
+          "situationInitiale": "",
+          "accroche": "Une enveloppe pour Chloé, au café.",
+          "evenementPrincipal": "L'article de 2021 signé du père d'Alice ; Alice avoue qu'elle savait ; « Tu as fait pareil que lui. »",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [
+            "La couverture brodée « C.F. »"
+          ],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "découverte d'un secret",
+            "texte": "Sur la photo, un bébé dans une couverture brodée « C.F. » — Chloé a la même chez elle."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 12 — L'article\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-13",
+        "numero": 13,
+        "titre": "Le chantage",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Bruno avoue ; Nébule est nommée.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 12 « L'article ».",
+          "situationInitiale": "",
+          "accroche": "Iris pose un dossier devant Bruno.",
+          "evenementPrincipal": "« Aide-moi à récupérer ce qu'il y a sous le moulin, sinon tes rapports sortent. » Bruno avoue tout à Alice.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "révélation",
+            "texte": "« Sous le moulin… je l'ai vue en 2028. Elle s'appelle Nébule. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 13 — Le chantage\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-14",
+        "numero": 14,
+        "titre": "Le mensonge de Nadia",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Le mensonge de Nadia éclate.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 13 « Le chantage ».",
+          "situationInitiale": "",
+          "accroche": "« Maman, qui est C.F. ? »",
+          "evenementPrincipal": "Nadia ment encore ; Chloé trouve la lettre de Lucas : « Je suis revenu. Ne lui dis rien. »",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "décision irréversible",
+            "texte": "Chloé s'enfuit dans la brume."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 14 — Le mensonge de Nadia\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-15",
+        "numero": 15,
+        "titre": "Seule",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Point le plus bas : la troupe est brisée.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 14 « Le mensonge de Nadia ».",
+          "situationInitiale": "",
+          "accroche": "Alice et Bruno crient le nom de Chloé dans la brume.",
+          "evenementPrincipal": "Le maire craque ; Chloé descend dans les tunnels ; la brume s'épaissit.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "apparition mystérieuse",
+            "texte": "Sa propre voix, imitée, appelle « Papa ? » ; une lumière s'allume."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 15 — Seule\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-16",
+        "numero": 16,
+        "titre": "L'Architecte",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Révélation de l'identité de l'Architecte.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 15 « Seule ».",
+          "situationInitiale": "",
+          "accroche": "Une silhouette encapuchonnée derrière ses écrans.",
+          "evenementPrincipal": "Il montre ses drones et son relais, et raconte la vraie nuit de 2021.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "révélation",
+            "texte": "« Je m'appelle Lucas Ferrand. » Chloé : « C.F. »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 16 — L'Architecte\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-17",
+        "numero": 17,
+        "titre": "Mon père",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Le dilemme de Chloé.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 16 « L'Architecte ».",
+          "situationInitiale": "",
+          "accroche": "Un père et sa fille, face à face, pour la première fois.",
+          "evenementPrincipal": "Chloé est tentée par la vengeance ; Lucas lui montre la fausse confession qu'il diffusera le soir du vote.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "trahison",
+            "texte": "Chloé accepte de l'aider ; en surface, Nadia dit enfin la vérité à Alice et Bruno."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 17 — Mon père\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-18",
+        "numero": 18,
+        "titre": "Nébule",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "La troupe se reforme ; la vraie preuve existe.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 17 « Mon père ».",
+          "situationInitiale": "",
+          "accroche": "La machine, immense, souffle la brume.",
+          "evenementPrincipal": "Retrouvailles tendues ; Bruno explique que le journal de bord de Nébule est la vraie preuve.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "danger imminent",
+            "texte": "Le vote a lieu ce soir — et les camions d'Iris arrivent."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 18 — Nébule\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-19",
+        "numero": 19,
+        "titre": "La nuit du vote",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Climax d'action (environ 75 s).",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 18 « Nébule ».",
+          "situationInitiale": "",
+          "accroche": "Alarme : Nébule s'emballe.",
+          "evenementPrincipal": "Une fausse manœuvre de l'équipe d'Iris surcharge Nébule et la brume engloutit le village ; Bruno reste pour l'arrêter à la main ; Alice et Chloé fuient avec le journal, poursuivies par les drones ; face à son père, Chloé : « Tu n'as plus besoin de mentir. »",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "suspense",
+            "texte": "Le doigt de Lucas sur le bouton ; la lumière de Bruno disparaît dans la brume."
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 19 — La nuit du vote\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      },
+      {
+        "id": "ch-20",
+        "numero": 20,
+        "titre": "Le premier ciel",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "Final exceptionnel (environ 90 s) : chaque arc à son sommet, chaque indice payé.",
+          "resume": "",
+          "lienPrecedent": "Suite directe du chapitre 19 « La nuit du vote ».",
+          "situationInitiale": "",
+          "accroche": "Silence ; puis le relais de Chloé crépite : enfin du réseau.",
+          "evenementPrincipal": "Lucas diffuse le journal de Nébule et la voix d'Iris par le relais de Chloé ; Bruno ressort vivant, cravate brûlée ; la brume se lève sur les étoiles ; Alice lit sa une : « Nous avions tort » ; Lucas, innocenté pour 2021, se laisse emmener pour ses rumeurs et confie sa casquette à Chloé ; Chloé et Nadia se réconcilient ; le maire démissionne.",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "ouverture",
+            "texte": "À Sarlenne, Iris remet le journal original : « Le prototype est neutralisé. Nébule 2 peut commencer. » Puis, sur le bureau d'Alice, un nouveau billet triangulaire, d'une autre écriture : « Tu crois vraiment que c'était lui, l'Architecte ? »"
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 20 — Le premier ciel\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
         "retouches": {
           "temps": {},
           "scenes": {}
@@ -800,5 +1535,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T22:00:00.000Z"
+  "modifieLe": "2026-11-29T23:00:00.000Z"
 }

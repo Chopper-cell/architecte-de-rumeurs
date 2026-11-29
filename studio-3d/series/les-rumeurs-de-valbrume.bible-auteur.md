@@ -1,6 +1,6 @@
 # Les Rumeurs de Valbrume — bible de la série
 
-_Exportée le 2026-11-29 · mode série · 1 chapitre(s)._
+_Exportée le 2026-11-29 · mode série · 20 chapitre(s)._
 
 **Logline** : En 2041, dans un village coupé du réseau par une brume tenace, trois amis découvrent que les rumeurs qui divisent Valbrume sont fabriquées… et que la brume elle-même cache un secret.
 
@@ -463,5 +463,256 @@ Compréhension du spectateur : aucune
 
 **Conclusion** : Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.
 
-### Chapitre 1 — À écrire (idée)
+### Chapitre 1 — La voix dans la brume (idée)
+
+**Objectif** : Lancer le mystère : quelqu'un fait parler le maire.
+
+**Lien avec le précédent** : Premier chapitre : ouverture à froid sur le mystère.
+
+**Accroche** : Un bourdonnement, puis la voix du maire sort de la brume : « Cette forêt sera vendue, quoi qu'en pense ce village. »
+
+**Événement principal** : Le village s'enflamme ; on rappelle que le maire est à Sarlenne et que la cloche est en panne ; Alice flaire le scoop.
+
+**Indices** : Le bourdonnement avant la voix ; La cloche en panne depuis lundi
+
+**Cliffhanger** (question) : Un billet triangulaire : « Demande-lui où il était en 2021. »
+
+### Chapitre 2 — Le démenti (idée)
+
+**Objectif** : Montrer la force de la rumeur ; présenter Chloé.
+
+**Lien avec le précédent** : Suite directe du chapitre 1 « La voix dans la brume ».
+
+**Accroche** : Le maire, furieux, sur la place : « Je n'ai jamais dit ça ! »
+
+**Événement principal** : Personne ne le croit ; Chloé, nouvelle au village, tente de capter le réseau avec une antenne bricolée.
+
+**Cliffhanger** (annonce de révélation) : « J'ai tout enregistré. Et il y a un truc bizarre dans cette voix. »
+
+### Chapitre 3 — Le premier numéro (idée)
+
+**Objectif** : Montrer le défaut d'Alice et la pression de la faillite.
+
+**Lien avec le précédent** : Suite directe du chapitre 2 « Le démenti ».
+
+**Accroche** : La rotative de L'Écho s'emballe.
+
+**Événement principal** : Alice publie la phrase ; Bruno lui dit de vérifier ; Nadia gronde Chloé pour être sortie dans la brume.
+
+**Cliffhanger** (apparition mystérieuse) : Une lumière verte flotte dans la brume.
+
+### Chapitre 4 — Ce que la machine entend (idée)
+
+**Objectif** : Première analyse ; premier indice sur Bruno.
+
+**Lien avec le précédent** : Suite directe du chapitre 3 « Le premier numéro ».
+
+**Accroche** : Un spectre sonore sur l'écran de Chloé.
+
+**Événement principal** : Rivalité Chloé–Bruno ; Bruno reconnaît un moteur de drone dans le bourdonnement.
+
+**Indices** : La main de Bruno qui tremble
+
+**Cliffhanger** (indice) : « Connais pas ce bruit. » La main de Bruno tremble.
+
+### Chapitre 5 — Fausse voix (idée)
+
+**Objectif** : Tournant de l'acte 1 : la troupe est née.
+
+**Lien avec le précédent** : Suite directe du chapitre 4 « Ce que la machine entend ».
+
+**Accroche** : « Écoutez : il ne respire jamais. »
+
+**Événement principal** : Chloé prouve que la voix est fausse (et la cloche y sonne, alors qu'elle était en panne) ; Alice baptise l'inconnu « l'Architecte ».
+
+**Cliffhanger** (menace) : Un billet sur la porte d'Alice : « Bienvenue dans le jeu, Alice Roussel. »
+
+### Chapitre 6 — Le drone (idée)
+
+**Objectif** : Première scène d'action ; fausse piste Helix.
+
+**Lien avec le précédent** : Suite directe du chapitre 5 « Fausse voix ».
+
+**Accroche** : Un drone fond sur la troupe dans la nuit.
+
+**Événement principal** : Course-poursuite dans la forêt ; le drone s'écrase à la lisière.
+
+**Indices** :
+- Le logo d'Helix sur le drone (fausse piste)
+
+**Cliffhanger** (révélation) : Le drone porte le logo d'Helix Climat.
+
+### Chapitre 7 — Les ruines (idée)
+
+**Objectif** : Ouvrir le mystère du moulin.
+
+**Lien avec le précédent** : Suite directe du chapitre 6 « Le drone ».
+
+**Accroche** : Le moulin calciné sort de la brume.
+
+**Événement principal** : Exploration ; Bruno : « Trop de courant pour un moulin. »
+
+**Cliffhanger** (danger) : Un thermos encore chaud : quelqu'un était là.
+
+### Chapitre 8 — Helix (idée)
+
+**Objectif** : Faire entrer Iris ; fissure dans le passé de Bruno.
+
+**Lien avec le précédent** : Suite directe du chapitre 7 « Les ruines ».
+
+**Accroche** : « Helix Climat apportera la science à Valbrume. »
+
+**Événement principal** : Iris présente le projet à la mairie ; Bruno fuit la salle ; Iris : « Nos drones ont été volés il y a un an. »
+
+**Cliffhanger** (renversement) : « Toujours la cravate, Kessler ? » — Iris et Bruno se connaissent.
+
+### Chapitre 9 — Ce que Bruno ne dit pas (idée)
+
+**Objectif** : Tension dans la troupe ; Nadia sait quelque chose.
+
+**Lien avec le précédent** : Suite directe du chapitre 8 « Helix ».
+
+**Accroche** : Alice coince Bruno.
+
+**Événement principal** : Bruno esquive ; Nadia interdit le moulin à Chloé avec une violence inhabituelle.
+
+**Indices** : « Lucas… arrête. »
+
+**Cliffhanger** (question) : Seule à la lisière, Nadia murmure : « Lucas… arrête. »
+
+### Chapitre 10 — L'édition spéciale (idée)
+
+**Objectif** : Milieu de saison : point de non-retour d'Alice.
+
+**Lien avec le précédent** : Suite directe du chapitre 9 « Ce que Bruno ne dit pas ».
+
+**Accroche** : Une voix : « J'ai pris l'argent d'Helix. »
+
+**Événement principal** : Alice publie sans vérifier ; le village se déchaîne ; le maire était à l'hôpital (Nadia le confirme) ; les abonnés quittent L'Écho.
+
+**Cliffhanger** (conséquence inattendue) : Un billet : « Maintenant, tu sais ce que ça fait. »
+
+### Chapitre 11 — Quelqu'un vit au moulin (idée)
+
+**Objectif** : Chloé trouve le repaire et le seul réseau de la vallée.
+
+**Lien avec le précédent** : Suite directe du chapitre 10 « L'édition spéciale ».
+
+**Accroche** : Chloé, seule, dans les ruines, la nuit.
+
+**Événement principal** : Une trappe et une antenne satellite : le seul réseau de la vallée.
+
+**Indices** : L'antenne satellite du moulin
+
+**Cliffhanger** (danger) : Une main sur son épaule (Bruno, qui l'a suivie) ; de la lumière sous la trappe.
+
+### Chapitre 12 — L'article (idée)
+
+**Objectif** : Rupture entre Alice et Chloé.
+
+**Lien avec le précédent** : Suite directe du chapitre 11 « Quelqu'un vit au moulin ».
+
+**Accroche** : Une enveloppe pour Chloé, au café.
+
+**Événement principal** : L'article de 2021 signé du père d'Alice ; Alice avoue qu'elle savait ; « Tu as fait pareil que lui. »
+
+**Indices** : La couverture brodée « C.F. »
+
+**Cliffhanger** (découverte d'un secret) : Sur la photo, un bébé dans une couverture brodée « C.F. » — Chloé a la même chez elle.
+
+### Chapitre 13 — Le chantage (idée)
+
+**Objectif** : Bruno avoue ; Nébule est nommée.
+
+**Lien avec le précédent** : Suite directe du chapitre 12 « L'article ».
+
+**Accroche** : Iris pose un dossier devant Bruno.
+
+**Événement principal** : « Aide-moi à récupérer ce qu'il y a sous le moulin, sinon tes rapports sortent. » Bruno avoue tout à Alice.
+
+**Cliffhanger** (révélation) : « Sous le moulin… je l'ai vue en 2028. Elle s'appelle Nébule. »
+
+### Chapitre 14 — Le mensonge de Nadia (idée)
+
+**Objectif** : Le mensonge de Nadia éclate.
+
+**Lien avec le précédent** : Suite directe du chapitre 13 « Le chantage ».
+
+**Accroche** : « Maman, qui est C.F. ? »
+
+**Événement principal** : Nadia ment encore ; Chloé trouve la lettre de Lucas : « Je suis revenu. Ne lui dis rien. »
+
+**Cliffhanger** (décision irréversible) : Chloé s'enfuit dans la brume.
+
+### Chapitre 15 — Seule (idée)
+
+**Objectif** : Point le plus bas : la troupe est brisée.
+
+**Lien avec le précédent** : Suite directe du chapitre 14 « Le mensonge de Nadia ».
+
+**Accroche** : Alice et Bruno crient le nom de Chloé dans la brume.
+
+**Événement principal** : Le maire craque ; Chloé descend dans les tunnels ; la brume s'épaissit.
+
+**Cliffhanger** (apparition mystérieuse) : Sa propre voix, imitée, appelle « Papa ? » ; une lumière s'allume.
+
+### Chapitre 16 — L'Architecte (idée)
+
+**Objectif** : Révélation de l'identité de l'Architecte.
+
+**Lien avec le précédent** : Suite directe du chapitre 15 « Seule ».
+
+**Accroche** : Une silhouette encapuchonnée derrière ses écrans.
+
+**Événement principal** : Il montre ses drones et son relais, et raconte la vraie nuit de 2021.
+
+**Cliffhanger** (révélation) : « Je m'appelle Lucas Ferrand. » Chloé : « C.F. »
+
+### Chapitre 17 — Mon père (idée)
+
+**Objectif** : Le dilemme de Chloé.
+
+**Lien avec le précédent** : Suite directe du chapitre 16 « L'Architecte ».
+
+**Accroche** : Un père et sa fille, face à face, pour la première fois.
+
+**Événement principal** : Chloé est tentée par la vengeance ; Lucas lui montre la fausse confession qu'il diffusera le soir du vote.
+
+**Cliffhanger** (trahison) : Chloé accepte de l'aider ; en surface, Nadia dit enfin la vérité à Alice et Bruno.
+
+### Chapitre 18 — Nébule (idée)
+
+**Objectif** : La troupe se reforme ; la vraie preuve existe.
+
+**Lien avec le précédent** : Suite directe du chapitre 17 « Mon père ».
+
+**Accroche** : La machine, immense, souffle la brume.
+
+**Événement principal** : Retrouvailles tendues ; Bruno explique que le journal de bord de Nébule est la vraie preuve.
+
+**Cliffhanger** (danger imminent) : Le vote a lieu ce soir — et les camions d'Iris arrivent.
+
+### Chapitre 19 — La nuit du vote (idée)
+
+**Objectif** : Climax d'action (environ 75 s).
+
+**Lien avec le précédent** : Suite directe du chapitre 18 « Nébule ».
+
+**Accroche** : Alarme : Nébule s'emballe.
+
+**Événement principal** : Une fausse manœuvre de l'équipe d'Iris surcharge Nébule et la brume engloutit le village ; Bruno reste pour l'arrêter à la main ; Alice et Chloé fuient avec le journal, poursuivies par les drones ; face à son père, Chloé : « Tu n'as plus besoin de mentir. »
+
+**Cliffhanger** (suspense) : Le doigt de Lucas sur le bouton ; la lumière de Bruno disparaît dans la brume.
+
+### Chapitre 20 — Le premier ciel (idée)
+
+**Objectif** : Final exceptionnel (environ 90 s) : chaque arc à son sommet, chaque indice payé.
+
+**Lien avec le précédent** : Suite directe du chapitre 19 « La nuit du vote ».
+
+**Accroche** : Silence ; puis le relais de Chloé crépite : enfin du réseau.
+
+**Événement principal** : Lucas diffuse le journal de Nébule et la voix d'Iris par le relais de Chloé ; Bruno ressort vivant, cravate brûlée ; la brume se lève sur les étoiles ; Alice lit sa une : « Nous avions tort » ; Lucas, innocenté pour 2021, se laisse emmener pour ses rumeurs et confie sa casquette à Chloé ; Chloé et Nadia se réconcilient ; le maire démissionne.
+
+**Cliffhanger** (ouverture) : À Sarlenne, Iris remet le journal original : « Le prototype est neutralisé. Nébule 2 peut commencer. » Puis, sur le bureau d'Alice, un nouveau billet triangulaire, d'une autre écriture : « Tu crois vraiment que c'était lui, l'Architecte ? »
 
