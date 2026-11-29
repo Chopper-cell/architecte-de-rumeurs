@@ -19,7 +19,7 @@ Version 1 — novembre 2026. Ce document précède tout développement. Il ne d�
 Phase 0  Fondations (diagnostic ✔, puis TypeScript, document de projet, commandes)
 Phase 3a TikTok d'abord : cadrage 9:16 automatique, sous-titres TikTok, export MP4 H.264 1080 × 1920
          sur le moteur actuel (scènes générées, pas encore éditables) ✔
-Phase 1  Pont Blender 5.2 → studio
+Phase 1  Pont Blender 5.2 → studio ✔
 Phase 2  Document de scène, timeline et interface pro (le 9:16 devient éditable)
 Phase 3b Montage, transitions, corrections de cadrage par format
 Phase 4+ IA d'interprétation (règles + modèle local facultatif), interactions, séries, R&D
@@ -35,6 +35,11 @@ Points non vérifiés :
 - vitesse d'export sur ta machine ;
 - couleurs produites par l'encodeur matériel NVIDIA ;
 - traitement par TikTok de la piste Opus (sur ta machine, Chrome propose l'AAC, qui sera choisi en priorité).
+
+**Retour mesuré sur ta machine (29 novembre 2026)** :
+- export MP4 en 9:16 réalisé en **environ 1 minute** (durée de la vidéo non précisée) ;
+- vidéo **acceptée par TikTok** ;
+- voix Piper jugées **bonnes**.
 
 La phase 3a avance une partie de la phase 3 pour obtenir rapidement des vidéos TikTok publiables. Elle est conçue pour être reprise telle quelle par la phase 2 : le solveur de caméra 9:16 et l'export MP4 sont des modules indépendants de l'interface.
 
@@ -390,6 +395,31 @@ Taille relative (estimation) : S < M < L < XL.
 - Personnage de test de référence (CC0 ou créé pour l'occasion).
 
 **Critère de fin :** un test automatique ouvre un `.blend` avec `bpy`, l'exporte, le studio le charge, joue un clip et affiche une expression. Le test vérifie la géométrie, le nombre d'os, les poids et les shape keys.
+
+**Bilan de la phase 1 (terminée).** Le critère de fin est atteint, vérifié automatiquement avec Blender 5.2.3 (module `bpy`).
+
+Côté Blender, un personnage est créé par script, vérifié puis exporté. Son réimport retrouve :
+- 17 os ;
+- des poids sur 100 % des sommets ;
+- les shape keys ;
+- le clip ;
+- la texture.
+
+L'extension s'installe, s'active, et ses boutons fonctionnent.
+
+Côté studio, le même fichier est chargé et reciblé. 8 tests vérifient :
+- les bras de la pose T qui retombent au repos ;
+- le salut, le bras pointé vers l'avant, la pose assise ;
+- les expressions par shape keys ;
+- les matériaux 100 % toon ;
+- les instances indépendantes.
+
+Un test de bout en bout couvre l'import, l'ajout au scénario, la scène et la planche validée. Au total : 12 tests Python, 48 tests JavaScript, 23 contrôles de bout en bout.
+
+Reste à faire :
+- jouer les actions exportées ;
+- animer les doigts et les os des yeux ;
+- tester de vrais fichiers Rigify et Mixamo.
 
 ### Phase 2 — Document de scène, timeline et interface pro [R] · taille XL
 **Objectifs :** passer d'un plan recalculé à chaque génération à une **scène éditable**.

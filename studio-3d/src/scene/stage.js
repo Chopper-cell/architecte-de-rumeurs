@@ -9,6 +9,7 @@ import * as Bible from '../personnages/bible.js';
 import * as Personnages from '../personnages/personnages.js';
 import * as VFX from '../scene/vfx.js';
 import * as Cadrage from './cadrage.ts';
+import * as RigImporte from '../personnages/rig-importe.ts';
 import * as SousTitres from '../montage/sous-titres.ts';
 
 
@@ -576,9 +577,29 @@ function creerPlateau(THREE, options) {
   // qui le normalise et vérifie sa conformité cartoon, avant d'être construit (personnages.js).
   const P = Personnages;
 
+  // Modèle importé de Blender pour ce personnage : attribut « modele= », sinon même identifiant.
+  function modeleDe(def) {
+    if (!etat.modeles) return null;
+    const demande = def.attributs && def.attributs.modele ? String(def.attributs.modele).trim().toLowerCase() : def.id;
+    return etat.modeles.get(demande) || null;
+  }
+
   function creerPersonnage(def) {
-    const { fiche, rapport } = Bible.normaliser(def);
-    const rig = P.construire(THREE, outils, fiche);
+    const modele = modeleDe(def);
+    let rig, fiche, rapport;
+    if (modele) {
+      // Personnage importé : la voix déclarée dans Blender sert si le scénario n'en précise pas.
+      const voix = modele.manifeste.voix || {};
+      const attributs = { ...(voix.genre ? { genre: voix.genre } : {}), ...(def.attributs || {}) };
+      ({ fiche } = Bible.normaliser({ ...def, voix: def.voix || voix.timbre || null, attributs }));
+      rig = RigImporte.creerRigImporte(modele, outils, def.taille || null);
+      const audit = P.audit(rig);
+      rapport = RigImporte.verifierModele(modele.manifeste, audit.ratio, audit.contours);
+      Object.assign(rig, { fiche });
+    } else {
+      ({ fiche, rapport } = Bible.normaliser(def));
+      rig = P.construire(THREE, outils, fiche);
+    }
 
     // Tabouret de secours quand un personnage s'assoit sans siège dans le décor.
     const tabouret = new THREE.Group();
@@ -872,6 +893,7 @@ function creerPlateau(THREE, options) {
       r.buste.rotation.x += reboundBuste;
       P.squash(r, etirement);
       P.balancer(r, balanceX, balanceZ);
+      P.finaliser(r);
       r.groupe.updateMatrixWorld(true);
     }
 
@@ -1497,11 +1519,14 @@ function creerPlateau(THREE, options) {
   return {
     charger, rendre, redimensionner,
     reglerOptions(o) { Object.assign(etat.options, o); },
+    // Modèles importés de Blender (bibliothèque), utilisés au prochain chargement de plan.
+    definirModeles(modeles) { etat.modeles = modeles; },
     get vfxDisponible() { return !!postProd; },
     get plan() { return etat.plan; },
     // Conformité de chaque personnage à la bible graphique (fiche, règles, audit des matériaux).
     conformite() {
-      return [...etat.personnages.values()].map(r => ({ nom: r.def.nom, fiche: r.fiche, rapport: r.rapport, audit: r.audit }));
+      return [...etat.personnages.values()].map(r => ({ nom: r.def.nom, fiche: r.fiche, rapport: r.rapport, audit: r.audit,
+                                                        modele: r.importe ? r.manifeste.id : null }));
     }
   };
 }

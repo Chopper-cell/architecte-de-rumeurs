@@ -1,0 +1,103 @@
+{
+  "format": "studio-personnage/1",
+  "id": "demo",
+  "nom": "Démo",
+  "fichier": "demo.glb",
+  "source": {
+    "blender": "5.2.3 LTS",
+    "fichier": "personnage_demo.blend",
+    "exporte_le": "2026-11-29T10:05:31+00:00"
+  },
+  "squelette": "studio-humanoide/1",
+  "os": {
+    "bassin": "bassin",
+    "colonne": "colonne",
+    "poitrine": "poitrine",
+    "cou": "cou",
+    "tete": "tete",
+    "bras.L": "bras.L",
+    "avant_bras.L": "avant_bras.L",
+    "main.L": "main.L",
+    "bras.R": "bras.R",
+    "avant_bras.R": "avant_bras.R",
+    "main.R": "main.R",
+    "cuisse.L": "cuisse.L",
+    "jambe.L": "jambe.L",
+    "pied.L": "pied.L",
+    "cuisse.R": "cuisse.R",
+    "jambe.R": "jambe.R",
+    "pied.R": "pied.R"
+  },
+  "pose_repos": "T",
+  "hauteur_m": 1.693,
+  "proportion_tete": 0.218,
+  "triangles": 2288,
+  "formes": {
+    "visemes": {
+      "ouvert": "bouche_ouvert"
+    },
+    "expressions": {
+      "joie": "expr_joie",
+      "tristesse": "expr_triste",
+      "surprise": "expr_surprise"
+    },
+    "yeux": {
+      "clignement": "clignement"
+    }
+  },
+  "clips": [
+    "salut"
+  ],
+  "voix": {
+    "genre": "femme",
+    "timbre": "aigue"
+  },
+  "licence": "création personnelle",
+  "validation": {
+    "conforme": true,
+    "erreurs": [],
+    "avertissements": [],
+    "infos": {
+      "os": {
+        "bassin": "bassin",
+        "colonne": "colonne",
+        "poitrine": "poitrine",
+        "cou": "cou",
+        "tete": "tete",
+        "bras.L": "bras.L",
+        "avant_bras.L": "avant_bras.L",
+        "main.L": "main.L",
+        "bras.R": "bras.R",
+        "avant_bras.R": "avant_bras.R",
+        "main.R": "main.R",
+        "cuisse.L": "cuisse.L",
+        "jambe.L": "jambe.L",
+        "pied.L": "pied.L",
+        "cuisse.R": "cuisse.R",
+        "jambe.R": "jambe.R",
+        "pied.R": "pied.R"
+      },
+      "os_non_reconnus": [],
+      "pose_repos": "T",
+      "hauteur_m": 1.693,
+      "proportion_tete": 0.218,
+      "triangles": 2288,
+      "formes": {
+        "visemes": {
+          "ouvert": "bouche_ouvert"
+        },
+        "expressions": {
+          "joie": "expr_joie",
+          "tristesse": "expr_triste",
+          "surprise": "expr_surprise"
+        },
+        "yeux": {
+          "clignement": "clignement"
+        }
+      },
+      "clips": [
+        "salut"
+      ]
+    }
+  }
+}

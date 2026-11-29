@@ -95,6 +95,28 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
     (await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: 1080, height: 1920, bitrate: 1e7, framerate: 30 })).supported);
   console.log('info  encodeur H.264 1080 × 1920 dans ce navigateur : ' + (h264 ? 'disponible' : 'absent (export WebM de secours)'));
 
+  // Personnage importé de Blender (fichiers produits par l'add-on, tests/fixtures/demo).
+  await page.selectOption('#opt-format', '16:9');
+  const fixtures = path.join(racine, 'tests', 'fixtures', 'demo');
+  await page.setInputFiles('#importer-modeles', [path.join(fixtures, 'demo.glb'), path.join(fixtures, 'demo.studio.json')]);
+  await page.waitForFunction(() => document.querySelector('#etat-bibliotheque').textContent.includes('1 personnage prêt'), null, { timeout: 30000 });
+  verifier(true, 'le personnage Blender est chargé dans la bibliothèque');
+  await page.click('[data-inserer="demo"]');
+  await page.waitForTimeout(300);
+  verifier((await page.inputValue('#scenario')).includes('PERSONNAGE: DÉMO | modele=demo'), '« Ajouter au scénario » insère la déclaration');
+  await page.fill('#scenario', (await page.inputValue('#scenario')) + '\nDÉMO: (joyeuse) Bonjour, je viens de Blender.');
+  await page.click('#generer');
+  const importe = await page.evaluate(() => {
+    const t = document.querySelector('#messages').innerText;
+    return { modele: t.includes('modèle Blender « demo »'), conforme: /Bible graphique : (\d+)\/\1 personnages conformes/.test(t) };
+  });
+  verifier(importe.modele && importe.conforme, 'le personnage joue dans la scène et la bible le déclare conforme');
+  await page.click('#ouvrir-atelier');
+  await page.selectOption('#atelier-personnage', 'demo');
+  await page.waitForFunction(() => /conforme|Impossible/.test(document.querySelector('#atelier-etat').textContent) && !/Rendu/.test(document.querySelector('#atelier-etat').textContent), null, { timeout: 120000 });
+  verifier((await page.innerText('#atelier-etat')).includes('conforme à la bible graphique, 100 % cartoon'), 'planche de validation du modèle importé');
+  await page.click('#atelier-fermer');
+
   // Page de diagnostic : chargement sans erreur.
   const diag = await ctx.newPage();
   diag.on('pageerror', e => erreurs.push('diagnostic : ' + e.message));

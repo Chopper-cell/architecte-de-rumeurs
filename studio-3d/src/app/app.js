@@ -12,6 +12,7 @@ import * as Projet from '../noyau/projet.ts';
 import { Historique, modifierScenario, reglerOption, remplacerProjet, changerFormat } from '../noyau/commandes.ts';
 import * as Cadrage from '../scene/cadrage.ts';
 import * as Mp4 from '../export/mp4.ts';
+import { Bibliotheque } from '../bibliotheque/bibliotheque.ts';
 
 const racine = globalThis;
 
@@ -162,7 +163,8 @@ function demarrer() {
     const controles = plateau.conformite();
     const valides = controles.filter(c => c.rapport.conforme && c.audit.ratio === 1).length;
     items.push(`<li class="${valides === controles.length ? 'ok' : 'erreur'}">Bible graphique : ${valides}/${controles.length} personnage${controles.length > 1 ? 's' : ''} conforme${valides > 1 ? 's' : ''}, cartoon intégral (${controles.map(c => `${echapper(c.nom)} ${Math.round(c.audit.ratio * 100)} %`).join(', ')}).</li>`);
-    for (const c of controles) for (const x of c.rapport.corrections) items.push(`<li class="alerte">${echapper(c.nom)} : ${echapper(x)}.</li>`);
+    for (const c of controles) for (const x of c.rapport.corrections) items.push(`<li class="alerte">${echapper(c.nom)} : ${echapper(x)}${c.modele ? ' (Blender)' : ''}.</li>`);
+    for (const c of controles.filter(x => x.modele)) items.push(`<li class="ok">${echapper(c.nom)} : modèle Blender « ${echapper(c.modele)} ».</li>`);
     for (const a of plan.avertissements) items.push(`<li class="alerte">${echapper(a)}</li>`);
     // Distribution des voix.
     for (const c of controles) {
@@ -564,7 +566,7 @@ function demarrer() {
     setTimeout(() => {
       try {
         atelier = atelier || Atelier.creerAtelier(THREE);
-        const r = atelier.rendrePlanche(p, toileAtelier);
+        const r = atelier.rendrePlanche(p, toileAtelier, modelePour(p));
         $('#atelier-etat').textContent = r.conforme
           ? `${p.nom} : conforme à la bible graphique, ${Math.round(r.audit.ratio * 100)} % cartoon.`
           : `${p.nom} : non conforme, voir la planche.`;
@@ -586,6 +588,67 @@ function demarrer() {
   $('#atelier-png').addEventListener('click', () => {
     toileAtelier.toBlob(b => telecharger(nomFichier('planche-' + choixPersonnage.value, 'png'), b), 'image/png');
   });
+  // ---------- Bibliothèque de personnages importés de Blender ----------
+  const bibliotheque = new Bibliotheque();
+  function modelePour(def) {
+    const id = def.attributs && def.attributs.modele ? String(def.attributs.modele).trim().toLowerCase() : def.id;
+    return bibliotheque.modeles.get(id) || null;
+  }
+
+  function afficherBibliotheque() {
+    const liste = bibliotheque.liste;
+    const utilises = new Set(plateau.conformite().map(c => c.modele).filter(Boolean));
+    $('#liste-bibliotheque').innerHTML = liste.map(e => {
+      const m = e.manifeste || {};
+      const detail = e.erreur ? `<span class="detail ko">${echapper(e.erreur)}</span>`
+        : `<span class="detail">${m.triangles || '?'} triangles · pose ${echapper(m.pose_repos || '?')} · ${m.hauteur_m || '?'} m · ` +
+          `${Object.keys((m.formes && m.formes.expressions) || {}).length} expression(s)${utilises.has(e.id) ? ' · <strong>utilisé dans la scène</strong>' : ''}</span>`;
+      return `<li><span class="nom">${echapper(e.nom)}</span><code>${echapper(e.id)}</code>` +
+        (e.modele ? `<button type="button" data-inserer="${echapper(e.id)}" title="Ajoute une ligne PERSONNAGE au scénario">Ajouter au scénario</button>` : '') + detail + '</li>';
+    }).join('') || '<li class="aide">Aucun personnage importé pour l\'instant.</li>';
+    const n = liste.filter(e => e.modele).length;
+    $('#etat-bibliotheque').textContent = (bibliotheque.nomDossier ? `Dossier « ${bibliotheque.nomDossier} » : ` : '') +
+      `${n} personnage${n > 1 ? 's' : ''} prêt${n > 1 ? 's' : ''}` + (bibliotheque.nomDossier ? ', relu automatiquement.' : '.');
+  }
+
+  bibliotheque.abonner(() => {
+    plateau.definirModeles(bibliotheque.modeles);
+    arreter(); generer();
+    afficherBibliotheque();
+  });
+  $('#liste-bibliotheque').addEventListener('click', e => {
+    const id = e.target.dataset && e.target.dataset.inserer;
+    if (!id) return;
+    const entree = bibliotheque.liste.find(x => x.id === id);
+    const ligne = `PERSONNAGE: ${entree.nom.toUpperCase()} | modele=${id}`;
+    // Après les déclarations existantes (ou après le titre), pour rester lisible.
+    const lignes = historique.projet.scenario.split('\n');
+    const i = lignes.reduce((dernier, l, k) => (/^\s*(titre|personnage)\s*:/i.test(l) ? k : dernier), -1);
+    lignes.splice(i + 1, 0, ligne);
+    historique.executer(modifierScenario(lignes.join('\n')));
+    arreter(); t = 0; generer();
+  });
+  if (Bibliotheque.dossierPossible) $('#choisir-dossier').hidden = false;
+  $('#choisir-dossier').addEventListener('click', async () => {
+    try { await bibliotheque.choisirDossier(); $('#reconnecter-dossier').hidden = true; afficherBibliotheque(); }
+    catch (err) { if (err.name !== 'AbortError') $('#etat-bibliotheque').textContent = 'Dossier inaccessible : ' + err.message; }
+  });
+  $('#reconnecter-dossier').addEventListener('click', async () => {
+    if (await bibliotheque.reconnecter()) { $('#reconnecter-dossier').hidden = true; afficherBibliotheque(); }
+  });
+  $('#importer-modeles').addEventListener('change', async e => {
+    await bibliotheque.importerFichiers(e.target.files);
+    e.target.value = '';
+    afficherBibliotheque();
+  });
+  bibliotheque.restaurer().then(etat => {
+    if (etat === 'permission') {
+      $('#reconnecter-dossier').hidden = false;
+      $('#etat-bibliotheque').textContent = 'Le navigateur demande ton accord pour relire le dossier de la bibliothèque.';
+    } else afficherBibliotheque();
+  });
+  afficherBibliotheque();
+
   editeur.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); arreter(); t = 0; generer(); jouer(); }
   });
@@ -603,7 +666,7 @@ function demarrer() {
   requestAnimationFrame(boucle);
 
   // Accès pour le débogage et les tests automatisés.
-  racine.studio = { generer, jouer, arreter, sauter, historique, get plan() { return plan; }, get t() { return t; } };
+  racine.studio = { generer, jouer, arreter, sauter, historique, bibliotheque, get plan() { return plan; }, get t() { return t; } };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

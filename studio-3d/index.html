@@ -200,6 +200,14 @@
     #decoupage .lieu { grid-column: 3; color: var(--accent); font-size: 0.78rem; }
 
     #messages { list-style: none; margin: 0 0 14px; padding: 0; font-size: 0.86rem; }
+    .aide { color: var(--encre-douce); font-size: 0.86rem; margin: 0 0 8px; }
+    .aide code { background: #100e14; padding: 1px 5px; border-radius: 4px; color: #e9e2f5; }
+    #liste-bibliotheque { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.88rem; }
+    #liste-bibliotheque li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--bordure); }
+    #liste-bibliotheque .nom { font-weight: bold; }
+    #liste-bibliotheque .detail { color: var(--encre-douce); font-size: 0.8rem; flex: 1 1 100%; }
+    #liste-bibliotheque .ko { color: #f7b4b4; }
+    #liste-bibliotheque button { padding: 4px 10px; font-size: 0.8rem; margin-left: auto; }
     #messages li { padding: 5px 0 5px 12px; border-left: 3px solid var(--bordure); margin-bottom: 6px; }
     #messages .ok { border-color: var(--ok); }
     #messages .alerte { border-color: var(--alerte); color: #f5e3a8; }
@@ -270,6 +278,19 @@
           <button type="button" id="exporter-txt">Exporter le scénario (.txt)</button>
           <button type="button" id="exemple">Exemple</button>
         </div>
+      </div>
+
+      <div class="panneau">
+        <h2>Bibliothèque Blender</h2>
+        <p class="aide">Personnages exportés avec l'add-on Blender « Studio 3D ». Ils remplacent les personnages du scénario
+          de même identifiant, ou ceux déclarés avec <code>modele=identifiant</code>.</p>
+        <div class="boutons">
+          <button type="button" id="choisir-dossier" hidden>Choisir le dossier…</button>
+          <button type="button" id="reconnecter-dossier" hidden>Rouvrir le dossier</button>
+          <label class="bouton-fichier">Importer .glb + .studio.json<input type="file" id="importer-modeles" multiple accept=".glb,.json,model/gltf-binary,application/json"></label>
+        </div>
+        <p id="etat-bibliotheque" class="aide" role="status"></p>
+        <ul id="liste-bibliotheque"></ul>
       </div>
 
       <div class="panneau">

@@ -7,6 +7,7 @@
  */
 import * as Bible from './bible.js';
 import * as Personnages from './personnages.js';
+import * as RigImporte from './rig-importe.ts';
 
 
 const P = () => Personnages;
@@ -41,6 +42,7 @@ function creerAtelier(THREE) {
     if (poseCorps) P().appliquerPose(rig, poseCorps, 1);
     if (emotion) P().expression(rig, emotion, 1);
     if (emotion === 'surprise' || emotion === 'peur') P().parler(rig, 0.4);
+    P().finaliser(rig);
     rig.groupe.rotation.y = angle;
     rig.groupe.updateMatrixWorld(true);
     const yeux = P().hauteurYeux(THREE, rig);
@@ -71,14 +73,17 @@ function creerAtelier(THREE) {
    * Dessine la planche complète d'un personnage dans un canvas 2D (1800 × 1320).
    * Renvoie le rapport de conformité.
    */
-  function rendrePlanche(def, canvas) {
-    const { fiche, rapport } = Bible.normaliser(def);
-    const rig = P().construire(THREE, outils, fiche);
+  // `modele` : personnage importé de Blender (bibliothèque), sinon personnage procédural de la bible.
+  function rendrePlanche(def, canvas, modele = null) {
+    const { fiche, rapport: rapportBible } = Bible.normaliser(def);
+    const rig = modele ? RigImporte.creerRigImporte(modele, outils, def.taille || null) : P().construire(THREE, outils, fiche);
+    if (modele) rig.fiche = { ...fiche, taille: modele.manifeste.hauteur_m && !def.taille ? modele.manifeste.hauteur_m : (def.taille || fiche.taille) };
     const groupe = new THREE.Group();
     groupe.add(rig.racine);
     rig.groupe = groupe;
     scene.add(groupe);
     const audit = P().audit(rig);
+    const rapport = modele ? RigImporte.verifierModele(modele.manifeste, audit.ratio, audit.contours) : rapportBible;
 
     canvas.width = 1800; canvas.height = 1320;
     const ctx = canvas.getContext('2d');
@@ -86,8 +91,14 @@ function creerAtelier(THREE) {
 
     // En-tête.
     texte(ctx, `${fiche.nom.toUpperCase()} — planche de validation`, 40, 58, 34, '#2a2233', true);
-    texte(ctx, `Bible graphique v${fiche.version} · ${fiche.age} · silhouette ${fiche.silhouette} (${fiche.forme}) · coiffure ${fiche.coiffure}` +
-               `${fiche.accessoires.length ? ' · ' + fiche.accessoires.join(', ') : ''} · ${fiche.taille.toFixed(2)} m · stylisation ${fiche.niveau}`, 40, 92, 17, '#6a5f78');
+    if (modele) {
+      const m = modele.manifeste;
+      texte(ctx, `Modèle importé de Blender ${m.source && m.source.blender ? m.source.blender + ' ' : ''}· « ${m.id} » · ${m.triangles || '?'} triangles · ` +
+                 `pose de repos ${m.pose_repos || '?'} · ${(rig.fiche.taille || 0).toFixed(2)} m · ${m.licence || ''}`, 40, 92, 17, '#6a5f78');
+    } else {
+      texte(ctx, `Bible graphique v${fiche.version} · ${fiche.age} · silhouette ${fiche.silhouette} (${fiche.forme}) · coiffure ${fiche.coiffure}` +
+                 `${fiche.accessoires.length ? ' · ' + fiche.accessoires.join(', ') : ''} · ${fiche.taille.toFixed(2)} m · stylisation ${fiche.niveau}`, 40, 92, 17, '#6a5f78');
+    }
 
     // 1-4 et 6 : vues de face, profil, trois-quarts, dos, corps complet (vues orthogonales du corps entier).
     const vues = [['Face', 0], ['Profil', Math.PI / 2], ['Trois-quarts', Math.PI / 4], ['Dos', Math.PI]];
@@ -132,13 +143,16 @@ function creerAtelier(THREE) {
       y += 30;
     };
     for (const r of rapport.regles) ligne(r.ok, r.regle, r.detail);
-    const pourcent = Math.round(audit.ratio * 100);
-    ligne(audit.ratio === 1, 'Corps cartoon à 100 % (matériaux toon)', `${pourcent} % (${audit.cartoon}/${audit.total} volumes)`);
-    ligne(audit.contours > 0, 'Contours encrés', `${audit.contours} contours`);
+    if (!modele) {
+      // Pour un modèle importé, ces deux contrôles font déjà partie de son rapport.
+      const pourcent = Math.round(audit.ratio * 100);
+      ligne(audit.ratio === 1, 'Corps cartoon à 100 % (matériaux toon)', `${pourcent} % (${audit.cartoon}/${audit.total} volumes)`);
+      ligne(audit.contours > 0, 'Contours encrés', `${audit.contours} contours`);
+    }
     ligne(true, 'Vues produites', 'face, profil, 3/4, dos, corps, expressions, cinéma');
     if (rapport.corrections.length) {
       y += 6;
-      texte(ctx, 'Corrections appliquées automatiquement :', x0, y, 16, '#8a5a00', true); y += 26;
+      texte(ctx, modele ? 'Avertissements de la vérification dans Blender :' : 'Corrections appliquées automatiquement :', x0, y, 16, '#8a5a00', true); y += 26;
       for (const c of rapport.corrections) { texte(ctx, '• ' + c, x0 + 10, y, 15, '#8a5a00'); y += 22; }
     }
     const conforme = rapport.conforme && audit.ratio === 1;
@@ -146,16 +160,19 @@ function creerAtelier(THREE) {
     ctx.fillRect(x0, 1220, 760, 56);
     texte(ctx, conforme ? 'PERSONNAGE VALIDÉ — CARTOON INTÉGRAL' : 'NON CONFORME — À CORRIGER', x0 + 380, 1257, 22, '#ffffff', true, 'center');
 
-    // Palette.
-    texte(ctx, 'Palette', x0, 1180, 16, '#2a2233', true);
-    Object.entries(fiche.palette).forEach(([nom, c], i) => {
-      ctx.fillStyle = c; ctx.fillRect(x0 + 80 + i * 95, 1162, 26, 26);
-      ctx.strokeStyle = '#1d1424'; ctx.lineWidth = 2; ctx.strokeRect(x0 + 80 + i * 95, 1162, 26, 26);
-      texte(ctx, nom, x0 + 110 + i * 95, 1181, 12, '#6a5f78');
-    });
+    // Palette (personnages de la bible ; un modèle importé garde les couleurs choisies dans Blender).
+    if (!modele) {
+      texte(ctx, 'Palette', x0, 1180, 16, '#2a2233', true);
+      Object.entries(fiche.palette).forEach(([nom, c], i) => {
+        ctx.fillStyle = c; ctx.fillRect(x0 + 80 + i * 95, 1162, 26, 26);
+        ctx.strokeStyle = '#1d1424'; ctx.lineWidth = 2; ctx.strokeRect(x0 + 80 + i * 95, 1162, 26, 26);
+        texte(ctx, nom, x0 + 110 + i * 95, 1181, 12, '#6a5f78');
+      });
+    }
 
     scene.remove(groupe);
-    groupe.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    // La géométrie d'un modèle importé est partagée avec son gabarit : on ne la libère pas.
+    if (!modele) groupe.traverse(o => { if (o.geometry) o.geometry.dispose(); });
     return { fiche, rapport, audit, conforme };
   }
 

@@ -22,6 +22,8 @@ Le code source est dans `src/`, organisé par module :
 | `src/scene/` | Plateau 3D et post-production |
 | `src/audio/` | Voix |
 | `src/outils/` | Diagnostic de la machine |
+| `src/bibliotheque/` | Bibliothèque des personnages Blender (dossier surveillé, manifeste) |
+| `blender/` | Extension Blender (Python) : vérification et export des personnages |
 | `src/app/` | Interface du studio |
 
 Il faut [Node.js](https://nodejs.org) (gratuit). Dans `studio-3d/` :
@@ -49,6 +51,7 @@ texte du scénario
                   postures, découpage caméra, éclairages  →  « plan de tournage » (JSON)
   → stage.js      plateau 3D : évalue le plan à l'instant t (décor, animation, lumière,
                   météo, caméra) puis compose l'image (sous-titres, cartons, fondus)
+  → rig-importe.ts personnages Blender : reciblage, formes du visage, cartoon
   → bible.js      bible graphique : normalise et contrôle chaque personnage (cartoon obligatoire)
   → personnages.js modélisation cartoon, rig facial, mains, squash and stretch
   → voix.js       voix homme / femme : navigateur ou Piper, intonation par émotion, piste audio
@@ -140,6 +143,24 @@ Chaque personnage a une voix d'homme ou de femme, déclarée avec `genre=homme` 
 
 Avec Piper, la durée de chaque réplique s'aligne sur la durée réelle de la voix, et l'image suit l'horloge audio : les lèvres et le son ne se décalent pas.
 
+## Personnages créés dans Blender
+
+L'extension Blender (`blender/`) vérifie et exporte un personnage :
+- **vérification** : squelette, poids, formes du visage, matériaux, proportions cartoon ;
+- **export** : fichier `.glb` et son manifeste `.studio.json`.
+
+Le panneau **Bibliothèque Blender** du studio les charge :
+- en relisant automatiquement le dossier de la bibliothèque (Chrome, Edge) ;
+- ou par import de fichiers.
+
+Le personnage importé :
+- est converti en cartoon : matériaux toon, contours qui suivent le squelette ;
+- est **reciblé** sur les gestes du studio, quelle que soit sa pose de repos (T, A, bras le long du corps) ;
+- parle et exprime ses émotions par ses shape keys ;
+- passe par les planches de validation.
+
+Guide complet : [`blender/README.md`](blender/README.md).
+
 ## Vidéos TikTok et Shorts (9:16)
 
 Le menu **Format** passe la même scène en vertical, sans rien reconstruire :
@@ -185,4 +206,5 @@ Il en déduit un profil (modeste, standard ou confortable) et des réglages cons
 
 ```bash
 cd studio-3d && npm test
+python3 -m unittest discover -s blender/tests   # extension Blender (pip install bpy==5.2.3)
 ```

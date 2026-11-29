@@ -398,6 +398,7 @@ function construire(THREE, outils, fiche) {
 // ---------- Contrôles du rig ----------
 
 function reinitialiser(r) {
+  if (r.adaptateur) return r.adaptateur.reinitialiser(); // personnage importé (rig-importe.ts)
   for (const o of [r.bassin, r.buste, r.cou, r.tete, r.brasG.epaule, r.brasG.coude, r.brasD.epaule, r.brasD.coude,
                    r.jambeG.hanche, r.jambeG.genou, r.jambeD.hanche, r.jambeD.genou]) o.rotation.set(0, 0, 0);
   r.buste.rotation.x = r.posture.buste;
@@ -428,6 +429,7 @@ function appliquerPaupieres(r) {
 
 // Expression faciale complète (poids w entre 0 et 1, au-delà = exagération).
 function expression(r, emotion, w) {
+  if (r.adaptateur) return r.adaptateur.expression(emotion, w); // personnage importé (rig-importe.ts)
   const e = EXPRESSIONS[emotion] || EXPRESSIONS.neutre;
   if (w <= 0) return;
   for (const s of r.sourcils) {
@@ -448,25 +450,35 @@ function expression(r, emotion, w) {
 
 // Ouverture de bouche pendant la parole (0 à 1), combinée à la forme d'expression.
 function parler(r, ouverture) {
+  if (r.adaptateur) return r.adaptateur.parler(ouverture); // personnage importé (rig-importe.ts)
   const i = FORMES_BOUCHE.indexOf('ouvert');
   r.bouche.morphTargetInfluences[i] = clamp(Math.max(r.bouche.morphTargetInfluences[i], ouverture), 0, 1.2);
 }
 
 function cligner(r, k) {
+  if (r.adaptateur) return r.adaptateur.cligner(k); // personnage importé (rig-importe.ts)
   r.paupiereCourante = lerp(r.paupiereCourante, 1, k);
   appliquerPaupieres(r);
 }
 
 // Direction du regard dans le repère de l'œil (x, y entre -1 et 1).
 function regard(r, x, y) {
+  if (r.adaptateur) return undefined; // personnage importé (rig-importe.ts)
   r.iris.forEach(v => v.position.set(clamp(x, -1, 1) * 0.011, clamp(y, -1, 1) * 0.009, 0));
 }
 
 function mains(r, cote, pose, w = 1) {
+  if (r.adaptateur) return undefined; // personnage importé (rig-importe.ts)
   const b = cote === 'G' ? r.brasG : r.brasD;
   const m = MAINS[pose] || MAINS.repos;
   b.doigts.forEach((d, i) => { d.rotation.z = lerp(d.rotation.z, -b.cote * m.doigts[i], w); });
   b.pouce.rotation.z = lerp(b.pouce.rotation.z, -b.cote * m.pouce, w);
+}
+
+// À appeler une fois la pose de l'image terminée : un personnage importé reporte alors ses
+// articulations virtuelles sur ses vrais os (reciblage). Sans effet sur les personnages procéduraux.
+function finaliser(r) {
+  if (r.adaptateur) r.adaptateur.appliquer();
 }
 
 // Squash and stretch à volume constant (s > 0 : étirement, s < 0 : écrasement).
@@ -530,5 +542,5 @@ function audit(r) {
 
 export {
   creerOutils, construire, reinitialiser, expression, parler, cligner, regard, mains, squash, balancer,
-  appliquerPose, hauteurYeux, audit, EXPRESSIONS, MAINS, FORMES_BOUCHE
+  appliquerPose, hauteurYeux, audit, finaliser, EXPRESSIONS, MAINS, FORMES_BOUCHE
 };

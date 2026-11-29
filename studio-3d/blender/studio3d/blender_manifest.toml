@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+
+id = "studio3d_export"
+version = "0.1.0"
+name = "Studio 3D — export de personnages"
+tagline = "Vérifie un personnage et l'exporte vers le studio"
+maintainer = "Studio 3D"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Écrit le personnage exporté dans le dossier de la bibliothèque du studio"
