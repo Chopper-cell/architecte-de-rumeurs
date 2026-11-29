@@ -1201,11 +1201,13 @@ function creerPlateau(THREE, options) {
     }
 
     // Carton de titre.
-    const titre = plan.temps[0];
-    if (titre && titre.type === 'titre' && t < titre.fin) {
+    // Au début, ou juste après l'accroche (ouverture à froid d'un chapitre de série).
+    const titre = plan.temps.find(x => x.type === 'titre');
+    if (titre && t >= titre.debut && t < titre.fin) {
       // Ouverture : on sort du noir sur le plan de grue, le titre apparaît en surimpression.
-      const a = clamp(Math.min((t - 0.4) / 0.9, (titre.fin - t) / 0.8), 0, 1);
-      ctx.fillStyle = `rgba(0,0,0,${clamp(1 - t / 1.6, 0, 1) * 0.6 + 0.35})`;
+      const u = t - titre.debut;
+      const a = clamp(Math.min((u - 0.4) / 0.9, (titre.fin - t) / 0.8), 0, 1);
+      ctx.fillStyle = `rgba(0,0,0,${clamp(1 - u / 1.6, 0, 1) * 0.6 + 0.35})`;
       ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = a;
       ctx.textAlign = 'center';
@@ -1219,7 +1221,7 @@ function creerPlateau(THREE, options) {
       espacer(ctx, 0.35 * 13 * echelle);
       ctx.font = `${Math.round(13 * echelle)}px Arial, sans-serif`;
       ctx.fillStyle = '#d8c9ec';
-      ctx.fillText('UN FILM GÉNÉRÉ PAR LE STUDIO 3D', W / 2, H / 2 + 44 * echelle);
+      ctx.fillText(plan.serie ? plan.serie.toUpperCase() : 'UN FILM GÉNÉRÉ PAR LE STUDIO 3D', W / 2, H / 2 + 44 * echelle);
       const l = 140 * echelle * lisser(a);
       ctx.fillRect(W / 2 - l, H / 2 + 20 * echelle, l * 2, Math.max(1, echelle));
       espacer(ctx, 0);
@@ -1238,7 +1240,7 @@ function creerPlateau(THREE, options) {
       ctx.fillStyle = '#f5efe4';
       espacer(ctx, 0.4 * 46 * echelle);
       ctx.font = `600 ${Math.round(46 * echelle)}px Georgia, 'Times New Roman', serif`;
-      ctx.fillText('FIN', W / 2, H / 2 + 16 * echelle);
+      ctx.fillText((plan.carton || 'FIN').toUpperCase(), W / 2, H / 2 + 16 * echelle);
       espacer(ctx, 0);
       ctx.globalAlpha = 1;
     }

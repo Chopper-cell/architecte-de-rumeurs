@@ -15,5 +15,5 @@ Méthode (mission « studio de séries », partie 13) : chaque étape est propos
 | 4. Intrigue principale | Validée le 2026-11-29 (question de saison, trois intrigues, point de non-retour d'Alice) |
 | 5. Arc de la saison | Validé le 2026-11-29 (20 chapitres, 4 actes, final exceptionnel exigé) |
 | 6. Chapitres | Validés le 2026-11-29 (20 fiches dans le projet) |
-| 7. Écriture | Chapitre 1 en cours |
+| 7. Écriture | Chapitre 1 écrit (brouillon, 66,8 s), en attente de validation |
 | 3. Antagoniste … 11. Mémorisation | À venir |

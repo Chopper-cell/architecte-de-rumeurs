@@ -84,6 +84,18 @@ Les **effets** sont la base de la mémoire et de la continuité : un chapitre d�
 - **Un chapitre validé n'est jamais modifié en silence** : toute commande qui le toucherait (scénario, retouches, fiche, ordre, suppression) est refusée avec une explication, et rien n'entre dans l'historique. La validation elle-même et les nouvelles versions arrivent en phase N3.
 - **Même modèle 3D d'un chapitre à l'autre** : `inscrireTroupe` enregistre les lignes `PERSONNAGE` dans le registre de la série ; `ajouterChapitre` les recopie dans le scénario du nouveau chapitre.
 
+## Chapitres au format TikTok (production)
+
+Directives du scénario d'un chapitre (en tête, avant la première scène) :
+
+| Directive | Effet |
+|---|---|
+| `SÉRIE: Les Rumeurs de Valbrume` | Nom de la série sous le titre du chapitre |
+| `OUVERTURE: froide` | Le chapitre commence directement par l'accroche (pas de carton ni de plan d'ensemble) ; le titre (2,2 s) tombe après l'accroche et ses réactions, juste avant la réplique suivante |
+| `FIN: à suivre` | Carton de fin « À SUIVRE » au lieu de « FIN » |
+
+Réplique hors champ : `GÉRARD: (voix off) …` (aussi « hors champ », « haut-parleur », « au loin ») — on entend le personnage sans qu'il soit en scène ; la caméra filme ceux qui écoutent. Tests : `tests/chapitre-tiktok.test.js`.
+
 ## Sauvegarde
 
 | Niveau | Où | Quand |

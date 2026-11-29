@@ -709,6 +709,32 @@
             "note": ""
           }
         ]
+      },
+      {
+        "id": "josette",
+        "nom": "Josette",
+        "role": "figurant",
+        "visuel": "PERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c8c8 | voix=aigue | genre=femme | age=senior | silhouette=ronde | coiffure=courte | accessoire=tablier",
+        "fiche": {
+          "identite": "Josette Aubry, patronne du café du Coin.",
+          "age": "68 ans",
+          "apparence": "Ronde, cheveux gris courts, tablier.",
+          "personnalite": "Grande gueule au grand cœur ; la voix du village.",
+          "famille": "",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [],
+          "defauts": [],
+          "peurs": [],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [],
+          "motivations": [],
+          "secrets": [],
+          "blessures": [],
+          "evolutionPrevue": ""
+        },
+        "relations": []
       }
     ],
     "mysteres": [
@@ -780,38 +806,141 @@
         "numero": 1,
         "titre": "La voix dans la brume",
         "saison": "s-1",
-        "statut": "idee",
+        "statut": "brouillon",
         "fiche": {
           "objectif": "Lancer le mystère : quelqu'un fait parler le maire.",
-          "resume": "",
+          "resume": "Un soir de brume, sur la place, la voix du maire annonce la vente de la forêt — alors qu'il est à Sarlenne. Josette s'emporte, Bruno doute, Alice flaire le scoop. Un billet plié en triangle l'attend sur le banc.",
           "lienPrecedent": "Premier chapitre : ouverture à froid sur le mystère.",
-          "situationInitiale": "",
+          "situationInitiale": "Fin de soirée sur la place ; Josette ferme le café ; Alice et Bruno discutent dans la brume.",
           "accroche": "Un bourdonnement, puis la voix du maire sort de la brume : « Cette forêt sera vendue, quoi qu'en pense ce village. »",
           "evenementPrincipal": "Le village s'enflamme ; on rappelle que le maire est à Sarlenne et que la cloche est en panne ; Alice flaire le scoop.",
-          "conflit": "",
-          "obstacles": [],
-          "evolutionPersonnages": [],
-          "informations": [],
+          "conflit": "Le village contre son maire ; l'ambition d'Alice contre la prudence de Bruno.",
+          "obstacles": [
+            "Pas de réseau : impossible de vérifier",
+            "Le maire est absent"
+          ],
+          "evolutionPersonnages": [
+            "Alice : son défaut apparaît (elle veut la une avant la vérité).",
+            "Bruno : sceptique, ironique — et il sait de quoi un bruit de moteur a l'air (indice à venir)."
+          ],
+          "informations": [
+            "Le maire est à Sarlenne jusqu'au lendemain.",
+            "Il n'y a pas de réseau à Valbrume.",
+            "La cloche ne sonne plus depuis lundi."
+          ],
           "indices": [
             "Le bourdonnement avant la voix",
             "La cloche en panne depuis lundi"
           ],
-          "climax": "",
-          "conclusion": "",
+          "climax": "Josette s'emporte contre le maire et quitte la place.",
+          "conclusion": "Alice décide de faire la une.",
           "cliffhanger": {
             "type": "question",
             "texte": "Un billet triangulaire : « Demande-lui où il était en 2021. »"
           },
-          "consequences": []
+          "consequences": [
+            "Alice enquêtera sur 2021.",
+            "Le village se divise (chapitre 2).",
+            "Le maire va démentir (chapitre 2)."
+          ]
         },
-        "sequences": [],
-        "scenario": "TITRE: Chapitre 1 (à écrire)\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — NUIT\nAMBIANCE: brouillard\n",
+        "sequences": [
+          {
+            "id": "seq-1",
+            "titre": "La voix et le billet",
+            "scenes": [
+              0
+            ]
+          }
+        ],
+        "scenario": "TITRE: Chapitre 1 — La voix dans la brume\nSÉRIE: Les Rumeurs de Valbrume\nOUVERTURE: froide\nFIN: à suivre\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9a9a | voix=grave | genre=homme | age=senior | silhouette=ronde | coiffure=chauve | accessoire=echarpe\nPERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c8c8 | voix=aigue | genre=femme | age=senior | silhouette=ronde | coiffure=courte | accessoire=tablier\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — NUIT\nLUMIÈRE: nuit\nAMBIANCE: brouillard\n# Production (phase N5) : bourdonnement de drone juste avant la voix ; voix du maire filtrée ; une cloche lointaine dans l'enregistrement.\nCAMÉRA: plan à deux ALICE BRUNO\nGÉRARD: (voix off, déformée) Cette forêt sera vendue. Quoi qu'en pense ce village.\n[Alice sursaute.]\n[Josette se retourne.]\nALICE: (chuchote) C'était… la voix du maire ?\nJOSETTE: (furieuse) Gérard ! Montre-toi, espèce de lâche !\nBRUNO: (calme) Il est à Sarlenne jusqu'à demain, Josette. Tout le village le sait.\nALICE: (inquiète) Alors d'où venait sa voix ?\nBRUNO: (perplexe) Pas d'un téléphone. Ici, il n'y a même pas de réseau.\nJOSETTE: (en colère) Vendre notre forêt… Et la cloche qui ne sonne plus depuis lundi. Ce village tombe en morceaux.\n[Josette secoue la tête.]\nALICE: (enthousiaste) Bruno… c'est la une de L'Écho. La vraie.\nBRUNO: (ironique) La une, ou le procès pour diffamation ?\n[Alice rit.]\n[Alice marche vers le banc.]\nCAMÉRA: gros plan ALICE\nALICE: (surprise) Un papier plié en triangle… pour moi ?\nALICE: (chuchote) « Demande-lui où il était en 2021. »\n",
         "retouches": {
           "temps": {},
-          "scenes": {}
+          "scenes": {
+            "0": {
+              "positions": {
+                "alice": [
+                  -1.1,
+                  0.7
+                ],
+                "bruno": [
+                  1.1,
+                  0.7
+                ],
+                "josette": [
+                  0,
+                  -1
+                ]
+              }
+            }
+          }
         },
-        "effets": [],
-        "moments": [],
+        "effets": [
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "La voix du maire résonne sur la place, dans la brume, alors qu'il est à Sarlenne (fausse voix)."
+          },
+          {
+            "type": "apprend",
+            "sujet": "alice",
+            "valeur": "Quelqu'un fait parler le maire."
+          },
+          {
+            "type": "apprend",
+            "sujet": "bruno",
+            "valeur": "Quelqu'un fait parler le maire."
+          },
+          {
+            "type": "emotion",
+            "sujet": "josette",
+            "valeur": "Furieuse contre le maire."
+          },
+          {
+            "type": "relation",
+            "sujet": "josette",
+            "cible": "gerard",
+            "valeur": "Elle le croit traître.",
+            "delta": -1
+          },
+          {
+            "type": "objet_gagne",
+            "sujet": "alice",
+            "valeur": "Billet triangulaire : « Demande-lui où il était en 2021. »"
+          },
+          {
+            "type": "lieu",
+            "sujet": "alice",
+            "valeur": "Place du village, nuit."
+          }
+        ],
+        "moments": [
+          {
+            "t": 0,
+            "type": "accroche",
+            "note": "La voix du maire sort de la brume."
+          },
+          {
+            "t": 13.54,
+            "type": "tension",
+            "note": "Josette explose."
+          },
+          {
+            "t": 42.78,
+            "type": "humour",
+            "note": "Bruno : « La une, ou le procès pour diffamation ? »"
+          },
+          {
+            "t": 57.908675484345935,
+            "type": "cliffhanger",
+            "note": "Le billet : « Demande-lui où il était en 2021. »"
+          },
+          {
+            "t": 57.908675484345935,
+            "type": "partageable",
+            "note": "Théorie : où était le maire en 2021 ?"
+          }
+        ],
         "version": 1,
         "valideLe": null
       },
@@ -1535,5 +1664,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T23:00:00.000Z"
+  "modifieLe": "2026-11-30T09:00:00.000Z"
 }

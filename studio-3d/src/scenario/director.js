@@ -14,6 +14,7 @@ const VITESSE_COURSE = 3.6;
 const DUREE_ETABLISSEMENT = 2.8;
 const DUREE_TITRE = 3.2;
 const DUREE_FIN = 4;
+const DUREE_TITRE_FROID = 2.2;   // titre bref après l'accroche (format TikTok)
 
 // ---------- Décors et éclairages ----------
 
@@ -318,17 +319,26 @@ function construirePlan(scenario, options = {}) {
     titre: scenario.titre,
     personnages: personnages.map(p => ({ ...p })),
     scenes: [], temps: [], deplacements: [], gestes: [], postures: [], orientations: [],
-    visibilites: [], eclairages: [], duree: 0, avertissements: [...scenario.avertissements]
+    visibilites: [], eclairages: [], duree: 0, avertissements: [...scenario.avertissements],
+    // Chapitre de série : ouverture à froid (l'accroche avant le titre), nom de la série, carton de fin.
+    ouverture: scenario.ouverture === 'froide' ? 'froide' : 'classique',
+    serie: scenario.serie || null,
+    carton: scenario.fin || null
   };
   let t = 0;
 
-  // Carton de titre.
+  // Carton de titre : au début, ou juste après l'accroche (ouverture à froid, format TikTok).
   const cleTitre = cleTemps('*', 'titre', '');
   const rTitre = retoucheDe(cleTitre);
-  const dureeTitre = dureeRetouchee(rTitre, DUREE_TITRE);
-  pousser({ id: 0, scene: scenario.scenes.length ? 0 : -1, type: 'titre', debut: 0, fin: dureeTitre,
-            texte: scenario.titre, plan: { type: 'titre' }, description: 'Carton de titre' }, cleTitre, rTitre);
-  t = dureeTitre;
+  const froide = plan.ouverture === 'froide' && scenario.scenes.length > 0;
+  let titreAPlacer = froide;
+  function placerTitre(scene, debut) {
+    const d = dureeRetouchee(rTitre, froide ? DUREE_TITRE_FROID : DUREE_TITRE);
+    pousser({ id: plan.temps.length, scene, type: 'titre', debut, fin: debut + d,
+              texte: scenario.titre, plan: { type: 'titre' }, description: 'Carton de titre' }, cleTitre, rTitre);
+    return d;
+  }
+  if (!froide) t = placerTitre(scenario.scenes.length ? 0 : -1, 0);
 
   scenario.scenes.forEach((sc, indexScene) => {
     const rScene = retouchesScenes[String(indexScene)] || null;
@@ -350,7 +360,8 @@ function construirePlan(scenario, options = {}) {
     const vus = new Set();
     const entrants = new Set();
     sc.temps.forEach((x, i) => {
-      const ids = x.type === 'dialogue' ? [x.personnage] : actions[i] ? [...actions[i].sujets, ...(actions[i].cible && actions[i].cible.personnage ? [actions[i].cible.personnage] : [])] : [];
+      // Une voix hors champ ne met pas le personnage en scène.
+      const ids = x.type === 'dialogue' ? (x.horsChamp ? [] : [x.personnage]) : actions[i] ? [...actions[i].sujets, ...(actions[i].cible && actions[i].cible.personnage ? [actions[i].cible.personnage] : [])] : [];
       ids.forEach((id, k) => {
         if (vus.has(id)) return;
         vus.add(id);
@@ -372,13 +383,15 @@ function construirePlan(scenario, options = {}) {
     const assis = new Set();
     const dosTourne = new Map();
 
-    // Plan d'établissement.
-    const cleEtab = cleTemps(indexScene, 'etablissement', '');
-    const rEtab = retoucheDe(cleEtab);
-    const dureeEtab = dureeRetouchee(rEtab, DUREE_ETABLISSEMENT);
-    pousser({ id: plan.temps.length, scene: indexScene, type: 'etablissement', debut: t, fin: t + dureeEtab,
-              texte: sc.entete, plan: { type: 'large', ouverture: true }, description: `${decor.nom} — plan d'ensemble` }, cleEtab, rEtab);
-    t += dureeEtab;
+    // Plan d'établissement (supprimé à l'ouverture à froid : on entre directement dans l'accroche).
+    if (!(froide && indexScene === 0)) {
+      const cleEtab = cleTemps(indexScene, 'etablissement', '');
+      const rEtab = retoucheDe(cleEtab);
+      const dureeEtab = dureeRetouchee(rEtab, DUREE_ETABLISSEMENT);
+      pousser({ id: plan.temps.length, scene: indexScene, type: 'etablissement', debut: t, fin: t + dureeEtab,
+                texte: sc.entete, plan: { type: 'large', ouverture: true }, description: `${decor.nom} — plan d'ensemble` }, cleEtab, rEtab);
+      t += dureeEtab;
+    }
 
     let cameraImposee = null;
     let dernierLocuteur = null;
@@ -458,6 +471,12 @@ function construirePlan(scenario, options = {}) {
     }
 
     sc.temps.forEach((x, i) => {
+      // Ouverture à froid : le titre tombe après l'accroche et les réactions qu'elle provoque,
+      // juste avant la réplique suivante.
+      if (titreAPlacer && x.type === 'dialogue' && plan.temps.some(tp => tp.scene === indexScene && tp.type === 'dialogue')) {
+        titreAPlacer = false;
+        t += placerTitre(indexScene, t);
+      }
       if (x.type === 'directive') {
         if (x.cle === 'camera') cameraImposee = lireCamera(x.valeur, personnages);
         else if (x.cle === 'lumiere') plan.eclairages.push({ scene: indexScene, t, preset: choisirEclairage(x.valeur, interieur, sc.moment) });
@@ -474,6 +493,27 @@ function construirePlan(scenario, options = {}) {
                   plan: cameraImposee || { type: 'large' }, description: `Pause (${d} s)`, ligne: x.ligne }, cle, r);
         cameraImposee = null;
         t += d;
+        return;
+      }
+
+      if (x.type === 'dialogue' && x.horsChamp) {
+        // Voix hors champ (haut-parleur, voix off) : on l'entend, on filme ceux qui l'écoutent.
+        const cle = cleTemps(indexScene, 'dialogue', cleReplique(x.personnage, x.texte));
+        const r = retoucheDe(cle);
+        const dureeVoix = durees[cleReplique(x.personnage, x.texte)];
+        const dureeAuto = dureeVoix ? Math.max(1.2, arrondi(dureeVoix)) : dureeReplique(x.texte, x.emotion);
+        const duree = dureeRetouchee(r, dureeAuto, dureeVoix ? Math.max(1.2, arrondi(dureeVoix)) : 1.2);
+        const temoins = [...presence];
+        const cadre = cameraImposee
+          ? { ...cameraImposee }
+          : temoins.length > 1 ? { type: 'deux', sujet: temoins[0], cible: temoins[1] }
+          : temoins.length ? { type: 'moyen', sujet: temoins[0] } : { type: 'large' };
+        pousser({ id: plan.temps.length, scene: indexScene, type: 'dialogue', debut: t, fin: t + duree,
+                  personnage: x.personnage, interlocuteur: null, texte: x.texte, emotion: x.emotion, indication: x.indication,
+                  horsChamp: true, plan: cadre, coupes: [{ t, plan: cadre }],
+                  description: `${nomDe(plan, x.personnage)} (hors champ) : « ${abreger(x.texte)} »`, ligne: x.ligne }, cle, r);
+        cameraImposee = null;
+        t += duree + 0.15;
         return;
       }
 
@@ -631,13 +671,16 @@ function construirePlan(scenario, options = {}) {
       t += duree + 0.1;
     });
 
+    // Ouverture à froid d'une scène d'un seul temps : le titre vient à la fin de cette scène.
+    if (titreAPlacer && indexScene === 0) { titreAPlacer = false; t += placerTitre(indexScene, t); }
+
     // Dernière scène : plan de grue qui s'élève sur le carton « FIN ».
     if (indexScene === scenario.scenes.length - 1) {
       const cleFin = cleTemps('*', 'fin', '');
       const rFin = retoucheDe(cleFin);
       const dureeFin = dureeRetouchee(rFin, DUREE_FIN);
       pousser({ id: plan.temps.length, scene: indexScene, type: 'fin', debut: t, fin: t + dureeFin,
-                plan: { type: 'grue' }, description: 'Plan final — FIN' }, cleFin, rFin);
+                plan: { type: 'grue' }, description: `Plan final — ${plan.carton || 'FIN'}` }, cleFin, rFin);
       t += dureeFin;
     }
 

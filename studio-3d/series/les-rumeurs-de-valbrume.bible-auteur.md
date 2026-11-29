@@ -1,6 +1,6 @@
 # Les Rumeurs de Valbrume — bible de la série
 
-_Exportée le 2026-11-29 · mode série · 20 chapitre(s)._
+_Exportée le 2026-11-30 · mode série · 20 chapitre(s)._
 
 **Logline** : En 2041, dans un village coupé du réseau par une brume tenace, trois amis découvrent que les rumeurs qui divisent Valbrume sont fabriquées… et que la brume elle-même cache un secret.
 
@@ -412,6 +412,18 @@ Modèle 3D : `PERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9
 
 Modèle 3D : `PERSONNAGE: NADIA | couleur=#3f8f7a | taille=1.64 | cheveux=#2a1a12 | peau=#a86b43 | voix=aigue | genre=femme | age=adulte | silhouette=equilibree | coiffure=bouclee`
 
+### Josette (figurant)
+
+**Identité** : Josette Aubry, patronne du café du Coin.
+
+**Âge** : 68 ans
+
+**Apparence** : Ronde, cheveux gris courts, tablier.
+
+**Personnalité** : Grande gueule au grand cœur ; la voix du village.
+
+Modèle 3D : `PERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c8c8 | voix=aigue | genre=femme | age=senior | silhouette=ronde | coiffure=courte | accessoire=tablier`
+
 ## Mystères
 
 ### Pourquoi la brume monte-t-elle chaque soir sur Valbrume ?
@@ -463,9 +475,11 @@ Compréhension du spectateur : aucune
 
 **Conclusion** : Alice publie la vérité, y compris la faute de son père et la sienne ; le vote est annulé ; Nébule est arrêtée ; premier ciel dégagé depuis vingt ans ; Lucas est innocenté pour 2021 mais répond de ses fausses rumeurs.
 
-### Chapitre 1 — La voix dans la brume (idée)
+### Chapitre 1 — La voix dans la brume (brouillon)
 
 **Objectif** : Lancer le mystère : quelqu'un fait parler le maire.
+
+**Résumé** : Un soir de brume, sur la place, la voix du maire annonce la vente de la forêt — alors qu'il est à Sarlenne. Josette s'emporte, Bruno doute, Alice flaire le scoop. Un billet plié en triangle l'attend sur le banc.
 
 **Lien avec le précédent** : Premier chapitre : ouverture à froid sur le mystère.
 
@@ -473,9 +487,37 @@ Compréhension du spectateur : aucune
 
 **Événement principal** : Le village s'enflamme ; on rappelle que le maire est à Sarlenne et que la cloche est en panne ; Alice flaire le scoop.
 
+**Conflit** : Le village contre son maire ; l'ambition d'Alice contre la prudence de Bruno.
+
+**Obstacles** : Pas de réseau : impossible de vérifier ; Le maire est absent
+
+**Évolution des personnages** :
+- Alice : son défaut apparaît (elle veut la une avant la vérité).
+- Bruno : sceptique, ironique — et il sait de quoi un bruit de moteur a l'air (indice à venir).
+
+**Informations** :
+- Le maire est à Sarlenne jusqu'au lendemain.
+- Il n'y a pas de réseau à Valbrume.
+- La cloche ne sonne plus depuis lundi.
+
 **Indices** : Le bourdonnement avant la voix ; La cloche en panne depuis lundi
 
+**Climax** : Josette s'emporte contre le maire et quitte la place.
+
+**Conclusion** : Alice décide de faire la une.
+
 **Cliffhanger** (question) : Un billet triangulaire : « Demande-lui où il était en 2021. »
+
+**Conséquences** : Alice enquêtera sur 2021. ; Le village se divise (chapitre 2). ; Le maire va démentir (chapitre 2).
+
+**Effets sur le monde** :
+- evenement : La voix du maire résonne sur la place, dans la brume, alors qu'il est à Sarlenne (fausse voix).
+- apprend — Alice : Quelqu'un fait parler le maire.
+- apprend — Bruno : Quelqu'un fait parler le maire.
+- emotion — Josette : Furieuse contre le maire.
+- relation — Josette : Elle le croit traître. (avec Gérard)
+- objet_gagne — Alice : Billet triangulaire : « Demande-lui où il était en 2021. »
+- lieu — Alice : Place du village, nuit.
 
 ### Chapitre 2 — Le démenti (idée)
 

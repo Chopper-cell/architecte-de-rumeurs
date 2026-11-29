@@ -89,8 +89,16 @@ const DIRECTIVES = {
   lumiere: 'lumiere', eclairage: 'lumiere',
   camera: 'camera', plan: 'camera',
   ambiance: 'meteo', meteo: 'meteo',
-  pause: 'pause', duree: 'pause'
+  pause: 'pause', duree: 'pause',
+  // Chapitres de série (TikTok) : ouverture à froid, nom de la série, carton de fin.
+  ouverture: 'ouverture', serie: 'serie', fin: 'fin'
 };
+
+// Voix entendue mais non montrée : « (voix off) », « (hors champ) », « (haut-parleur) », « (au loin) ».
+const HORS_CHAMP = /\b(voix off|off|hors champ|hors-champ|haut-parleur|haut parleur|au loin)\b/;
+function horsChamp(indication) {
+  return !!indication && HORS_CHAMP.test(normaliser(indication));
+}
 
 function analyserAttributs(texte) {
   // « ALICE | couleur=#e07a5f | taille=1.65 | voix=aigue »
@@ -122,7 +130,7 @@ function nouvellePersonne(nom, attributs, declare) {
 }
 
 function analyser(texte) {
-  const resultat = { titre: 'Sans titre', personnages: [], scenes: [], avertissements: [] };
+  const resultat = { titre: 'Sans titre', personnages: [], scenes: [], avertissements: [], ouverture: 'classique', serie: null, fin: null };
   const parId = new Map();
   let scene = null;
   let locuteurEnAttente = null; // format « NOM » seul puis réplique sur la ligne suivante
@@ -170,7 +178,7 @@ function analyser(texte) {
       const indication = m ? m[1] : locuteurEnAttente.indication;
       const texteReplique = m ? m[2] : ligne;
       s.temps.push({ type: 'dialogue', personnage: locuteurEnAttente.p.id, texte: texteReplique,
-                     indication: indication || null, emotion: detecterEmotion(indication), ligne: numLigne });
+                     indication: indication || null, emotion: detecterEmotion(indication), horsChamp: horsChamp(indication), ligne: numLigne });
       locuteurEnAttente = null;
       return;
     }
@@ -190,6 +198,9 @@ function analyser(texte) {
       const cle = DIRECTIVES[normaliser(d[1]).replace(/\s+/g, '')];
       const valeur = d[2].trim();
       if (cle === 'titre') { resultat.titre = valeur || resultat.titre; return; }
+      if (cle === 'ouverture') { resultat.ouverture = /froid/.test(normaliser(valeur)) ? 'froide' : 'classique'; return; }
+      if (cle === 'serie') { resultat.serie = valeur || null; return; }
+      if (cle === 'fin') { resultat.fin = valeur || null; return; }
       if (cle === 'personnage') {
         const { nom, attributs } = analyserAttributs(valeur);
         if (nom) ajouterPersonnage(nom, attributs, true);
@@ -220,7 +231,7 @@ function analyser(texte) {
         const s = sceneCourante(numLigne);
         if (!replique) { locuteurEnAttente = { p, indication }; return; }
         s.temps.push({ type: 'dialogue', personnage: p.id, texte: replique, indication,
-                       emotion: detecterEmotion(indication), ligne: numLigne });
+                       emotion: detecterEmotion(indication), horsChamp: horsChamp(indication), ligne: numLigne });
         return;
       }
     }
