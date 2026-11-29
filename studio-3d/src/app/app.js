@@ -8,8 +8,9 @@ import * as Stage from '../scene/stage.js';
 import * as Voix from '../audio/voix.js';
 import * as Atelier from '../personnages/atelier.js';
 import SCENARIO_EXEMPLE from '../scenario/exemple.js';
+import { HISTOIRES } from '../scenario/histoires.js';
 import * as Projet from '../noyau/projet.ts';
-import { Historique, modifierScenario, reglerOption, remplacerProjet, changerFormat, retoucherTemps, retoucherScene, effacerRetouches } from '../noyau/commandes.ts';
+import { Historique, chargerHistoire, modifierScenario, reglerOption, remplacerProjet, changerFormat, retoucherTemps, retoucherScene, effacerRetouches } from '../noyau/commandes.ts';
 import { creerTimeline } from '../interface/timeline.js';
 import { creerGestionScenes } from '../interface/scenes.js';
 import * as Cadrage from '../scene/cadrage.ts';
@@ -466,9 +467,20 @@ function demarrer() {
 
   $('#generer').addEventListener('click', () => { arreter(); t = 0; generer(); });
   editeur.addEventListener('input', () => historique.executer(modifierScenario(editeur.value)));
-  $('#exemple').addEventListener('click', () => {
-    historique.executer(modifierScenario(SCENARIO_EXEMPLE));
-    arreter(); t = 0; generer();
+  // Dix histoires prêtes à jouer (troupe d'origine : Alice, Bruno, Chloé).
+  const choixHistoire = $('#histoire');
+  choixHistoire.innerHTML = HISTOIRES.map((h, i) => `<option value="${h.id}">${i + 1}. ${echapper(h.titre)}</option>`).join('');
+  const resumeHistoire = () => {
+    const h = HISTOIRES.find(x => x.id === choixHistoire.value);
+    $('#resume-histoire').textContent = h ? h.resume : '';
+  };
+  choixHistoire.addEventListener('change', resumeHistoire);
+  resumeHistoire();
+  $('#charger-histoire').addEventListener('click', () => {
+    const h = HISTOIRES.find(x => x.id === choixHistoire.value);
+    if (!h) return;
+    // L'abonnement à l'historique met l'éditeur à jour et régénère la séquence.
+    historique.executer(chargerHistoire(h.texte, h.titre));
   });
   // Ouvrir : un projet .studio.json, ou un scénario .txt (qui devient un nouveau projet).
   $('#importer').addEventListener('change', e => {

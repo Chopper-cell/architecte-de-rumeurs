@@ -43,6 +43,23 @@ Le dossier `dist/` est versionné : le studio reste utilisable par un simple dou
 
 Un projet (`.studio.json`) contient le scénario et les réglages. Il est versionné : un fichier ancien est migré automatiquement à l'ouverture. Chaque modification passe par une commande, ce qui permet de l'annuler (↶, `Ctrl + Z`) et de la rétablir (↷, `Ctrl + Y`). Le projet en cours est enregistré automatiquement dans le navigateur. « Enregistrer le projet » le télécharge, « Ouvrir… » accepte un projet `.studio.json` ou un scénario `.txt`.
 
+## Dix histoires prêtes à jouer
+
+Panneau Scénario → **Histoires prêtes à jouer** → **Charger l'histoire** (annulable avec `Ctrl + Z`). Toutes mettent en scène la troupe d'origine du studio : **Alice, Bruno et Chloé**, personnages cartoon conformes à la bible graphique.
+
+1. **La Rumeur du boulanger** — Une rumeur enfle sur la place du village ; Bruno et Chloé décident de vérifier les faits.
+2. **Le Chat de Madame Pruneau** — Le chat de la voisine a disparu : course-poursuite sur la place, jusqu'à la fontaine.
+3. **La Panne de courant** — Un soir d'orage, la lumière s'éteint chez Alice : chacun croit entendre un fantôme.
+4. **Le Concours de danse** — Soirée néon au café : Chloé s'est inscrite au concours, Bruno refuse de danser… pour l'instant.
+5. **Perdus dans la forêt** — Une randonnée tourne mal au crépuscule ; Chloé retrouve le chemin grâce à un arbre marqué.
+6. **L'Entretien d'embauche** — Alice passe un entretien… et découvre que le recruteur est Bruno, son voisin bavard.
+7. **Sous la pluie** — Un soir de pluie, Bruno attend sous le lampadaire ; Alice arrive avec une nouvelle qui change tout.
+8. **La Lettre anonyme** — Une lettre mystérieuse au café met Chloé sur une piste… qui mène droit à Bruno.
+9. **La Fête du village** — Le jour de la fête, tout va de travers… jusqu'au feu d'artifice sur la place.
+10. **Le Défi de la course** — Bruno parie qu'il bat Chloé à la course autour de la place : la revanche ne tourne pas comme prévu.
+
+**Action réalisable** : chaque ligne d'action de chaque histoire utilise un verbe que le moteur joue (entrer, sortir, courir, marcher vers un personnage ou un repère du décor, s'asseoir, se lever, saluer, pointer, hocher ou secouer la tête, croiser les bras, se retourner, sursauter, rire, pleurer, réfléchir, danser, regarder, chuchoter), avec un personnage nommé. `tests/histoires.test.js` le vérifie : aucune action ignorée, aucun avertissement, les six décors utilisés, et les 19 actions du répertoire au total. Les histoires servent aussi de modèles pour écrire les vôtres.
+
 ## Timeline et retouches du réalisateur (phase 2)
 
 Le réalisateur automatique **propose** un plan de tournage ; tu le corriges à la main, sans toucher au scénario :
@@ -176,7 +193,7 @@ Le personnage importé :
 
 Guide complet : [`blender/README.md`](blender/README.md).
 
-Le dossier `bibliotheque/` contient les personnages déjà exportés, par exemple `bibliotheque/kaito/`. Dans le studio, choisis-le avec « Choisir le dossier… », ou importe ses deux fichiers.
+Le dossier `bibliotheque/` reçoit les personnages exportés (il est vide pour l'instant). Dans le studio, choisis-le avec « Choisir le dossier… », ou importe les deux fichiers d'un personnage.
 
 ## Vidéos TikTok et Shorts (9:16)
 

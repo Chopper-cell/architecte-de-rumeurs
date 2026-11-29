@@ -8,7 +8,7 @@ PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86
 
 SCÈNE 1 — EXT. PLACE DU VILLAGE — AUBE
 AMBIANCE: brouillard
-[Alice et Bruno discutent près de la fontaine.]
+[Alice et Bruno marchent vers la fontaine.]
 ALICE: (inquiète) Tu as entendu ? Le boulanger aurait vendu sa recette secrète à une multinationale.
 BRUNO: (rit) Qui t'a raconté une histoire pareille ?
 ALICE: Personne. Enfin… tout le monde. On l'a vu monter dans une voiture noire.

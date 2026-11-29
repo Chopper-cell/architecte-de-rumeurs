@@ -102,6 +102,9 @@ const VERBES = [
   ['entrer', /\b(entre|entrent|arrive|arrivent|apparait|apparaissent|surgit)\b/],
   ['sortir', /\b(sort|sortent|part|partent|s'en va|s'en vont|quitte|quittent|s'eloigne|s'eloignent)\b/],
   ['courir', /\b(court|courent|se precipite|se precipitent|fonce|foncent|s'enfuit)\b/],
+  // « se retourne » et « recule d'un pas » avant « marcher » (qui reconnaît « retourne » et « recule »).
+  ['retourner', /\b(se retourne|se retournent|tourne le dos|tournent le dos)\b/],
+  ['sursauter', /\b(sursaute|sursautent|bondit|recule d'un pas)\b/],
   ['marcher', /\b(marche|marchent|va|vont|avance|avancent|s'approche|s'approchent|rejoint|rejoignent|se dirige|se dirigent|traverse|traversent|recule|reculent|retourne)\b/],
   ['assis', /\b(s'assoit|s'assied|s'assoient|s'asseyent|s'installe|s'installent)\b/],
   ['debout', /\b(se leve|se levent|se redresse)\b/],
@@ -110,8 +113,6 @@ const VERBES = [
   ['acquiescer', /\b(hoche la tete|acquiesce|acquiescent|approuve)\b/],
   ['refuser', /\b(secoue la tete|refuse|refusent|nie)\b/],
   ['bras_croises', /\b(croise les bras|croisent les bras)\b/],
-  ['retourner', /\b(se retourne|se retournent|tourne le dos|tournent le dos)\b/],
-  ['sursauter', /\b(sursaute|sursautent|bondit|recule d'un pas)\b/],
   ['rire', /\b(rit|rient|eclate de rire|ricane|pouffe)\b/],
   ['pleurer', /\b(pleure|pleurent|sanglote)\b/],
   ['reflechir', /\b(reflechit|hesite|medite|se gratte)\b/],
@@ -227,6 +228,9 @@ function placementsInitiaux(ids, decor) {
 }
 
 // Clé stable d'une réplique (pour associer un audio synthétisé à son dialogue).
+// Distance d'arrêt devant les objets pleins du décor (mètres, depuis le centre du repère).
+const ECARTS_REPERES = { fontaine: 2.0, arbre: 0.8, comptoir: 0.9, bureau: 0.95, table: 0.95, lampadaire: 0.55, fenetre: 0.7 };
+
 function cleReplique(personnage, texte) { return `${personnage}|${texte}`; }
 
 // ---------- Retouches du réalisateur (phase 2) ----------
@@ -388,6 +392,20 @@ function construirePlan(scenario, options = {}) {
       }
     }
 
+    // Point d'arrivée tombé dans un objet plein (table, fontaine…) : repoussé au bord, à la distance d'arrêt.
+    function horsObstacles(p) {
+      let q = p;
+      for (const [nom, ecart] of Object.entries(ECARTS_REPERES)) {
+        const r = decor.reperes[nom];
+        if (!r) continue;
+        const dx = q[0] - r[0], dz = q[1] - r[1];
+        const d = Math.hypot(dx, dz);
+        if (d >= ecart * 0.9) continue;
+        q = d < 0.05 ? [r[0], r[1] + ecart] : [r[0] + dx / d * ecart, r[1] + dz / d * ecart];
+      }
+      return q;
+    }
+
     function cibleVers(id, cible, sujetsGroupe, indexGroupe) {
       if (!cible) return null;
       if (cible.personnage && positions[cible.personnage]) {
@@ -396,11 +414,23 @@ function construirePlan(scenario, options = {}) {
         const dx = depart[0] - pc[0], dz = depart[1] - pc[1];
         const d = Math.hypot(dx, dz) || 1;
         const ecart = 1.15 + indexGroupe * 0.9;
-        // On s'arrête à distance de conversation, du côté d'où l'on vient.
-        return [pc[0] + dx / d * ecart, pc[1] + dz / d * ecart];
+        // On s'arrête à distance de conversation, du côté d'où l'on vient (jamais dans un meuble).
+        return horsObstacles([pc[0] + dx / d * ecart, pc[1] + dz / d * ecart]);
       }
       if (cible.repere && decor.reperes[cible.repere]) {
         const r = decor.reperes[cible.repere];
+        const ecart = ECARTS_REPERES[cible.repere];
+        if (ecart) {
+          // Objet plein (fontaine, arbre, comptoir…) : on s'arrête devant, du côté d'où l'on vient ;
+          // à plusieurs, on se répartit autour au lieu de s'empiler.
+          const depart = positions[id];
+          let dx = depart[0] - r[0], dz = depart[1] - r[1];
+          const d = Math.hypot(dx, dz);
+          if (d < 0.05) { dx = 0; dz = 1; } else { dx /= d; dz /= d; }
+          const angle = (indexGroupe % 2 ? 1 : -1) * Math.ceil(indexGroupe / 2) * 0.55;
+          const c = Math.cos(angle), s = Math.sin(angle);
+          return [r[0] + (dx * c - dz * s) * ecart, r[1] + (dx * s + dz * c) * ecart];
+        }
         return [r[0] + indexGroupe * 0.9, r[1] + (cible.repere === 'banc' || cible.repere === 'canape' ? 0.6 : 0)];
       }
       return null;

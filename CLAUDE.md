@@ -30,7 +30,7 @@ Le fichier `index.html` à la racine est un jeu antérieur (« L'Architecte de R
 ## Commandes (depuis `studio-3d/`)
 ```bash
 npm ci
-npm run verifier        # typecheck + 63 tests + build
+npm run verifier        # typecheck + 72 tests + build
 npm run test:e2e        # build + Playwright (Chromium du conteneur)
 npm run build           # régénère dist/ (À COMMITER : l'app s'ouvre par double-clic, sans serveur)
 python3 -m unittest discover -s blender/tests   # 14 tests, nécessite pip install bpy==5.2.3

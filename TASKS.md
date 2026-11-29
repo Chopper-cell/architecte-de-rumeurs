@@ -12,6 +12,7 @@
 - **Phase 1** : pont Blender (extension, vérification, export glTF + manifeste, bibliothèque, reciblage, planches).
 - Export de Kaito + prise en charge MPFB/Rigify — commit `628d52b`, fusionné dans `main`.
 - Dossier de passation (8 fichiers à la racine du dépôt) — fusionné dans `main` (52d5dab).
+- **Dix histoires prêtes à jouer** avec Alice, Bruno, Chloé (actions vérifiées jouables) ; Kaito retiré du studio — sur la branche, non fusionné.
 - **Phase 2, étape 1** : retouches du réalisateur (document v2), timeline multipiste, inspecteur, gestionnaire de scènes,
   plan au sol — **sur la branche, non fusionné**.
 

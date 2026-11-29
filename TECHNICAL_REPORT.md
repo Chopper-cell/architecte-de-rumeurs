@@ -17,6 +17,25 @@ Historique : e8d8cbf, f76cf5b, 7df11c3, 8b107e7 (jeu, 2026-07-23) → ccaaedc (S
 
 ## 2. Dernier travail effectué (précisément)
 
+**Dix histoires prêtes à jouer** (demande : « Avec les personnages que tu avais faits au tout départ, refais le logiciel
+séquence 3D, avec 10 histoires différentes … et qu'il y ait de l'action réalisable ») :
+- Interprétation (signalée à l'utilisateur) : troupe d'origine **Alice, Bruno, Chloé** (personnages procéduraux cartoon) ;
+  logiciel existant conservé et enrichi, pas réécrit.
+- `src/scenario/histoires.js` : `HISTOIRES` (10 × {id, titre, resume, texte}) ; la n° 1 est `exemple.js` (ligne « discutent »,
+  verbe inconnu, remplacée par « marchent vers la fontaine »).
+- Interface : liste `#histoire`, bouton `#charger-histoire`, résumé `#resume-histoire` ; commande `chargerHistoire` (annulable,
+  retouches remises à zéro).
+- Moteur (`director.js`) : ordre des verbes corrigé (« se retourne » et « recule d'un pas » n'étaient pas reconnus) ;
+  `ECARTS_REPERES` + `horsObstacles` : on s'arrête devant fontaine, arbre, comptoir, bureau, table, lampadaire, fenêtre
+  (avant : les personnages finissaient dans la fontaine ou dans la table).
+- Tests : `tests/histoires.test.js` (14) — toutes les actions des 10 histoires reconnues, aucun avertissement, 6 décors,
+  **19 actions sur 19**, aucun personnage dans un objet ; e2e : chargement et lecture des 10 histoires, annulation.
+- Vérification visuelle : une image d'action par histoire (planche contact envoyée à l'utilisateur).
+- **Kaito retiré** du studio (bibliothèque, `Kaito_v002.blend`, `styliser_kaito.py`, `tests/kaito.test.ts`) ;
+  `Kaito_v001.blend` (fichier de l'utilisateur) laissé en place. Travail Léo / Lila (personnages Blender) interrompu par
+  l'utilisateur, non commité (copie hors dépôt, dans le dossier temporaire de la session : non durable).
+
+
 **Kaito stylisé (option A), fait par l'assistant à la demande de l'utilisateur** : `Kaito_v002.blend` (copie ; `Kaito_v001.blend`
 inchangé, SHA-256 ce438f49… vérifié avant et après), produit par `studio-3d/blender/exemples/styliser_kaito.py`, réexporté dans
 `studio-3d/bibliotheque/kaito/`. Mesures (extension Blender) : tête sans cheveux 0,139 → **0,169** ; avec cheveux 0,25 ;
@@ -104,11 +123,11 @@ comparaison de pixels) ; **U** = confirmé par l'utilisateur sur sa machine ; **
 
 | Commande (depuis `studio-3d/`) | Résultat |
 |---|---|
-| `npm run verifier` (typecheck + test + build) | typecheck OK ; **63/63** tests (après phase 2 étape 1) ; build OK |
+| `npm run verifier` (typecheck + test + build) | typecheck OK ; **72/72** tests (après les dix histoires ; tests Kaito retirés) ; build OK |
 | `python3 -m unittest discover -s blender/tests` | **14/14** OK (1,7 s) |
-| `npm run test:e2e` | **33 contrôles OK** + 1 info (après phase 2 étape 1) ; « Tous les contrôles de bout en bout sont passés. » |
+| `npm run test:e2e` | **36 contrôles OK** + 1 info (après les dix histoires) ; « Tous les contrôles de bout en bout sont passés. » |
 
-Répartition des 63 tests : bible 5, diagnostic 3, kaito 5, projet 10, retouches 10, rig-importe 8, studio 11, tiktok 6, voix 5.
+Répartition des 72 tests : bible 5, diagnostic 3, histoires 14, projet 10, retouches 10, rig-importe 8, studio 11, tiktok 6, voix 5.
 
 ## 5. Limites connues et incertitudes
 

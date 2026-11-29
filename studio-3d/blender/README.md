@@ -95,26 +95,6 @@ Le personnage importé :
 
 `exemples/creer_personnage_demo.py` fabrique `exemples/personnage_demo.blend`, un personnage minimal conforme : squelette du studio en pose T, poids, 5 shape keys, texture, clip « salut ». Ouvre-le dans Blender pour voir les conventions appliquées.
 
-## Kaito : stylisation cartoon (option A)
-
-`exemples/styliser_kaito.py` produit `Kaito_v002.blend` à partir de `Kaito_v001.blend`, **sans modifier l'original** :
-
-```bash
-python3 blender/exemples/styliser_kaito.py ../Kaito_v001.blend ../Kaito_v002.blend [facteur_tete=1.30]
-```
-
-- **Tête ×1,30** : maillages, 175 shape keys, os du visage, yeux, dents, langue, cuir chevelu ; le raccord au cou suit les poids de peau. Tête (menton → sommet du crâne) : **13,9 % → 16,7 %** de la hauteur (mâchoire raccourcie comprise) ; 25 % avec les cheveux.
-- **Visage cartoon naturel** : yeux ×1,4 (globes, paupières, cils, os des yeux et clignements compris), petit nez ×0,7, mâchoire raccourcie et menton reculé (visage plus rond), joues rebondies, sourcils figés sur la peau puis amincis, peau et lèvres chaleureuses. Réglages en tête du script : `YEUX`, `NEZ`, `MACHOIRE`, `JOUES`, `MAINS`, `PIEDS`.
-- **Mains ×1,2, pieds ×1,15** (bible) : poignets et chevilles fixes, semelles au sol. Les déformations sont mesurées sur la forme réelle (mélange des formes MakeHuman actives) et appliquées à toutes les shape keys.
-- **Rig Rigify cohérent dans Blender** : os lus avant d'être écrits (les enfants connectés ne bougent pas deux fois), longueurs de repos des contraintes « Stretch To » et « Limit Distance » recalculées. Écart pose/repos dans Blender : 2,9 mm au plus sur la peau ; lèvres : 3,5° de rotation au plus.
-- **Voix d'homme** : `studio_genre = homme` sur l'armature.
-- **Cheveux cartoon** : une mèche effilée en maillage par courbe guide (334 mèches).
-- **Aplats de couleur** repris des nœuds du fichier ; sourcils et cils de la couleur des cheveux ; iris bleus (la texture d'origine s'appelait `blue_eye.png`) et pupilles.
-- **Au plus 4 os par sommet**.
-
-Résultat exporté : 0 erreur, 0 avertissement, 56 856 triangles, 1,93 m cheveux compris, planche de validation conforme, voix « homme » (Piper Tom).
-Ce que le script ne peut pas faire : retrouver les textures d'origine (absentes du fichier). Le visage est stylisé par déformations (proportions), pas re-sculpté : la topologie et les traits de base restent ceux de MakeHuman.
-
 ## Tests
 
 ```bash
@@ -126,7 +106,7 @@ python3 blender/empaqueter.py                       # reconstruit studio3d_expor
 
 - Les **actions** (clips) sont exportées et listées, mais le studio ne les joue pas encore : il anime avec ses propres gestes.
 - **Doigts, yeux par os et os de visage** ne sont pas encore animés : les mains restent dans leur pose de repos, et seules les shape keys animent le visage.
-- **Rigify** : testé sur un vrai personnage (Kaito, MPFB + Rigify, Blender 5.2). **Mixamo** : reconnu par les noms, pas encore testé sur un vrai fichier.
+- **Rigify** : testé sur un vrai personnage MPFB + Rigify (Kaito, Blender 5.2, depuis retiré du studio à la demande de l'utilisateur ; ses tests sont dans l'historique git). **Mixamo** : reconnu par les noms, pas encore testé sur un vrai fichier.
 - Le reciblage suppose un personnage debout, avec des jambes et une colonne à peu près verticales au repos.
 
 ## Licence

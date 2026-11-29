@@ -111,6 +111,15 @@ export function effacerRetouches(maintenant = new Date()): Commande {
   };
 }
 
+/** Charge une histoire toute prête : nouveau scénario, retouches remises à zéro (réglages conservés), une seule annulation. */
+export function chargerHistoire(texte: string, titre: string, maintenant = new Date()): Commande {
+  return {
+    type: 'charger-histoire',
+    description: `charger « ${titre} »`,
+    appliquer: p => touche(p, { scenario: texte, titre: titreDuScenario(texte), retouches: { temps: {}, scenes: {} } }, maintenant)
+  };
+}
+
 export function remplacerProjet(projet: Projet, description = 'ouvrir un projet'): Commande {
   return { type: 'remplacer-projet', description, appliquer: () => projet };
 }

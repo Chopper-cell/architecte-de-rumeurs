@@ -173,6 +173,33 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   await page.click('#tout-automatique');
   verifier((await signature()) === etats[0], '« Tout remettre en automatique » redonne le plan automatique');
 
+  // Dix histoires prêtes à jouer : chacune se charge depuis l'interface, se joue et se rend sans erreur.
+  const histoires = await page.evaluate(() => [...document.querySelectorAll('#histoire option')].map(o => [o.value, o.textContent]));
+  verifier(histoires.length === 10, `10 histoires proposées (${histoires.length})`);
+  let jouees = 0;
+  for (const [id, libelle] of histoires) {
+    await page.selectOption('#histoire', id);
+    await page.click('#charger-histoire');
+    await page.waitForTimeout(150);
+    const r = await page.evaluate(() => {
+      const actions = studio.plan.temps.filter(t => t.type === 'action');
+      const a = actions[Math.floor(actions.length / 2)];
+      studio.sauter((a.debut + a.fin) / 2);
+      return { titre: studio.plan.titre, actions: actions.length, inconnues: actions.filter(x => !x.verbe).length, avert: studio.plan.avertissements.length };
+    });
+    await page.waitForTimeout(250);
+    if (libelle.endsWith(r.titre) && r.actions >= 6 && r.inconnues === 0 && r.avert === 0) jouees++;
+    else console.log('      ' + libelle + ' : ' + JSON.stringify(r));
+  }
+  verifier(jouees === 10, `les 10 histoires se chargent et se jouent, toutes leurs actions reconnues (${jouees}/10)`);
+  await page.click('#annuler');
+  await page.waitForTimeout(150);
+  const avantDerniere = histoires[histoires.length - 2][1].replace(/^\d+\. /, '');
+  verifier((await page.evaluate(() => studio.plan.titre)) === avantDerniere, `Annuler revient à l'histoire précédente (« ${avantDerniere} »)`);
+  await page.selectOption('#histoire', 'rumeur');
+  await page.click('#charger-histoire');
+  await page.waitForTimeout(150);
+
   // Personnage importé de Blender (fichiers produits par l'add-on, tests/fixtures/demo).
   await page.selectOption('#opt-format', '16:9');
   const fixtures = path.join(racine, 'tests', 'fixtures', 'demo');

@@ -13,10 +13,10 @@
    ```bash
    cd studio-3d
    npm ci
-   npm run verifier                 # attendu : 63/63, typecheck et build OK
+   npm run verifier                 # attendu : 72/72, typecheck et build OK
    pip install bpy==5.2.3           # si absent
    python3 -m unittest discover -s blender/tests   # attendu : 14/14
-   npm run test:e2e                 # attendu : 33 ok + 1 info
+   npm run test:e2e                 # attendu : 36 ok + 1 info
    ```
 
 ## 1. Questions à poser d'abord à l'utilisateur (décisions en attente)
