@@ -202,9 +202,217 @@ Modèle 3D : `PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1
 **Secrets** :
 - Elle l'ignore au début : son père est Lucas Ferrand. Sa mère a repris son nom de jeune fille.
 
-**Relations** : Alice — admiration, complicité (+2), Se brisera à la révélation de l'article de 2021. ; Bruno — rivalité de bricoleurs (+1), Elle veut lui prouver qu'elle est meilleure.
+**Relations** : Alice — admiration, complicité (+2), Se brisera à la révélation de l'article de 2021. ; Bruno — rivalité de bricoleurs (+1), Elle veut lui prouver qu'elle est meilleure. ; Nadia — fille (+2), Confiance, qui se brisera en découvrant le mensonge.
 
 Modèle 3D : `PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes`
+
+### Lucas (antagoniste)
+
+**Identité** : Pour le village : « l'Architecte », l'inconnu qui fabrique les rumeurs. En réalité : Lucas Ferrand.
+
+**Âge** : 40 ans
+
+**Apparence** : Grand, maigre, barbe de quelques jours, veste de travail kaki usée, casquette.
+
+**Personnalité** : Méthodique, patient, brillant, d'une ironie amère ; capable de tendresse, qu'il étouffe.
+
+**Famille** : Fils de meunier ; compagnon de Nadia Benali en 2021 ; père de Chloé (qu'il n'a pas vue grandir).
+
+**Enfance** : A grandi au moulin, passionné d'électronique ; réparait les postes de radio du village.
+
+**Milieu** : Ancien du village, chassé en 2021 ; vit caché dans les ruines du moulin depuis un an.
+
+**Qualités** : Intelligence ; Persévérance ; Sens de la justice
+
+**Défauts** : Rancune ; La fin justifie les moyens ; Manipulateur
+
+**Peurs** :
+- Que Chloé le voie comme le village l'a vu
+
+**Faiblesses** : Sa fille ; Son besoin d'être reconnu innocent
+
+**Forces** :
+- Technologie (drones, voix de synthèse, relais satellite)
+- Connaissance des tunnels du moulin
+
+**Objectifs** :
+- Faire ressentir au village ce que la rumeur lui a fait
+- Empêcher Helix de récupérer la forêt et d'effacer les preuves
+
+**Motivations** : Réparer l'injustice de 2021 ; Retrouver une place auprès de sa fille
+
+**Blessures** :
+- Accusé à tort, rejeté par tout un village, séparé de sa fille.
+
+**Évolution prévue** : Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité.
+
+**Secrets** :
+- Il est l'Architecte.
+- Il n'a jamais trouvé la vraie preuve : la confession du maire qu'il prépare est fausse.
+
+**Relations** : Chloé — père (elle l'ignore) (+3), L'observe de loin sans oser l'approcher. ; Nadia — ancien amour (+1), Elle est revenue pour l'arrêter. ; Alice — rancune (-2), Fille de l'auteur de l'article de 2021. ; Gérard — haine (-3), Le maire l'a laissé accuser. ; Iris — ennemie (-3), Helix a causé l'incendie.
+
+Modèle 3D : `PERSONNAGE: LUCAS | couleur=#5d6d4e | taille=1.88 | cheveux=#4a3020 | voix=grave | genre=homme | age=adulte | silhouette=grande | coiffure=herissee | accessoire=casquette`
+
+#### Fiche secrète
+
+**Identité réelle** : Lucas Ferrand, accusé à tort de l'incendie du moulin en 2021, père de Chloé.
+
+**Origines** : En 2021, il travaillait de nuit au moulin, loué en secret à Helix Climat comme laboratoire. L'incendie vient d'une expérience d'Helix (Nébule). Le maire et Helix ont étouffé l'accident ; l'article de Paul Roussel a fait de lui le coupable.
+
+**Vision du monde** : « La vérité ne suffit pas, à Valbrume. Il faut une rumeur pour la porter. »
+
+**Ressources** :
+- Anciens drones d'Helix réparés
+- Relais satellite bricolé (seul réseau de la vallée)
+- Logiciel d'imitation de voix
+- Tunnels sous le moulin
+
+**Alliés** :
+- Aucun au début ; Nadia sait qu'il est revenu
+
+**Lien avec le protagoniste** : L'article du père d'Alice l'a désigné coupable ; Alice, enfant, avait rapporté la rumeur. Il compte se servir d'elle.
+
+**Plan** :
+- Diviser le village par des rumeurs ciblées (billets triangulaires, fausses voix). (en_cours)
+- Discréditer le maire Gérard Morin. (prevu)
+- Le soir du vote, diffuser à tout le village une « confession » du maire sur l'incendie — fabriquée. (prevu)
+
+**Actions passées** :
+- Depuis un an : enregistre les voix des villageois (café, marché, conseil municipal).
+- Signe ses rumeurs de billets pliés en triangle.
+- A écrit à Nadia pour lui annoncer son retour.
+
+**Actions futures** :
+- Fausse voix du maire au café (début de saison).
+- Utiliser Alice et L'Écho pour amplifier ses rumeurs.
+- Diffusion de la fausse confession le soir du vote.
+
+**Révélations au spectateur** :
+- ch. 1–3 : Billets triangulaires ; une fausse voix du maire divise le café.
+- ch. 4–6 : Chloé détecte que la voix est fausse ; un drone dans la brume.
+- ch. 7–9 : Le moulin avait une alimentation de laboratoire ; Helix entre en jeu.
+- ch. 10–12 : Quelqu'un vit dans les ruines ; l'injustice de 2021 (article du père d'Alice).
+- ch. 13–15 : Nadia ment ; Bruno avoue son passé chez Helix.
+- ch. 16–17 : L'Architecte est Lucas Ferrand, le père de Chloé.
+- ch. 18–20 : La fausse confession ; Nébule sous le moulin ; la vraie preuve à trouver avant le vote.
+
+### Iris (antagoniste)
+
+**Identité** : Iris Valdès, directrice de projet chez Helix Climat.
+
+**Âge** : 46 ans
+
+**Apparence** : Fine, cheveux courts blond platine, tailleur sombre impeccable, même dans la boue.
+
+**Personnalité** : Froide, efficace, courtoise ; jamais sadique.
+
+**Milieu** : Sarlenne et les bureaux d'Helix ; vient à Valbrume pour la vente de la forêt.
+
+**Qualités** : Compétence ; Sang-froid
+
+**Défauts** : Place l'entreprise avant les gens
+
+**Peurs** : Le scandale
+
+**Forces** : Argent ; Avocats ; Drones de surveillance (lumière verte)
+
+**Objectifs** :
+- Obtenir la forêt pour déterrer discrètement Nébule
+
+**Motivations** :
+- Protéger Helix Climat et sa propre carrière
+
+**Évolution prévue** : Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2).
+
+**Secrets** :
+- Elle sait que Nébule tourne seule sous le moulin depuis 2021.
+
+**Relations** : Gérard — complicité intéressée (+1), Argent d'Helix depuis 2021. ; Bruno — ancienne collègue (-1), Peut le faire chanter.
+
+Modèle 3D : `PERSONNAGE: IRIS | couleur=#2f3542 | taille=1.72 | cheveux=#d9d0c1 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=courte`
+
+#### Fiche secrète
+
+**Identité réelle** : Iris Valdès, responsable du dossier Valbrume chez Helix Climat depuis 2034.
+
+**Origines** : Nébule : prototype d'Helix de contrôle de l'humidité, enterré sous le moulin. Depuis l'incendie de 2021, il fonctionne seul et produit la brume ; l'arrêter révélerait son existence.
+
+**Vision du monde** : « Le climat se pilote. Ceux qui ont peur du progrès finissent toujours par en profiter. »
+
+**Ressources** : Budget d'Helix ; Drones de surveillance ; Avocats ; Rapports de sécurité (signés par Bruno)
+
+**Alliés** : Le maire Gérard Morin
+
+**Lien avec le protagoniste** : Ancienne supérieure de Bruno ; elle détient les rapports qu'il a signés.
+
+**Plan** :
+- Obtenir le vote de vente de la forêt. (en_cours)
+- Déterrer et démonter Nébule sans témoin. (prevu)
+
+### Gérard (secondaire)
+
+**Identité** : Gérard Morin, maire de Valbrume depuis 18 ans.
+
+**Âge** : 63 ans
+
+**Apparence** : Rond, chauve, écharpe d'élu toujours de travers.
+
+**Personnalité** : Jovial en public, anxieux en privé ; aime être aimé.
+
+**Qualités** : Connaît chaque habitant ; Sait apaiser une foule
+
+**Défauts** : Lâcheté ; Cupidité
+
+**Peurs** : Que 2021 ressorte
+
+**Objectifs** : Faire voter la vente de la forêt ; Finir son mandat sans scandale
+
+**Motivations** :
+- L'argent d'Helix a sauvé le budget du village (et le sien)
+
+**Évolution prévue** : Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible.
+
+**Secrets** :
+- En 2021, il a accepté l'argent d'Helix et laissé accuser Lucas Ferrand.
+
+**Relations** : Iris — complicité (+1) ; Alice — méfiance (-1), L'Écho le gêne.
+
+Modèle 3D : `PERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9a9a | voix=grave | genre=homme | age=senior | silhouette=ronde | coiffure=chauve | accessoire=echarpe`
+
+### Nadia (secondaire)
+
+**Identité** : Nadia Benali, infirmière, mère de Chloé.
+
+**Âge** : 39 ans
+
+**Apparence** : Cheveux bouclés, tenue d'infirmière verte, toujours pressée.
+
+**Personnalité** : Protectrice, fatiguée, d'un humour sec.
+
+**Famille** : Ancienne compagne de Lucas Ferrand ; mère de Chloé.
+
+**Qualités** : Dévouement ; Courage discret
+
+**Défauts** : Ment pour protéger ; Décide seule
+
+**Peurs** :
+- Que Chloé découvre la vérité par quelqu'un d'autre
+- Que Lucas fasse l'irréparable
+
+**Objectifs** : Empêcher Lucas d'aller trop loin ; Protéger Chloé
+
+**Motivations** : L'amour de sa fille
+
+**Évolution prévue** : Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation.
+
+**Secrets** :
+- Elle est revenue à Valbrume parce que Lucas lui a écrit ; elle sait qu'il se cache au moulin.
+- Elle a repris son nom de jeune fille pour effacer « Ferrand ».
+
+**Relations** : Chloé — mère (+3), Lui ment pour la protéger : conflit à venir. ; Lucas — ancien amour, peur (+1)
+
+Modèle 3D : `PERSONNAGE: NADIA | couleur=#3f8f7a | taille=1.64 | cheveux=#2a1a12 | peau=#a86b43 | voix=aigue | genre=femme | age=adulte | silhouette=equilibree | coiffure=bouclee`
 
 ## Mystères
 
@@ -212,9 +420,39 @@ Modèle 3D : `PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a
 
 Compréhension du spectateur : aucune
 
-**Vérité** : La brume n'est pas naturelle. (Détails à fixer à l'étape 3, avec l'antagoniste.)
+**Vérité** : La brume est produite par Nébule, un prototype d'Helix Climat enterré sous le moulin, qui tourne seul depuis l'incendie de 2021.
+
+**Savent** : Iris ; Lucas
+
+### Qui est l'Architecte, l'inconnu qui fabrique les rumeurs ?
+
+Compréhension du spectateur : aucune
+
+**Vérité** : Lucas Ferrand, le père de Chloé, caché dans les ruines du moulin.
+
+**Savent** : Lucas ; Nadia
+
+### Que s'est-il vraiment passé au moulin la nuit de l'incendie de 2021 ?
+
+Compréhension du spectateur : aucune
+
+**Vérité** : Une expérience d'Helix (Nébule) a pris feu ; le maire, payé par Helix, a laissé accuser Lucas.
+
+**Savent** : Lucas ; Gérard ; Iris
+
+### Qui est le père de Chloé ?
+
+Compréhension du spectateur : aucune
+
+**Vérité** : Lucas Ferrand. Nadia a repris son nom de jeune fille.
+
+**Savent** : Nadia ; Lucas
 
 ## Saison 1
+
+**Conflit central** : Le vote sur la vente de la forêt à Helix Climat, dans trois mois, pendant que l'Architecte divise le village par des rumeurs fabriquées.
+
+**Antagoniste** : Lucas
 
 ### Chapitre 1 — À écrire (idée)
 

@@ -11,5 +11,6 @@ Méthode (mission « studio de séries », partie 13) : chaque étape est propos
 |---|---|
 | 1. Univers | Validé le 2026-11-29 (2041, brume artificielle, fausses voix, aventure tout public, sans surnaturel) |
 | 2. Personnages | Validé le 2026-11-29 (Alice Roussel héroïne, Bruno Kessler, Chloé Benali ; trois secrets) |
-| 3. Antagoniste | Proposé, en attente de validation |
+| 3. Antagoniste | Validé le 2026-11-29 (Lucas Ferrand « l'Architecte », Iris Valdès et Nébule, Gérard Morin fausse piste, Nadia qui ment à Chloé) |
+| 4. Intrigue principale | Proposée, en attente de validation |
 | 3. Antagoniste … 11. Mémorisation | À venir |

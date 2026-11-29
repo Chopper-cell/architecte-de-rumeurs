@@ -113,10 +113,15 @@
           "numero": 1,
           "titre": "Saison 1",
           "theme": "",
-          "conflitCentral": "",
-          "antagoniste": null,
+          "conflitCentral": "Le vote sur la vente de la forêt à Helix Climat, dans trois mois, pendant que l'Architecte divise le village par des rumeurs fabriquées.",
+          "antagoniste": "lucas",
           "intriguesSecondaires": [],
-          "mysteres": [],
+          "mysteres": [
+            "m-1",
+            "m-2",
+            "m-3",
+            "m-4"
+          ],
           "revelationsPrevues": [],
           "climax": "",
           "conclusion": "",
@@ -316,6 +321,364 @@
             "nature": "rivalité de bricoleurs",
             "intensite": 1,
             "note": "Elle veut lui prouver qu'elle est meilleure."
+          },
+          {
+            "avec": "nadia",
+            "nature": "fille",
+            "intensite": 2,
+            "note": "Confiance, qui se brisera en découvrant le mensonge."
+          }
+        ]
+      },
+      {
+        "id": "lucas",
+        "nom": "Lucas",
+        "role": "antagoniste",
+        "visuel": "PERSONNAGE: LUCAS | couleur=#5d6d4e | taille=1.88 | cheveux=#4a3020 | voix=grave | genre=homme | age=adulte | silhouette=grande | coiffure=herissee | accessoire=casquette",
+        "fiche": {
+          "identite": "Pour le village : « l'Architecte », l'inconnu qui fabrique les rumeurs. En réalité : Lucas Ferrand.",
+          "age": "40 ans",
+          "apparence": "Grand, maigre, barbe de quelques jours, veste de travail kaki usée, casquette.",
+          "personnalite": "Méthodique, patient, brillant, d'une ironie amère ; capable de tendresse, qu'il étouffe.",
+          "famille": "Fils de meunier ; compagnon de Nadia Benali en 2021 ; père de Chloé (qu'il n'a pas vue grandir).",
+          "enfance": "A grandi au moulin, passionné d'électronique ; réparait les postes de radio du village.",
+          "milieu": "Ancien du village, chassé en 2021 ; vit caché dans les ruines du moulin depuis un an.",
+          "qualites": [
+            "Intelligence",
+            "Persévérance",
+            "Sens de la justice"
+          ],
+          "defauts": [
+            "Rancune",
+            "La fin justifie les moyens",
+            "Manipulateur"
+          ],
+          "peurs": [
+            "Que Chloé le voie comme le village l'a vu"
+          ],
+          "faiblesses": [
+            "Sa fille",
+            "Son besoin d'être reconnu innocent"
+          ],
+          "forces": [
+            "Technologie (drones, voix de synthèse, relais satellite)",
+            "Connaissance des tunnels du moulin"
+          ],
+          "objectifs": [
+            "Faire ressentir au village ce que la rumeur lui a fait",
+            "Empêcher Helix de récupérer la forêt et d'effacer les preuves"
+          ],
+          "motivations": [
+            "Réparer l'injustice de 2021",
+            "Retrouver une place auprès de sa fille"
+          ],
+          "secrets": [
+            "Il est l'Architecte.",
+            "Il n'a jamais trouvé la vraie preuve : la confession du maire qu'il prépare est fausse."
+          ],
+          "blessures": [
+            "Accusé à tort, rejeté par tout un village, séparé de sa fille."
+          ],
+          "evolutionPrevue": "Devra choisir entre gagner par le mensonge et laisser sa fille trouver la vérité."
+        },
+        "relations": [
+          {
+            "avec": "chloe",
+            "nature": "père (elle l'ignore)",
+            "intensite": 3,
+            "note": "L'observe de loin sans oser l'approcher."
+          },
+          {
+            "avec": "nadia",
+            "nature": "ancien amour",
+            "intensite": 1,
+            "note": "Elle est revenue pour l'arrêter."
+          },
+          {
+            "avec": "alice",
+            "nature": "rancune",
+            "intensite": -2,
+            "note": "Fille de l'auteur de l'article de 2021."
+          },
+          {
+            "avec": "gerard",
+            "nature": "haine",
+            "intensite": -3,
+            "note": "Le maire l'a laissé accuser."
+          },
+          {
+            "avec": "iris",
+            "nature": "ennemie",
+            "intensite": -3,
+            "note": "Helix a causé l'incendie."
+          }
+        ],
+        "secret": {
+          "identiteReelle": "Lucas Ferrand, accusé à tort de l'incendie du moulin en 2021, père de Chloé.",
+          "origines": "En 2021, il travaillait de nuit au moulin, loué en secret à Helix Climat comme laboratoire. L'incendie vient d'une expérience d'Helix (Nébule). Le maire et Helix ont étouffé l'accident ; l'article de Paul Roussel a fait de lui le coupable.",
+          "vision": "« La vérité ne suffit pas, à Valbrume. Il faut une rumeur pour la porter. »",
+          "ressources": [
+            "Anciens drones d'Helix réparés",
+            "Relais satellite bricolé (seul réseau de la vallée)",
+            "Logiciel d'imitation de voix",
+            "Tunnels sous le moulin"
+          ],
+          "allies": [
+            "Aucun au début ; Nadia sait qu'il est revenu"
+          ],
+          "plan": [
+            {
+              "etape": "Diviser le village par des rumeurs ciblées (billets triangulaires, fausses voix).",
+              "chapitre": null,
+              "statut": "en_cours"
+            },
+            {
+              "etape": "Discréditer le maire Gérard Morin.",
+              "chapitre": null,
+              "statut": "prevu"
+            },
+            {
+              "etape": "Le soir du vote, diffuser à tout le village une « confession » du maire sur l'incendie — fabriquée.",
+              "chapitre": null,
+              "statut": "prevu"
+            }
+          ],
+          "actionsPassees": [
+            "Depuis un an : enregistre les voix des villageois (café, marché, conseil municipal).",
+            "Signe ses rumeurs de billets pliés en triangle.",
+            "A écrit à Nadia pour lui annoncer son retour."
+          ],
+          "actionsFutures": [
+            "Fausse voix du maire au café (début de saison).",
+            "Utiliser Alice et L'Écho pour amplifier ses rumeurs.",
+            "Diffusion de la fausse confession le soir du vote."
+          ],
+          "lienProtagoniste": "L'article du père d'Alice l'a désigné coupable ; Alice, enfant, avait rapporté la rumeur. Il compte se servir d'elle.",
+          "revelations": [
+            {
+              "chapitre": "ch. 1–3",
+              "revele": "Billets triangulaires ; une fausse voix du maire divise le café."
+            },
+            {
+              "chapitre": "ch. 4–6",
+              "revele": "Chloé détecte que la voix est fausse ; un drone dans la brume."
+            },
+            {
+              "chapitre": "ch. 7–9",
+              "revele": "Le moulin avait une alimentation de laboratoire ; Helix entre en jeu."
+            },
+            {
+              "chapitre": "ch. 10–12",
+              "revele": "Quelqu'un vit dans les ruines ; l'injustice de 2021 (article du père d'Alice)."
+            },
+            {
+              "chapitre": "ch. 13–15",
+              "revele": "Nadia ment ; Bruno avoue son passé chez Helix."
+            },
+            {
+              "chapitre": "ch. 16–17",
+              "revele": "L'Architecte est Lucas Ferrand, le père de Chloé."
+            },
+            {
+              "chapitre": "ch. 18–20",
+              "revele": "La fausse confession ; Nébule sous le moulin ; la vraie preuve à trouver avant le vote."
+            }
+          ]
+        }
+      },
+      {
+        "id": "iris",
+        "nom": "Iris",
+        "role": "antagoniste",
+        "visuel": "PERSONNAGE: IRIS | couleur=#2f3542 | taille=1.72 | cheveux=#d9d0c1 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=courte",
+        "fiche": {
+          "identite": "Iris Valdès, directrice de projet chez Helix Climat.",
+          "age": "46 ans",
+          "apparence": "Fine, cheveux courts blond platine, tailleur sombre impeccable, même dans la boue.",
+          "personnalite": "Froide, efficace, courtoise ; jamais sadique.",
+          "famille": "",
+          "enfance": "",
+          "milieu": "Sarlenne et les bureaux d'Helix ; vient à Valbrume pour la vente de la forêt.",
+          "qualites": [
+            "Compétence",
+            "Sang-froid"
+          ],
+          "defauts": [
+            "Place l'entreprise avant les gens"
+          ],
+          "peurs": [
+            "Le scandale"
+          ],
+          "faiblesses": [],
+          "forces": [
+            "Argent",
+            "Avocats",
+            "Drones de surveillance (lumière verte)"
+          ],
+          "objectifs": [
+            "Obtenir la forêt pour déterrer discrètement Nébule"
+          ],
+          "motivations": [
+            "Protéger Helix Climat et sa propre carrière"
+          ],
+          "secrets": [
+            "Elle sait que Nébule tourne seule sous le moulin depuis 2021."
+          ],
+          "blessures": [],
+          "evolutionPrevue": "Menace concrète de la saison ; ses supérieurs restent dans l'ombre (ouverture vers la saison 2)."
+        },
+        "relations": [
+          {
+            "avec": "gerard",
+            "nature": "complicité intéressée",
+            "intensite": 1,
+            "note": "Argent d'Helix depuis 2021."
+          },
+          {
+            "avec": "bruno",
+            "nature": "ancienne collègue",
+            "intensite": -1,
+            "note": "Peut le faire chanter."
+          }
+        ],
+        "secret": {
+          "identiteReelle": "Iris Valdès, responsable du dossier Valbrume chez Helix Climat depuis 2034.",
+          "origines": "Nébule : prototype d'Helix de contrôle de l'humidité, enterré sous le moulin. Depuis l'incendie de 2021, il fonctionne seul et produit la brume ; l'arrêter révélerait son existence.",
+          "vision": "« Le climat se pilote. Ceux qui ont peur du progrès finissent toujours par en profiter. »",
+          "ressources": [
+            "Budget d'Helix",
+            "Drones de surveillance",
+            "Avocats",
+            "Rapports de sécurité (signés par Bruno)"
+          ],
+          "allies": [
+            "Le maire Gérard Morin"
+          ],
+          "plan": [
+            {
+              "etape": "Obtenir le vote de vente de la forêt.",
+              "chapitre": null,
+              "statut": "en_cours"
+            },
+            {
+              "etape": "Déterrer et démonter Nébule sans témoin.",
+              "chapitre": null,
+              "statut": "prevu"
+            }
+          ],
+          "actionsPassees": [],
+          "actionsFutures": [],
+          "lienProtagoniste": "Ancienne supérieure de Bruno ; elle détient les rapports qu'il a signés.",
+          "revelations": []
+        }
+      },
+      {
+        "id": "gerard",
+        "nom": "Gérard",
+        "role": "secondaire",
+        "visuel": "PERSONNAGE: GÉRARD | couleur=#3d3d5c | taille=1.70 | cheveux=#9a9a9a | voix=grave | genre=homme | age=senior | silhouette=ronde | coiffure=chauve | accessoire=echarpe",
+        "fiche": {
+          "identite": "Gérard Morin, maire de Valbrume depuis 18 ans.",
+          "age": "63 ans",
+          "apparence": "Rond, chauve, écharpe d'élu toujours de travers.",
+          "personnalite": "Jovial en public, anxieux en privé ; aime être aimé.",
+          "famille": "",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [
+            "Connaît chaque habitant",
+            "Sait apaiser une foule"
+          ],
+          "defauts": [
+            "Lâcheté",
+            "Cupidité"
+          ],
+          "peurs": [
+            "Que 2021 ressorte"
+          ],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [
+            "Faire voter la vente de la forêt",
+            "Finir son mandat sans scandale"
+          ],
+          "motivations": [
+            "L'argent d'Helix a sauvé le budget du village (et le sien)"
+          ],
+          "secrets": [
+            "En 2021, il a accepté l'argent d'Helix et laissé accuser Lucas Ferrand."
+          ],
+          "blessures": [],
+          "evolutionPrevue": "Fausse piste de la saison : le spectateur le croira derrière les rumeurs alors qu'il en est la cible."
+        },
+        "relations": [
+          {
+            "avec": "iris",
+            "nature": "complicité",
+            "intensite": 1,
+            "note": ""
+          },
+          {
+            "avec": "alice",
+            "nature": "méfiance",
+            "intensite": -1,
+            "note": "L'Écho le gêne."
+          }
+        ]
+      },
+      {
+        "id": "nadia",
+        "nom": "Nadia",
+        "role": "secondaire",
+        "visuel": "PERSONNAGE: NADIA | couleur=#3f8f7a | taille=1.64 | cheveux=#2a1a12 | peau=#a86b43 | voix=aigue | genre=femme | age=adulte | silhouette=equilibree | coiffure=bouclee",
+        "fiche": {
+          "identite": "Nadia Benali, infirmière, mère de Chloé.",
+          "age": "39 ans",
+          "apparence": "Cheveux bouclés, tenue d'infirmière verte, toujours pressée.",
+          "personnalite": "Protectrice, fatiguée, d'un humour sec.",
+          "famille": "Ancienne compagne de Lucas Ferrand ; mère de Chloé.",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [
+            "Dévouement",
+            "Courage discret"
+          ],
+          "defauts": [
+            "Ment pour protéger",
+            "Décide seule"
+          ],
+          "peurs": [
+            "Que Chloé découvre la vérité par quelqu'un d'autre",
+            "Que Lucas fasse l'irréparable"
+          ],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [
+            "Empêcher Lucas d'aller trop loin",
+            "Protéger Chloé"
+          ],
+          "motivations": [
+            "L'amour de sa fille"
+          ],
+          "secrets": [
+            "Elle est revenue à Valbrume parce que Lucas lui a écrit ; elle sait qu'il se cache au moulin.",
+            "Elle a repris son nom de jeune fille pour effacer « Ferrand »."
+          ],
+          "blessures": [],
+          "evolutionPrevue": "Son mensonge à Chloé provoquera une rupture entre elles avant la réconciliation."
+        },
+        "relations": [
+          {
+            "avec": "chloe",
+            "nature": "mère",
+            "intensite": 3,
+            "note": "Lui ment pour la protéger : conflit à venir."
+          },
+          {
+            "avec": "lucas",
+            "nature": "ancien amour, peur",
+            "intensite": 1,
+            "note": ""
           }
         ]
       }
@@ -327,10 +690,59 @@
         "introduitAu": null,
         "indices": [],
         "faussesPistes": [],
-        "verite": "La brume n'est pas naturelle. (Détails à fixer à l'étape 3, avec l'antagoniste.)",
-        "savent": [],
+        "verite": "La brume est produite par Nébule, un prototype d'Helix Climat enterré sous le moulin, qui tourne seul depuis l'incendie de 2021.",
+        "savent": [
+          "iris",
+          "lucas"
+        ],
         "niveauSpectateur": 0,
-        "resolutionPrevue": null,
+        "resolutionPrevue": "ch. 18–20",
+        "resoluAu": null
+      },
+      {
+        "id": "m-2",
+        "question": "Qui est l'Architecte, l'inconnu qui fabrique les rumeurs ?",
+        "introduitAu": null,
+        "indices": [],
+        "faussesPistes": [],
+        "verite": "Lucas Ferrand, le père de Chloé, caché dans les ruines du moulin.",
+        "savent": [
+          "lucas",
+          "nadia"
+        ],
+        "niveauSpectateur": 0,
+        "resolutionPrevue": "ch. 16–17",
+        "resoluAu": null
+      },
+      {
+        "id": "m-3",
+        "question": "Que s'est-il vraiment passé au moulin la nuit de l'incendie de 2021 ?",
+        "introduitAu": null,
+        "indices": [],
+        "faussesPistes": [],
+        "verite": "Une expérience d'Helix (Nébule) a pris feu ; le maire, payé par Helix, a laissé accuser Lucas.",
+        "savent": [
+          "lucas",
+          "gerard",
+          "iris"
+        ],
+        "niveauSpectateur": 0,
+        "resolutionPrevue": "ch. 18–20",
+        "resoluAu": null
+      },
+      {
+        "id": "m-4",
+        "question": "Qui est le père de Chloé ?",
+        "introduitAu": null,
+        "indices": [],
+        "faussesPistes": [],
+        "verite": "Lucas Ferrand. Nadia a repris son nom de jeune fille.",
+        "savent": [
+          "nadia",
+          "lucas"
+        ],
+        "niveauSpectateur": 0,
+        "resolutionPrevue": "ch. 16–17",
         "resoluAu": null
       }
     ],
@@ -379,5 +791,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T19:00:00.000Z"
+  "modifieLe": "2026-11-29T20:00:00.000Z"
 }
