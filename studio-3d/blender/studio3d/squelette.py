@@ -112,7 +112,8 @@ def manquants(carte):
     return [n for n in OBLIGATOIRES if n not in carte]
 
 
-# Formes du visage (shape keys) reconnues : rôle studio → noms acceptés.
+# Formes du visage (shape keys) reconnues : rôle studio → noms acceptés, dans l'ordre de préférence.
+# Un tuple désigne une paire de formes jouées ensemble (côtés gauche et droit, conventions ARKit).
 FORMES = {
     "visemes": {
         "ouvert": ["bouche_ouvert", "bouche_a", "mouthopen", "jawopen", "viseme_aa", "a"],
@@ -122,28 +123,44 @@ FORMES = {
         "F": ["bouche_f", "bouche_fv", "viseme_ff"],
     },
     "expressions": {
-        "joie": ["expr_joie", "joie", "smile", "mouthsmile", "happy"],
-        "colere": ["expr_colere", "colere", "angry", "browdown"],
-        "tristesse": ["expr_triste", "expr_tristesse", "tristesse", "sad", "mouthfrown"],
+        "joie": ["expr_joie", "expr_sourire", "joie", "sourire", "smile", "happy", ("mouthsmileleft", "mouthsmileright"), "mouthsmile"],
+        "colere": ["expr_colere", "colere", "angry", ("browdownleft", "browdownright"), "browdown"],
+        "tristesse": ["expr_triste", "expr_tristesse", "tristesse", "sad", ("mouthfrownleft", "mouthfrownright"), "mouthfrown"],
         "surprise": ["expr_surprise", "surprise", "surprised", "browinnerup"],
         "peur": ["expr_peur", "peur", "fear", "afraid"],
-        "inquietude": ["expr_inquietude", "inquietude", "worried"],
+        "inquietude": ["expr_inquietude", "inquietude", "worried", "expr_concentration"],
     },
     "yeux": {
-        "clignement": ["clignement", "blink", "eyeblink", "eyesclosed", "eyes_closed"],
+        "clignement": ["clignement", "blink", ("eyeblinkleft", "eyeblinkright"), ("eyeblink_l", "eyeblink_r"), "eyeblink", "eyesclosed", "eyes_closed"],
     },
 }
 
 
 def formes_visage(noms_formes):
-    """Associe les shape keys aux rôles du studio (visèmes, expressions, clignement)."""
-    index = {re.sub(r"[\s]", "", n.lower()): n for n in noms_formes}
+    """Associe les shape keys aux rôles du studio (visèmes, expressions, clignement).
+
+    La valeur d'un rôle est un nom de forme, ou une liste de noms pour une paire gauche/droite.
+    """
+    index = {re.sub(r"\s", "", n.lower()): n for n in noms_formes}
     resultat = {}
     for groupe, roles in FORMES.items():
         resultat[groupe] = {}
         for role, alias in roles.items():
             for a in alias:
-                if a in index:
+                if isinstance(a, tuple):
+                    if all(x in index for x in a):
+                        resultat[groupe][role] = [index[x] for x in a]
+                        break
+                elif a in index:
                     resultat[groupe][role] = index[a]
                     break
     return resultat
+
+
+def noms_formes_utilisees(formes):
+    """Liste à plat des shape keys utilisées par le studio (pour n'exporter qu'elles)."""
+    noms = []
+    for roles in formes.values():
+        for valeur in roles.values():
+            noms += valeur if isinstance(valeur, list) else [valeur]
+    return sorted(set(noms))

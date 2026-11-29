@@ -13,6 +13,8 @@
 import * as THREE from 'three';
 import { clone as clonerAvecSquelette } from 'three/examples/jsm/utils/SkeletonUtils.js';
 
+export type Forme = string | string[];
+
 export interface ManifestePersonnage {
   format: string;
   id: string;
@@ -24,7 +26,8 @@ export interface ManifestePersonnage {
   hauteur_m?: number | null;
   proportion_tete?: number | null;
   triangles?: number | null;
-  formes?: { visemes?: Record<string, string>; expressions?: Record<string, string>; yeux?: Record<string, string> };
+  /** Rôle → nom de shape key, ou liste pour une paire jouée ensemble (gauche/droite). */
+  formes?: { visemes?: Record<string, Forme>; expressions?: Record<string, Forme>; yeux?: Record<string, Forme> };
   clips?: string[];
   voix?: { genre?: string | null; timbre?: string | null };
   licence?: string;
@@ -142,8 +145,8 @@ export function verifierModele(manifeste: ManifestePersonnage, ratioCartoon: num
   const regles = [
     { regle: 'Squelette studio-humanoide/1 complet', ok: !!v && v.conforme, detail: v ? `${Object.keys(manifeste.os).length} os reconnus` : 'non vérifié dans Blender' },
     { regle: 'Tête cartoon (≥ 16 % de la hauteur)', ok: tete >= 0.16, detail: tete ? `${Math.round(tete * 100)} %` : 'inconnue' },
-    { regle: 'Bouche animable (shape key)', ok: !!formes.visemes?.ouvert, detail: formes.visemes?.ouvert || 'absente' },
-    { regle: 'Clignement des yeux (shape key)', ok: !!formes.yeux?.clignement, detail: formes.yeux?.clignement || 'absent' },
+    { regle: 'Bouche animable (shape key)', ok: !!formes.visemes?.ouvert, detail: [formes.visemes?.ouvert].flat().join(' + ') || 'absente' },
+    { regle: 'Clignement des yeux (shape key)', ok: !!formes.yeux?.clignement, detail: [formes.yeux?.clignement].flat().join(' + ') || 'absent' },
     { regle: 'Expressions (shape keys)', ok: !!formes.expressions && Object.keys(formes.expressions).length > 0, detail: Object.keys(formes.expressions || {}).join(', ') || 'aucune' },
     { regle: 'Corps cartoon à 100 % (matériaux toon)', ok: ratioCartoon === 1, detail: `${Math.round(ratioCartoon * 100)} %` },
     { regle: 'Contours encrés', ok: contours > 0, detail: `${contours} maillage(s)` }
@@ -198,6 +201,8 @@ export function creerRigImporte(modele: Modele, outils: OutilsToon, taille?: num
     if (b) os.set(studio, b);
   }
 
+  const orphelins = rattacherOsOrphelins(os.get('bassin') || null, os.get('tete') || null);
+
   // Repos : orientations et positions des os dans l'espace de la racine du personnage.
   const qRacineInv = new THREE.Quaternion();
   const repos = new Map<string, { local: THREE.Quaternion; position: THREE.Vector3; canonique: THREE.Quaternion }>();
@@ -247,8 +252,9 @@ export function creerRigImporte(modele: Modele, outils: OutilsToon, taille?: num
   scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && m.morphTargetDictionary && !o.userData.encre) maillagesFormes.push(m); });
   const formes = modele.manifeste.formes || {};
   const poidsFormes = new Map<string, number>();
-  const regler = (nom: string | undefined, valeur: number) => { if (nom) poidsFormes.set(nom, valeur); };
-  const lire = (nom: string | undefined) => (nom ? poidsFormes.get(nom) ?? 0 : 0);
+  const noms = (f: Forme | undefined): string[] => (f === undefined ? [] : Array.isArray(f) ? f : [f]);
+  const regler = (f: Forme | undefined, valeur: number) => { for (const n of noms(f)) poidsFormes.set(n, valeur); };
+  const lire = (f: Forme | undefined) => { const n = noms(f)[0]; return n ? poidsFormes.get(n) ?? 0 : 0; };
 
   const contours = encrerAnime(scene);
 
@@ -332,9 +338,70 @@ export function creerRigImporte(modele: Modele, outils: OutilsToon, taille?: num
     adaptateur
   };
   rig.racine.userData.contours = contours;
+  rig.racine.userData.osRattaches = orphelins;
   adaptateur.reinitialiser();
   adaptateur.appliquer();
   return rig;
+}
+
+/**
+ * Os « orphelins » : avec Rigify, beaucoup d'os de déformation (bras, cuisses, yeux, mâchoire, os d'aide
+ * des coudes et du bassin) suivent des os de contrôle par contraintes ; l'export glTF, qui ne garde que les
+ * os de déformation, les rattache alors à la racine du squelette. Ils ne suivraient plus le corps.
+ * On rattache chacun, sans changer sa position de repos :
+ * - les os situés dans la tête (yeux, paupières, mâchoire, lèvres…) directement à l'os de la tête, pour
+ *   qu'ils suivent ses mouvements (de proche en proche, ils finiraient accrochés au cou) ;
+ * - les autres à l'os le plus proche de la chaîne du corps (celle qui part du bassin), de proche en proche.
+ * Renvoie le nombre d'os rattachés.
+ */
+export function rattacherOsOrphelins(bassin: THREE.Bone | null, osTete: THREE.Bone | null = null): number {
+  if (!bassin || !bassin.parent) return 0;
+  const racine = bassin.parent;
+  const orphelins = racine.children.filter(o => (o as THREE.Bone).isBone && o !== bassin) as THREE.Bone[];
+  if (!orphelins.length) return 0;
+  racine.updateWorldMatrix(true, true);
+  const tete = (b: THREE.Object3D) => b.getWorldPosition(new THREE.Vector3());
+  // Zone de la tête : au-dessus d'une marge sous la base de l'os de tête (≈ 6 % de la hauteur), près de l'axe.
+  const boite = new THREE.Box3().setFromObject(racine);
+  const hauteur = Math.max(0.1, boite.max.y - boite.min.y);
+  const base = osTete ? tete(osTete) : null;
+  const dansLaTete = (p: THREE.Vector3) => !!base && p.y >= base.y - 0.06 * hauteur && Math.abs(p.x - base.x) <= 0.12 * hauteur;
+  const restantsCorps: THREE.Bone[] = [];
+  for (const o of orphelins) {
+    if (osTete && osTete !== o && dansLaTete(tete(o))) osTete.attach(o);
+    else restantsCorps.push(o);
+  }
+  const segment = (b: THREE.Bone): [THREE.Vector3, THREE.Vector3] => {
+    const a = tete(b);
+    const enfant = b.children.find(c => (c as THREE.Bone).isBone);
+    return [a, enfant ? tete(enfant) : a.clone()];
+  };
+  const distance = (p: THREE.Vector3, [a, b]: [THREE.Vector3, THREE.Vector3]) => {
+    const ab = b.clone().sub(a), l2 = ab.lengthSq();
+    const t = l2 > 0 ? Math.max(0, Math.min(1, p.clone().sub(a).dot(ab) / l2)) : 0;
+    return p.distanceTo(a.clone().addScaledVector(ab, t));
+  };
+  // Les os du visage ne servent pas de parent aux os du corps.
+  const visage = new Set<THREE.Object3D>();
+  for (const o of orphelins) if (!restantsCorps.includes(o)) o.traverse(x => visage.add(x));
+  const arbre: THREE.Bone[] = [];
+  const ajouterArbre = (b: THREE.Object3D) => b.traverse(o => { if ((o as THREE.Bone).isBone && !visage.has(o)) arbre.push(o as THREE.Bone); });
+  ajouterArbre(bassin);
+  const restants = new Set(restantsCorps);
+  while (restants.size) {
+    let meilleur: { o: THREE.Bone; parent: THREE.Bone; d: number } | null = null;
+    for (const o of restants) {
+      const p = tete(o);
+      for (const b of arbre) {
+        const d = distance(p, segment(b));
+        if (!meilleur || d < meilleur.d) meilleur = { o, parent: b, d };
+      }
+    }
+    meilleur!.parent.attach(meilleur!.o); // conserve la transformation dans le monde
+    restants.delete(meilleur!.o);
+    ajouterArbre(meilleur!.o);
+  }
+  return orphelins.length;
 }
 
 /** Position d'un os réel dans l'espace de la racine (utile aux tests). */

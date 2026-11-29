@@ -51,6 +51,22 @@ Une émotion sans forme dédiée se rabat sur la plus proche (par exemple, l'iro
 
 `studio_nom`, `studio_genre` (homme / femme : choisit la voix), `studio_voix` (grave / aigue), `studio_licence`.
 
+### Personnages faits avec MPFB (MakeHuman) et Rigify
+
+Ils sont pris en charge : l'export travaille sur des **copies temporaires**, sans jamais modifier ton fichier.
+- **Masques** (peau sous les vêtements, cubes d'aide de MakeHuman) : les sommets masqués sont supprimés de l'export.
+- **Formes morphologiques** de MakeHuman : elles sont intégrées au maillage. Seules les formes du visage utiles au studio restent des shape keys : bouche, visèmes, clignement, expressions, ARKit compris.
+- **Épaisseur, biseau, décalage** : ces modificateurs sont appliqués. Un maillage collé par **Surface Deform** (sourcils) est appliqué puis rattaché au squelette.
+- **Accessoires attachés à un os** (épée, fourreau…) : ils sont exportés.
+- **Matériau sans Principled BSDF au premier niveau** (peau MPFB en groupe de nœuds) : il est remplacé par sa **couleur d'affichage** (Propriétés du matériau → Affichage dans la vue).
+- **Texture introuvable** (non empaquetée) : elle est retirée, et la couleur d'affichage la remplace.
+
+Dans le studio, les os de déformation de Rigify que l'export glTF laisse sans parent (bras, cuisses, yeux, mâchoire, os d'aide des coudes et du bassin) sont rattachés automatiquement au corps et à la tête.
+
+Ce qui reste impossible :
+- **les cheveux en courbes** (Hair Curves), que le format glTF n'exporte pas : il faut des cheveux en maillage ;
+- **la peau texturée d'un groupe de nœuds MPFB**, qui n'est pas lisible par l'exporteur.
+
 ## 3. Exporter
 
 1. Dans le panneau Studio 3D, choisis le dossier **Bibliothèque** une fois. Prends-en un simple, par exemple `Documents/Studio3D/bibliotheque`.
@@ -82,7 +98,7 @@ Le personnage importé :
 ## Tests
 
 ```bash
-python3 -m unittest discover -s blender/tests      # 12 tests ; ceux qui utilisent Blender demandent : pip install bpy==5.2.3
+python3 -m unittest discover -s blender/tests      # 14 tests ; ceux qui utilisent Blender demandent : pip install bpy==5.2.3
 python3 blender/empaqueter.py                       # reconstruit studio3d_export.zip
 ```
 
@@ -90,7 +106,7 @@ python3 blender/empaqueter.py                       # reconstruit studio3d_expor
 
 - Les **actions** (clips) sont exportées et listées, mais le studio ne les joue pas encore : il anime avec ses propres gestes.
 - **Doigts, yeux par os et os de visage** ne sont pas encore animés : les mains restent dans leur pose de repos, et seules les shape keys animent le visage.
-- La reconnaissance des noms **Rigify** et **Mixamo** est testée sur des listes de noms, pas encore sur de vrais fichiers produits par ces outils.
+- **Rigify** : testé sur un vrai personnage (Kaito, MPFB + Rigify, Blender 5.2). **Mixamo** : reconnu par les noms, pas encore testé sur un vrai fichier.
 - Le reciblage suppose un personnage debout, avec des jambes et une colonne à peu près verticales au repos.
 
 ## Licence

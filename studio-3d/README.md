@@ -161,6 +161,8 @@ Le personnage importé :
 
 Guide complet : [`blender/README.md`](blender/README.md).
 
+Le dossier `bibliotheque/` contient les personnages déjà exportés, par exemple `bibliotheque/kaito/`. Dans le studio, choisis-le avec « Choisir le dossier… », ou importe ses deux fichiers.
+
 ## Vidéos TikTok et Shorts (9:16)
 
 Le menu **Format** passe la même scène en vertical, sans rien reconstruire :

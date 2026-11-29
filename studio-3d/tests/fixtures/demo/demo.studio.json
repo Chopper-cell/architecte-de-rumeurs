@@ -6,7 +6,7 @@
   "source": {
     "blender": "5.2.3 LTS",
     "fichier": "personnage_demo.blend",
-    "exporte_le": "2026-11-29T10:05:31+00:00"
+    "exporte_le": "2026-11-29T10:57:58+00:00"
   },
   "squelette": "studio-humanoide/1",
   "os": {
@@ -30,7 +30,7 @@
   },
   "pose_repos": "T",
   "hauteur_m": 1.693,
-  "proportion_tete": 0.218,
+  "proportion_tete": 0.247,
   "triangles": 2288,
   "formes": {
     "visemes": {
@@ -77,10 +77,10 @@
         "jambe.R": "jambe.R",
         "pied.R": "pied.R"
       },
-      "os_non_reconnus": [],
+      "os_non_reconnus": 0,
       "pose_repos": "T",
       "hauteur_m": 1.693,
-      "proportion_tete": 0.218,
+      "proportion_tete": 0.247,
       "triangles": 2288,
       "formes": {
         "visemes": {
@@ -95,9 +95,18 @@
           "clignement": "clignement"
         }
       },
+      "formes_exportees": [
+        "bouche_ouvert",
+        "clignement",
+        "expr_joie",
+        "expr_surprise",
+        "expr_triste"
+      ],
+      "accessoires": [],
       "clips": [
         "salut"
-      ]
+      ],
+      "preparation": []
     }
   }
 }

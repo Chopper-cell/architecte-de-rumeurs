@@ -54,6 +54,16 @@ class TestSquelette(unittest.TestCase):
         self.assertIn("cou", S.manquants(carte))
         self.assertIn("main.L", S.manquants(carte))
 
+    def test_formes_arkit_et_paires(self):
+        f = S.formes_visage(["Basis", "jawOpen", "viseme_O", "eyeBlinkLeft", "eyeBlinkRight", "EXPR_Sourire", "mouthSmileLeft", "mouthSmileRight",
+                             "EXPR_Colere", "EXPR_Peur", "$md-$ca-$ma-$yn"])
+        self.assertEqual(f["visemes"]["ouvert"], "jawOpen")
+        self.assertEqual(f["yeux"]["clignement"], ["eyeBlinkLeft", "eyeBlinkRight"], "paire gauche/droite")
+        self.assertEqual(f["expressions"]["joie"], "EXPR_Sourire", "la forme dédiée passe avant la paire ARKit")
+        self.assertEqual(S.noms_formes_utilisees(f), sorted(["jawOpen", "viseme_O", "eyeBlinkLeft", "eyeBlinkRight", "EXPR_Sourire", "EXPR_Colere", "EXPR_Peur"]))
+        g = S.formes_visage(["mouthSmileLeft", "mouthSmileRight"])
+        self.assertEqual(g["expressions"]["joie"], ["mouthSmileLeft", "mouthSmileRight"])
+
     def test_formes_du_visage(self):
         f = S.formes_visage(["Basis", "bouche_A", "bouche_O", "expr_joie", "Smile_extra", "Blink", "expr_colere"])
         self.assertEqual(f["visemes"]["ouvert"], "bouche_A")
