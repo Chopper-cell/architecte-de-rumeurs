@@ -10,19 +10,21 @@
 - **Phase 0** : diagnostic machine (`diagnostic.html`), outillage (TypeScript, esbuild, tests, e2e).
 - **Phase 3a** : 9:16, sous-titres karaoké, export MP4 H.264/AAC hors temps réel, document projet + annuler/rétablir.
 - **Phase 1** : pont Blender (extension, vérification, export glTF + manifeste, bibliothèque, reciblage, planches).
-- Export de Kaito + prise en charge MPFB/Rigify — commit `628d52b`, **sur la branche seulement, non fusionné**.
-- Dossier de passation (8 fichiers à la racine du dépôt).
+- Export de Kaito + prise en charge MPFB/Rigify — commit `628d52b`, fusionné dans `main`.
+- Dossier de passation (8 fichiers à la racine du dépôt) — fusionné dans `main` (52d5dab).
+- **Phase 2, étape 1** : retouches du réalisateur (document v2), timeline multipiste, inspecteur, gestionnaire de scènes,
+  plan au sol — **sur la branche, non fusionné**.
 
 ## 🔄 En cours / en attente de l'utilisateur
 
 | Tâche | Bloquée par |
 |---|---|
-| Fusion de `628d52b` + passation dans `main` | Accord de l'utilisateur (« fusionne ») |
+| Fusion de la phase 2 étape 1 dans `main` | Accord de l'utilisateur (« fusionne ») |
+| Kaito stylisé dans Blender (option A choisie : tête ≥ 16 %) | Travail de l'utilisateur dans Blender, puis réexport |
 | Textures de Kaito | L'utilisateur doit empaqueter les ressources dans Blender et renvoyer le `.blend` |
 | Cheveux de Kaito | Conversion des courbes en maillage (dans Blender) |
 | Peau de Kaito | Groupe de nœuds MPFB illisible par glTF → Principled BSDF simple ou texture cuite (méthode à choisir) |
-| Conformité bible de Kaito (tête 14 %) | Décision A / B / C de l'utilisateur (voir `DECISIONS.md` P1) |
-| Correction du message erroné « 4 % » (la planche affiche 14 %) | À dire à l'utilisateur |
+| Contre-plongée extérieure à l'aube surexposée (observé en phase 2) | À corriger (réglage du contre-jour selon l'angle) |
 
 ## ⛔ Bloqué (environnement)
 - Téléchargement réel des modèles Piper depuis le conteneur cloud (HuggingFace refusé par le proxy) : tests Piper
@@ -32,6 +34,9 @@
 
 Résumé fidèle de `studio-3d/docs/ETUDE-TECHNIQUE.md` (§ phases) :
 
+- **Phase 2 — reste après l'étape 1** : bibliothèques de décors et d'objets ; déplacer/réordonner répliques et
+  actions dans la timeline ; retoucher les déplacements en cours de scène ; manipulation directe dans la vue 3D ;
+  cadrages retouchés séparément par format. Rappel de la définition complète :
 - **Phase 2 — Document de scène, timeline et interface pro** (taille XL) : interface en panneaux (vue 3D ;
   bibliothèques personnages/décors/objets ; dialogues ; **timeline multipiste** ; caméras ; aperçu ; gestionnaire
   de scènes ; import/export). Le réalisateur actuel devient un **générateur de propositions** dans la timeline.

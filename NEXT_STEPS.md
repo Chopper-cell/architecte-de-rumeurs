@@ -13,13 +13,17 @@
    ```bash
    cd studio-3d
    npm ci
-   npm run verifier                 # attendu : 53/53, typecheck et build OK
+   npm run verifier                 # attendu : 63/63, typecheck et build OK
    pip install bpy==5.2.3           # si absent
    python3 -m unittest discover -s blender/tests   # attendu : 14/14
-   npm run test:e2e                 # attendu : 22 ok + 1 info
+   npm run test:e2e                 # attendu : 33 ok + 1 info
    ```
 
 ## 1. Questions à poser d'abord à l'utilisateur (décisions en attente)
+
+> Mise à jour après la phase 2 étape 1 : les points 1 (fusion de 628d52b), 2 (rectification 14 %), 3 (option A) et 5
+> (phase 2 lancée) sont **réglés**. Reste : fusion de la phase 2 étape 1 ; Kaito stylisé + textures (point 4) ;
+> choix de la suite (phase 2 étape 2, 3b ou 4).
 
 1. **Fusion** : « Fusionne-t-on l'export de Kaito (commit 628d52b) et le dossier de passation dans `main` ? »
    → si oui : `git push origin HEAD:main` (fast-forward ; vérifier d'abord que `origin/main` est un ancêtre).
@@ -35,7 +39,7 @@
    options exactes : voir `exporter_personnage.py`.) **Ne jamais modifier le `.blend` de l'utilisateur.**
 5. **Phase suivante** : confirmer la phase 2 (timeline/interface pro) comme prochaine étape.
 
-## 2. Prochaine étape de développement recommandée : Phase 2
+## 2. Phase 2 — étape 1 faite (voir `TECHNICAL_REPORT.md` §2). Proposition initiale conservée ci-dessous pour mémoire
 
 Objectif et critère de fin : voir `TASKS.md` (repris de `studio-3d/docs/ETUDE-TECHNIQUE.md`).
 Méthode imposée par l'utilisateur, pour la phase : objectifs → fichiers concernés → développement → tests →

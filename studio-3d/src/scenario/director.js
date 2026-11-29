@@ -229,13 +229,87 @@ function placementsInitiaux(ids, decor) {
 // Clé stable d'une réplique (pour associer un audio synthétisé à son dialogue).
 function cleReplique(personnage, texte) { return `${personnage}|${texte}`; }
 
+// ---------- Retouches du réalisateur (phase 2) ----------
+// Le plan automatique est une proposition ; les retouches enregistrées dans le projet la corrigent.
+// Chaque temps reçoit une clé stable, tirée de son contenu (et non de son numéro de ligne) :
+// ajouter une ligne ailleurs dans le scénario ne déplace pas les retouches.
+
+const TYPES_CADRE = ['large', 'deux', 'amorce', 'moyen', 'gros_plan', 'plongee', 'contre_plongee', 'travelling'];
+const DUREE_MIN = 0.5;
+const DUREE_MAX = 120;
+const POSITION_MAX = 12;
+
+function arrondi(x) { return Math.round(x * 100) / 100; }
+
+function cadreValide(demande, base, ids) {
+  const type = TYPES_CADRE.includes(demande.type) ? demande.type : base.type;
+  const sujet = demande.sujet && ids.has(demande.sujet) ? demande.sujet : base.sujet || null;
+  let cible = 'cible' in demande ? (demande.cible && ids.has(demande.cible) ? demande.cible : null) : base.cible || null;
+  if (cible === sujet) cible = null;
+  const c = { type, sujet, cible, impose: true, retouche: true };
+  if ((type === 'deux' || type === 'amorce') && !cible) c.type = 'moyen';
+  if (!sujet && c.type !== 'large') c.type = 'large';
+  if (base.ouverture && c.type === base.type) c.ouverture = true;
+  return c;
+}
+
+function positionValide(p) {
+  return Array.isArray(p) && p.length === 2 && p.every(v => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= POSITION_MAX);
+}
+
 /*
  * options.durees : { cleReplique → secondes } — durées réelles des voix synthétisées.
  * Quand elles sont fournies, chaque réplique dure exactement le temps de sa voix.
  */
 function construirePlan(scenario, options = {}) {
   const durees = options.durees || {};
+  const retouches = options.retouches || {};
+  const retouchesTemps = retouches.temps || {};
+  const retouchesScenes = retouches.scenes || {};
   const personnages = scenario.personnages;
+  const ids = new Set(personnages.map(p => p.id));
+  const occurrences = new Map();
+  const utilisees = new Set();
+  const scenesUtilisees = new Set();
+
+  function cleTemps(scene, type, contenu) {
+    const base = `${scene}|${type}|${contenu}`;
+    const n = occurrences.get(base) || 0;
+    occurrences.set(base, n + 1);
+    return `${base}|${n}`;
+  }
+
+  function retoucheDe(cle) {
+    const r = retouchesTemps[cle];
+    if (!r) return null;
+    utilisees.add(cle);
+    return r;
+  }
+
+  function dureeRetouchee(r, auto, min = DUREE_MIN) {
+    if (!r || typeof r.duree !== 'number' || !Number.isFinite(r.duree)) return auto;
+    return arrondi(Math.max(min, Math.min(DUREE_MAX, r.duree)));
+  }
+
+  // Ajoute un temps au plan en lui appliquant ses retouches de cadrage (plan imposé, coupe).
+  function pousser(temps, cle, r) {
+    temps.cle = cle;
+    if (r) {
+      temps.retouche = Object.keys(r).filter(k => r[k] !== null && r[k] !== undefined);
+      if (temps.type !== 'titre' && temps.type !== 'fin' && (r.plan || r.coupe)) {
+        if (r.plan) temps.plan = cadreValide(r.plan, temps.plan, ids);
+        const coupes = [{ t: temps.debut, plan: temps.plan }];
+        const k = r.coupe && Number(r.coupe.k);
+        if (k > 0.05 && k < 0.95) {
+          coupes.push({ t: arrondi(temps.debut + (temps.fin - temps.debut) * k), plan: cadreValide(r.coupe.plan || {}, temps.plan, ids) });
+        }
+        temps.coupes = coupes;
+      }
+    }
+    plan.temps.push(temps);
+    return temps;
+  }
+
   const plan = {
     titre: scenario.titre,
     personnages: personnages.map(p => ({ ...p })),
@@ -245,20 +319,26 @@ function construirePlan(scenario, options = {}) {
   let t = 0;
 
   // Carton de titre.
-  plan.temps.push({ id: 0, scene: scenario.scenes.length ? 0 : -1, type: 'titre', debut: 0, fin: DUREE_TITRE,
-                    texte: scenario.titre, plan: { type: 'titre' }, description: 'Carton de titre' });
-  t = DUREE_TITRE;
+  const cleTitre = cleTemps('*', 'titre', '');
+  const rTitre = retoucheDe(cleTitre);
+  const dureeTitre = dureeRetouchee(rTitre, DUREE_TITRE);
+  pousser({ id: 0, scene: scenario.scenes.length ? 0 : -1, type: 'titre', debut: 0, fin: dureeTitre,
+            texte: scenario.titre, plan: { type: 'titre' }, description: 'Carton de titre' }, cleTitre, rTitre);
+  t = dureeTitre;
 
   scenario.scenes.forEach((sc, indexScene) => {
-    const nomDecor = choisirDecor(sc);
+    const rScene = retouchesScenes[String(indexScene)] || null;
+    if (rScene) scenesUtilisees.add(String(indexScene));
+    const nomDecor = rScene && rScene.decor && DECORS[rScene.decor] ? rScene.decor : choisirDecor(sc);
     const decor = DECORS[nomDecor];
     const interieur = sc.interieur === null ? !decor.exterieur : sc.interieur;
-    const eclairageInitial = choisirEclairage(sc.lumiere, interieur, sc.moment);
+    const eclairageInitial = rScene && ECLAIRAGES.includes(rScene.eclairage) ? rScene.eclairage : choisirEclairage(sc.lumiere, interieur, sc.moment);
     const scene = {
       index: indexScene, numero: sc.numero, entete: sc.entete, lieu: sc.lieu, decor: nomDecor,
       nomDecor: decor.nom, interieur, moment: sc.moment, meteo: choisirMeteo(sc.meteo || (eclairageInitial === 'orage' ? 'pluie' : '')),
-      debut: t, fin: t, distribution: [], positionsInitiales: {}, reperes: decor.reperes
+      debut: t, fin: t, distribution: [], positionsInitiales: {}, reperes: decor.reperes, entree: decor.entree
     };
+    if (rScene) scene.retouche = Object.keys(rScene).filter(k => rScene[k] !== null && rScene[k] !== undefined);
     plan.eclairages.push({ scene: indexScene, t, preset: eclairageInitial });
 
     // Pré-analyse : qui est présent, qui entre en cours de scène.
@@ -276,6 +356,10 @@ function construirePlan(scenario, options = {}) {
     scene.distribution = [...vus];
     const presents = scene.distribution.filter(id => !entrants.has(id));
     const positions = placementsInitiaux(presents, decor);
+    // Positions de départ choisies à la main par le réalisateur (personnages présents au début de la scène).
+    if (rScene && rScene.positions) {
+      for (const id of presents) if (positionValide(rScene.positions[id])) positions[id] = [arrondi(rScene.positions[id][0]), arrondi(rScene.positions[id][1])];
+    }
     // Les entrants attendent hors champ, près de l'entrée.
     [...entrants].forEach((id, i) => { positions[id] = [decor.entree[0], decor.entree[1] + i * 0.8]; });
     scene.positionsInitiales = JSON.parse(JSON.stringify(positions));
@@ -285,9 +369,12 @@ function construirePlan(scenario, options = {}) {
     const dosTourne = new Map();
 
     // Plan d'établissement.
-    plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'etablissement', debut: t, fin: t + DUREE_ETABLISSEMENT,
-                      texte: sc.entete, plan: { type: 'large', ouverture: true }, description: `${decor.nom} — plan d'ensemble` });
-    t += DUREE_ETABLISSEMENT;
+    const cleEtab = cleTemps(indexScene, 'etablissement', '');
+    const rEtab = retoucheDe(cleEtab);
+    const dureeEtab = dureeRetouchee(rEtab, DUREE_ETABLISSEMENT);
+    pousser({ id: plan.temps.length, scene: indexScene, type: 'etablissement', debut: t, fin: t + dureeEtab,
+              texte: sc.entete, plan: { type: 'large', ouverture: true }, description: `${decor.nom} — plan d'ensemble` }, cleEtab, rEtab);
+    t += dureeEtab;
 
     let cameraImposee = null;
     let dernierLocuteur = null;
@@ -350,10 +437,13 @@ function construirePlan(scenario, options = {}) {
       }
 
       if (x.type === 'pause') {
-        plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'pause', debut: t, fin: t + x.duree,
-                          plan: cameraImposee || { type: 'large' }, description: `Pause (${x.duree} s)`, ligne: x.ligne });
+        const cle = cleTemps(indexScene, 'pause', x.duree);
+        const r = retoucheDe(cle);
+        const d = dureeRetouchee(r, x.duree);
+        pousser({ id: plan.temps.length, scene: indexScene, type: 'pause', debut: t, fin: t + d,
+                  plan: cameraImposee || { type: 'large' }, description: `Pause (${d} s)`, ligne: x.ligne }, cle, r);
         cameraImposee = null;
-        t += x.duree;
+        t += d;
         return;
       }
 
@@ -374,7 +464,11 @@ function construirePlan(scenario, options = {}) {
           interlocuteur = autres.reduce((a, b) => distance(positions[a], positions[id]) <= distance(positions[b], positions[id]) ? a : b);
         }
         const dureeVoix = durees[cleReplique(x.personnage, x.texte)];
-        const duree = dureeVoix ? Math.max(1.2, Math.round(dureeVoix * 100) / 100) : dureeReplique(x.texte, x.emotion);
+        const dureeAuto = dureeVoix ? Math.max(1.2, Math.round(dureeVoix * 100) / 100) : dureeReplique(x.texte, x.emotion);
+        const cle = cleTemps(indexScene, 'dialogue', cleReplique(x.personnage, x.texte));
+        const r = retoucheDe(cle);
+        // Une réplique ne peut pas être plus courte que sa voix (sinon la voix déborderait sur le plan suivant).
+        const duree = dureeRetouchee(r, dureeAuto, dureeVoix ? Math.max(1.2, arrondi(dureeVoix)) : 1.2);
         let cadre;
         if (cameraImposee) {
           cadre = { ...cameraImposee, sujet: cameraImposee.sujet || id, cible: cameraImposee.cible || interlocuteur };
@@ -393,10 +487,10 @@ function construirePlan(scenario, options = {}) {
         } else {
           cadre = { type: compteurDialogue % 3 === 2 ? 'moyen' : 'amorce', sujet: id, cible: interlocuteur };
         }
-        plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'dialogue', debut: t, fin: t + duree,
-                          personnage: id, interlocuteur, texte: x.texte, emotion: x.emotion, indication: x.indication,
-                          plan: cadre, coupes: coupesReplique(cadre, t, duree, interlocuteur),
-                          description: `${nomDe(plan, id)} : « ${abreger(x.texte)} »`, ligne: x.ligne });
+        pousser({ id: plan.temps.length, scene: indexScene, type: 'dialogue', debut: t, fin: t + duree,
+                  personnage: id, interlocuteur, texte: x.texte, emotion: x.emotion, indication: x.indication,
+                  plan: cadre, coupes: coupesReplique(cadre, t, duree, interlocuteur),
+                  description: `${nomDe(plan, id)} : « ${abreger(x.texte)} »`, ligne: x.ligne }, cle, r);
         finirDos(id, t);
         if (x.emotion === 'joie' && x.indication && /ri/.test(normaliser(x.indication))) {
           plan.gestes.push({ personnage: id, debut: t, fin: t + Math.min(duree, 2), type: 'rire' });
@@ -498,17 +592,23 @@ function construirePlan(scenario, options = {}) {
             cible: (a.cible && a.cible.personnage) || sujets[1] || null };
       if (cadre.type === 'deux' && !cadre.cible) cadre.type = 'moyen';
       if (!cadre.sujet && cadre.type !== 'large') cadre.type = 'large';
-      plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'action', debut: t, fin: t + duree,
-                        texte: x.texte, verbe: a.verbe, sujets, plan: cadre, description: x.texte, ligne: x.ligne });
+      const cle = cleTemps(indexScene, 'action', x.texte);
+      const r = retoucheDe(cle);
+      duree = dureeRetouchee(r, duree);
+      pousser({ id: plan.temps.length, scene: indexScene, type: 'action', debut: t, fin: t + duree,
+                texte: x.texte, verbe: a.verbe, sujets, plan: cadre, description: x.texte, ligne: x.ligne }, cle, r);
       cameraImposee = null;
       t += duree + 0.1;
     });
 
     // Dernière scène : plan de grue qui s'élève sur le carton « FIN ».
     if (indexScene === scenario.scenes.length - 1) {
-      plan.temps.push({ id: plan.temps.length, scene: indexScene, type: 'fin', debut: t, fin: t + DUREE_FIN,
-                        plan: { type: 'grue' }, description: 'Plan final — FIN' });
-      t += DUREE_FIN;
+      const cleFin = cleTemps('*', 'fin', '');
+      const rFin = retoucheDe(cleFin);
+      const dureeFin = dureeRetouchee(rFin, DUREE_FIN);
+      pousser({ id: plan.temps.length, scene: indexScene, type: 'fin', debut: t, fin: t + dureeFin,
+                plan: { type: 'grue' }, description: 'Plan final — FIN' }, cleFin, rFin);
+      t += dureeFin;
     }
 
     // Petite respiration de fin de scène.
@@ -520,6 +620,13 @@ function construirePlan(scenario, options = {}) {
   });
 
   plan.duree = Math.round(t * 100) / 100;
+  // Retouches qui ne correspondent plus au scénario (réplique réécrite, scène supprimée) : conservées, signalées.
+  const orphelines = Object.keys(retouchesTemps).filter(c => !utilisees.has(c)).length +
+    Object.keys(retouchesScenes).filter(c => !scenesUtilisees.has(c)).length;
+  plan.retouchesOrphelines = orphelines;
+  if (orphelines) {
+    plan.avertissements.push(`${orphelines} retouche${orphelines > 1 ? 's' : ''} du réalisateur ne correspond${orphelines > 1 ? 'ent' : ''} plus au scénario (réplique ou scène modifiée) : conservée${orphelines > 1 ? 's' : ''} mais sans effet.`);
+  }
   if (plan.temps.length && plan.temps[0].type === 'titre' && plan.scenes.length) {
     // Le décor de la première scène apparaît déjà derrière le carton de titre.
     const premier = plan.scenes[0];
@@ -613,5 +720,5 @@ function eclairageA(plan, scene, t) {
 
 export {
   construirePlan, cleReplique, tempsA, cadreA, sceneA, positionA, visibleA, postureA, eclairageA,
-  analyserAction, choisirDecor, choisirEclairage, dureeReplique, DECORS, ECLAIRAGES
+  analyserAction, choisirDecor, choisirEclairage, dureeReplique, DECORS, ECLAIRAGES, TYPES_CADRE
 };

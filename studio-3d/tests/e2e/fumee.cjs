@@ -63,7 +63,7 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   const chemin = path.join(os.tmpdir(), 'studio-e2e.studio.json');
   await fichier.saveAs(chemin);
   const projet = JSON.parse(fs.readFileSync(chemin, 'utf8'));
-  verifier(projet.format === 'studio-projet' && projet.version === 1 && projet.reglages.sousTitres === false, `projet enregistré (${fichier.suggestedFilename()})`);
+  verifier(projet.format === 'studio-projet' && projet.version === 2 && projet.reglages.sousTitres === false, `projet enregistré (${fichier.suggestedFilename()})`);
   await page.click('#nouveau');
   verifier(await page.evaluate(() => studio.plan.titre === 'Nouveau projet'), 'Nouveau projet');
   await page.setInputFiles('#importer', chemin);
@@ -94,6 +94,84 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   const h264 = await page.evaluate(async () => typeof VideoEncoder !== 'undefined' &&
     (await VideoEncoder.isConfigSupported({ codec: 'avc1.640028', width: 1080, height: 1920, bitrate: 1e7, framerate: 30 })).supported);
   console.log('info  encodeur H.264 1080 × 1920 dans ce navigateur : ' + (h264 ? 'disponible' : 'absent (export WebM de secours)'));
+
+  // Phase 2 : timeline, inspecteur et scènes. Critère de fin : une scène générée, modifiée à la main
+  // (chaque type de retouche), enregistrée puis rouverte est identique ; l'annulation défait chaque modification.
+  const signature = () => page.evaluate(() => JSON.stringify([
+    studio.plan.temps.map(x => [x.cle, x.debut, x.fin, x.plan.type, x.plan.sujet, (x.coupes || []).map(c => [c.t, c.plan.type, c.plan.sujet])]),
+    studio.plan.scenes.map(s => [s.decor, s.positionsInitiales]), studio.plan.eclairages.map(e => [e.scene, e.preset])]));
+  const etats = [await signature()];
+  const cible = await page.evaluate(() => {
+    const d = studio.plan.temps.find(x => x.type === 'dialogue' && x.coupes.length > 1);
+    const a = studio.plan.temps.find(x => x.type === 'action');
+    return { d: d.cle, duree: d.fin - d.debut, milieu: (d.debut + d.fin) / 2, a: a.cle, dureeA: a.fin - a.debut };
+  });
+  const temps = cle => page.evaluate(c => { const x = studio.plan.temps.find(y => y.cle === c); return { ...x, duree: x.fin - x.debut }; }, cle);
+  await page.click(`.tl-plan[data-cle="${cible.d}"]`);
+  await page.selectOption('#inspecteur [data-champ="type"]', 'plongee');
+  let x = await temps(cible.d);
+  verifier(x.plan.type === 'plongee' && x.coupes.length === 1, 'inspecteur : plan imposé (plongée), réaction automatique retirée');
+  etats.push(await signature());
+  await page.fill('#inspecteur [data-champ="duree"]', String(Math.round((cible.duree + 2) * 10) / 10));
+  await page.dispatchEvent('#inspecteur [data-champ="duree"]', 'change');
+  x = await temps(cible.d);
+  verifier(Math.abs(x.duree - (cible.duree + 2)) < 0.1, `inspecteur : durée changée (${x.duree.toFixed(2)} s)`);
+  etats.push(await signature());
+  await page.evaluate(m => studio.sauter(m), cible.milieu + 1);
+  await page.waitForTimeout(100);
+  await page.click('#inspecteur [data-action="couper"]');
+  x = await temps(cible.d);
+  verifier(x.coupes.length === 2 && x.coupes[1].plan.type === 'gros_plan', 'coupe à la tête de lecture : deux plans');
+  etats.push(await signature());
+  const poignee = await page.locator(`.tl-plan[data-cle="${cible.a}"] .tl-poignee`).boundingBox();
+  await page.mouse.move(poignee.x + 3, poignee.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(poignee.x + 30, poignee.y + 5, { steps: 4 });
+  await page.mouse.move(poignee.x + 51, poignee.y + 5, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  x = await temps(cible.a);
+  verifier(Math.abs(x.duree - (cible.dureeA + 2)) < 0.15, `timeline : bord du plan glissé (${cible.dureeA.toFixed(2)} → ${x.duree.toFixed(2)} s)`);
+  etats.push(await signature());
+  await page.selectOption('[data-champ="decor"][data-index="0"]', 'foret');
+  verifier(await page.evaluate(() => studio.plan.scenes[0].decor === 'foret'), 'scènes : décor imposé (forêt)');
+  etats.push(await signature());
+  await page.selectOption('[data-champ="eclairage"][data-index="1"]', 'neon');
+  verifier(await page.evaluate(() => studio.plan.eclairages.find(e => e.scene === 1).preset === 'neon'), 'scènes : éclairage imposé (néon)');
+  etats.push(await signature());
+  await page.evaluate(() => studio.sauter(5));
+  await page.waitForTimeout(100);
+  await page.locator('#plan-sol').scrollIntoViewIfNeeded();
+  const pt = await page.evaluate(() => studio.scenes.pointEcran('alice'));
+  await page.mouse.move(pt.x, pt.y);
+  await page.mouse.down();
+  await page.mouse.move(pt.x + pt.pixelsParMetre, pt.y + pt.pixelsParMetre, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  const deplace = await page.evaluate(() => [studio.plan.scenes[0].positionsInitiales.alice, studio.historique.projet.retouches.scenes['0'].positions.alice]);
+  verifier(!!deplace[1] && JSON.stringify(deplace[0]) === JSON.stringify(deplace[1]), `plan au sol : Alice déplacée en [${deplace[0]}]`);
+  etats.push(await signature());
+  await page.waitForTimeout(300);
+  verifier(await page.evaluate(() => document.querySelectorAll('.tl-bloc.retouche').length >= 4), 'les plans retouchés sont signalés dans la timeline');
+
+  const telech2 = page.waitForEvent('download');
+  await page.click('#enregistrer');
+  const chemin2 = path.join(os.tmpdir(), 'studio-e2e-retouches.studio.json');
+  await (await telech2).saveAs(chemin2);
+  // Annulation : chaque clic défait exactement une modification, jusqu'au plan automatique.
+  let annulations = 0;
+  for (let i = etats.length - 2; i >= 0; i--) {
+    await page.click('#annuler');
+    await page.waitForTimeout(150);
+    if ((await signature()) === etats[i]) annulations++;
+  }
+  verifier(annulations === etats.length - 1, `annulation de chaque type de retouche (${annulations}/${etats.length - 1})`);
+  await page.click('#nouveau');
+  await page.setInputFiles('#importer', chemin2);
+  await page.waitForFunction(() => studio.plan.titre === 'La Rumeur du boulanger', null, { timeout: 10000 });
+  verifier((await signature()) === etats[etats.length - 1], 'la scène modifiée, enregistrée puis rouverte, est identique');
+  await page.click('#tout-automatique');
+  verifier((await signature()) === etats[0], '« Tout remettre en automatique » redonne le plan automatique');
 
   // Personnage importé de Blender (fichiers produits par l'add-on, tests/fixtures/demo).
   await page.selectOption('#opt-format', '16:9');

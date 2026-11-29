@@ -4,7 +4,7 @@
  * Une commande est une fonction pure (projet → nouveau projet), ce qui donne gratuitement
  * l'annulation, le rétablissement et la garantie que personne ne modifie le projet « en douce ».
  */
-import { titreDuScenario, type FormatImage, type Projet, type ReglagesProjet } from './projet.js';
+import { titreDuScenario, type FormatImage, type Projet, type ReglagesProjet, type RetoucheScene, type RetoucheTemps } from './projet.js';
 
 export interface Commande {
   /** Identifiant du type, pour le journal et les tests. */
@@ -43,6 +43,71 @@ export function changerFormat(format: FormatImage, resolution: string, maintenan
     type: 'changer-format',
     description: `passer en ${format}`,
     appliquer: p => touche(p, { reglages: { ...p.reglages, format, resolution } }, maintenant)
+  };
+}
+
+/** Changements de retouche : une valeur null retire le champ (retour au choix automatique). */
+export type Changements<T> = { [K in keyof T]?: T[K] | null };
+
+function fusionner<T extends object>(avant: T | undefined, changements: Changements<T>): T | undefined {
+  const suivant: Record<string, unknown> = { ...(avant || {}) };
+  for (const [k, v] of Object.entries(changements)) {
+    if (v === null || v === undefined) delete suivant[k];
+    else suivant[k] = v;
+  }
+  return Object.keys(suivant).length ? (suivant as T) : undefined;
+}
+
+function avecEntree<T>(table: Record<string, T>, cle: string, valeur: T | undefined): Record<string, T> {
+  const copie = { ...table };
+  if (valeur === undefined) delete copie[cle];
+  else copie[cle] = valeur;
+  return copie;
+}
+
+/**
+ * Retouche un temps du plan (durée, plan de caméra, coupe), repéré par sa clé stable.
+ * Une retouche qui ne change rien ne crée pas d'étape d'annulation.
+ */
+export function retoucherTemps(cle: string, changements: Changements<RetoucheTemps>, description: string,
+                               options: { fusion?: string; maintenant?: Date } = {}): Commande {
+  return {
+    type: 'retoucher-temps',
+    description,
+    fusion: options.fusion,
+    appliquer: p => {
+      const avant = p.retouches.temps[cle];
+      const apres = fusionner(avant, changements);
+      if (JSON.stringify(avant) === JSON.stringify(apres)) return p;
+      return touche(p, { retouches: { ...p.retouches, temps: avecEntree(p.retouches.temps, cle, apres) } }, options.maintenant || new Date());
+    }
+  };
+}
+
+/** Retouche une scène (décor, éclairage, positions de départ), repérée par son numéro d'ordre. */
+export function retoucherScene(index: number, changements: Changements<RetoucheScene>, description: string,
+                               options: { fusion?: string; maintenant?: Date } = {}): Commande {
+  const cle = String(index);
+  return {
+    type: 'retoucher-scene',
+    description,
+    fusion: options.fusion,
+    appliquer: p => {
+      const avant = p.retouches.scenes[cle];
+      const apres = fusionner(avant, changements);
+      if (JSON.stringify(avant) === JSON.stringify(apres)) return p;
+      return touche(p, { retouches: { ...p.retouches, scenes: avecEntree(p.retouches.scenes, cle, apres) } }, options.maintenant || new Date());
+    }
+  };
+}
+
+/** Efface toutes les retouches : on revient au plan entièrement automatique. */
+export function effacerRetouches(maintenant = new Date()): Commande {
+  return {
+    type: 'effacer-retouches',
+    description: 'revenir au plan automatique',
+    appliquer: p => (Object.keys(p.retouches.temps).length || Object.keys(p.retouches.scenes).length)
+      ? touche(p, { retouches: { temps: {}, scenes: {} } }, maintenant) : p
   };
 }
 

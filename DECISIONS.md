@@ -18,6 +18,9 @@ Statuts : **VALIDÉ (utilisateur)** = choisi ou confirmé explicitement par l'ut
 | U8 | Ordre des phases : 0 → 3a → 1 → (2, 3b, 4…) | « Oui fusionne et lance la phase 3a », puis phase 1 |
 | U9 | Export MP4 actuel (~1 min) et voix Piper jugés satisfaisants | « Temps d'export: 1 minute, oui et les voix Piper sont bien » |
 | U10 | Kaito est le personnage de l'utilisateur ; l'assistant l'exporte lui-même | Demande d'export de Kaito |
+| U11 | Kaito : **option A** — l'utilisateur stylise Kaito dans Blender (tête ≥ 16 %), pas d'exception ni de stylisation automatique | « Option A et lance la phase 2 » |
+| U12 | Fusion de 628d52b + passation dans `main` | « Oui fusionne dans main » |
+| U13 | Phase 2 lancée (après la phase 1) | « lance la phase 2 » |
 
 ## Choix techniques adoptés (en place, testés)
 
@@ -41,14 +44,18 @@ Statuts : **VALIDÉ (utilisateur)** = choisi ou confirmé explicitement par l'ut
 | T16 | Seules erreurs bloquantes à l'import : squelette + 100 % cartoon ; le reste en avertissements | Ne pas bloquer l'utilisateur |
 | T17 | Tests : node:test via tsx, Playwright e2e (Chromium swiftshader), unittest Python avec `bpy==5.2.3` | Vérification automatisée sans Blender graphique |
 | T18 | Langue : français partout (UI, identifiants, docs) | Cohérence avec l'existant |
+| T19 | Phase 2 : le plan automatique reste la base ; les corrections manuelles sont des **retouches** stockées dans le projet (v2) et appliquées par `construirePlan` | Le réalisateur garde le contrôle sans perdre la génération automatique |
+| T20 | Clé d'un temps tirée de son contenu (`scène|type|contenu|occurrence`), pas du numéro de ligne ; retouches orphelines conservées et signalées | Éditer le scénario ailleurs ne casse pas les retouches |
+| T21 | Interface phase 2 en DOM direct (pas de React/Vite) ; glisser = aperçu immédiat puis **une** commande au relâchement | Double-clic conservé ; une étape d'annulation par geste |
+| T22 | Une réplique ne peut pas être plus courte que sa voix Piper | Éviter le chevauchement des voix |
 
 ## Propositions EN ATTENTE (ne pas considérer comme décidées)
 
 | # | Sujet | Options | Ma recommandation |
 |---|---|---|---|
-| P1 | Kaito ne respecte pas la bible (tête 14 % < 16 %, proportions réalistes MPFB) | **A** styliser dans Blender (recommandé) ; **B** exception à la bible pour Kaito ; **C** stylisation automatique par le studio (uniquement avec accord explicite) | A |
-| P2 | Fusion de 628d52b (+ passation) dans `main` | Fusionner / attendre | Fusionner après accord |
+| P1 | ~~Kaito et la bible~~ → **tranché : option A (U11)** | — | — |
+| P2 | Fusion de la phase 2 étape 1 dans `main` | Fusionner / attendre | Fusionner après accord |
 | P3 | Textures de Kaito | L'utilisateur empaquette (Fichier → Données externes → Empaqueter les ressources) et renvoie le `.blend` | — action utilisateur |
 | P4 | Cheveux de Kaito (courbes non exportables) | Convertir en maillage dans Blender | — action utilisateur |
 | P5 | Phase 4 (IA d'interprétation) : règles + LLM local facultatif | Faisabilité LLM local seulement estimée (8 Go RAM) | Commencer par des règles ; tester un LLM local avant de décider |
-| P6 | Phase suivante | Phase 2 (timeline/UI) prévue en premier dans la feuille de route de `docs/ETUDE-TECHNIQUE.md` | Phase 2, sauf avis contraire de l'utilisateur |
+| P6 | Suite de la phase 2 | Étape 2 (réordonner répliques/actions, déplacements en cours de scène, cadrages par format) ou phase 3b / 4 | Non tranché |

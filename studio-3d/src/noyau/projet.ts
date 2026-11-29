@@ -7,7 +7,7 @@
  */
 
 export const FORMAT_PROJET = 'studio-projet';
-export const VERSION_PROJET = 1;
+export const VERSION_PROJET = 2;
 
 export type FormatImage = '16:9' | '9:16';
 export type MoteurVoix = 'aucune' | 'navigateur' | 'piper';
@@ -23,6 +23,41 @@ export interface ReglagesProjet {
   resolution: string;
 }
 
+/** Cadrage choisi à la main pour un temps (types : voir TYPES_CADRE du réalisateur). */
+export interface CadreRetouche {
+  type: string;
+  sujet?: string | null;
+  cible?: string | null;
+}
+
+/** Retouches d'un temps du plan (réplique, action, pause, établissement, titre, fin), repéré par sa clé stable. */
+export interface RetoucheTemps {
+  /** Durée imposée en secondes. */
+  duree?: number;
+  /** Plan de caméra imposé (remplace le choix automatique et ses plans de réaction). */
+  plan?: CadreRetouche;
+  /** Coupe : à la fraction k (0–1) du temps, on passe sur un second plan. */
+  coupe?: { k: number; plan: CadreRetouche };
+}
+
+/** Retouches d'une scène, repérée par son numéro d'ordre (0, 1, 2…). */
+export interface RetoucheScene {
+  decor?: string;
+  eclairage?: string;
+  /** Positions de départ au sol [x, z] en mètres, par identifiant de personnage. */
+  positions?: Record<string, [number, number]>;
+}
+
+/** Ce que le réalisateur a changé à la main par rapport au plan automatique. */
+export interface Retouches {
+  temps: Record<string, RetoucheTemps>;
+  scenes: Record<string, RetoucheScene>;
+}
+
+export function retouchesVides(): Retouches {
+  return { temps: {}, scenes: {} };
+}
+
 export interface Projet {
   format: typeof FORMAT_PROJET;
   version: number;
@@ -30,6 +65,8 @@ export interface Projet {
   /** Texte du scénario (syntaxe décrite dans le README). */
   scenario: string;
   reglages: ReglagesProjet;
+  /** Version 2 : corrections manuelles du plan automatique (timeline, caméra, scènes). */
+  retouches: Retouches;
   creeLe: string;
   modifieLe: string;
 }
@@ -54,6 +91,7 @@ export function nouveauProjet(scenario = '', maintenant = new Date()): Projet {
     titre: titreDuScenario(scenario),
     scenario,
     reglages: { ...REGLAGES_PAR_DEFAUT },
+    retouches: retouchesVides(),
     creeLe: date,
     modifieLe: date
   };
@@ -90,7 +128,46 @@ export function valider(objet: unknown): ResultatValidation {
     for (const b of ['sousTitres', 'cinemascope', 'vfx'] as const) if (typeof r[b] !== 'boolean') erreurs.push(`réglage ${b} invalide`);
     if (typeof r.resolution !== 'string' || !/^\d{3,4}x\d{3,4}$/.test(r.resolution)) erreurs.push(`résolution invalide : ${String(r.resolution)}`);
   }
+  erreurs.push(...validerRetouches(o.retouches));
   return { ok: erreurs.length === 0, erreurs };
+}
+
+const estObjet = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+const estNombre = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+
+function validerCadre(c: unknown, ou: string): string[] {
+  if (!estObjet(c) || typeof c.type !== 'string') return [`${ou} : plan invalide`];
+  for (const k of ['sujet', 'cible'] as const) {
+    if (c[k] !== undefined && c[k] !== null && typeof c[k] !== 'string') return [`${ou} : ${k} invalide`];
+  }
+  return [];
+}
+
+function validerRetouches(r: unknown): string[] {
+  if (!estObjet(r) || !estObjet(r.temps) || !estObjet(r.scenes)) return ['retouches manquantes ou invalides'];
+  const erreurs: string[] = [];
+  for (const [cle, x] of Object.entries(r.temps)) {
+    const ou = `retouche « ${cle} »`;
+    if (!estObjet(x)) { erreurs.push(`${ou} invalide`); continue; }
+    if (x.duree !== undefined && (!estNombre(x.duree) || x.duree <= 0)) erreurs.push(`${ou} : durée invalide`);
+    if (x.plan !== undefined) erreurs.push(...validerCadre(x.plan, ou));
+    if (x.coupe !== undefined) {
+      if (!estObjet(x.coupe) || !estNombre(x.coupe.k) || x.coupe.k <= 0 || x.coupe.k >= 1) erreurs.push(`${ou} : coupe invalide`);
+      else erreurs.push(...validerCadre(x.coupe.plan, ou));
+    }
+  }
+  for (const [cle, x] of Object.entries(r.scenes)) {
+    const ou = `retouche de la scène ${cle}`;
+    if (!/^\d+$/.test(cle) || !estObjet(x)) { erreurs.push(`${ou} invalide`); continue; }
+    for (const k of ['decor', 'eclairage'] as const) if (x[k] !== undefined && typeof x[k] !== 'string') erreurs.push(`${ou} : ${k} invalide`);
+    if (x.positions !== undefined) {
+      if (!estObjet(x.positions)) erreurs.push(`${ou} : positions invalides`);
+      else for (const [id, p] of Object.entries(x.positions)) {
+        if (!Array.isArray(p) || p.length !== 2 || !p.every(estNombre)) erreurs.push(`${ou} : position de ${id} invalide`);
+      }
+    }
+  }
+  return erreurs;
 }
 
 /**
@@ -106,11 +183,14 @@ export function migrer(donnees: unknown, maintenant = new Date()): Projet {
   if (typeof o.version !== 'number' || o.version > VERSION_PROJET) {
     throw new Error(`Version de projet non prise en charge (${String(o.version)}) : mets le studio à jour.`);
   }
-  // Version 1 : on complète les réglages absents par les valeurs par défaut (tolérance aux fichiers édités à la main).
+  // Version 1 → 2 : ajout des retouches (vides). Dans tous les cas, on complète les réglages et les
+  // retouches absents par les valeurs par défaut (tolérance aux fichiers édités à la main).
+  const r = o.retouches as Partial<Retouches> | undefined;
   const projet: Projet = {
     ...nouveauProjet(typeof o.scenario === 'string' ? o.scenario : '', maintenant),
     ...o,
     reglages: { ...REGLAGES_PAR_DEFAUT, ...(o.reglages || {}) },
+    retouches: { temps: { ...((r && r.temps) || {}) }, scenes: { ...((r && r.scenes) || {}) } },
     version: VERSION_PROJET,
     format: FORMAT_PROJET
   } as Projet;

@@ -9,7 +9,9 @@ import * as Voix from '../audio/voix.js';
 import * as Atelier from '../personnages/atelier.js';
 import SCENARIO_EXEMPLE from '../scenario/exemple.js';
 import * as Projet from '../noyau/projet.ts';
-import { Historique, modifierScenario, reglerOption, remplacerProjet, changerFormat } from '../noyau/commandes.ts';
+import { Historique, modifierScenario, reglerOption, remplacerProjet, changerFormat, retoucherTemps, retoucherScene, effacerRetouches } from '../noyau/commandes.ts';
+import { creerTimeline } from '../interface/timeline.js';
+import { creerGestionScenes } from '../interface/scenes.js';
 import * as Cadrage from '../scene/cadrage.ts';
 import * as Mp4 from '../export/mp4.ts';
 import { Bibliotheque } from '../bibliotheque/bibliotheque.ts';
@@ -138,9 +140,23 @@ function demarrer() {
 
   // ---------- Génération ----------
 
+  // ---------- Timeline et scènes (phase 2) : les retouches du réalisateur ----------
+  const timeline = creerTimeline({
+    conteneur: $('#timeline'), inspecteur: $('#inspecteur'), zoom: $('#tl-zoom'),
+    nomsPlans: NOMS_PLANS, couleurs: COULEURS_TYPES, sauter: x => sauter(x), temps: () => t,
+    retoucher: (cle, changements, description) => historique.executer(retoucherTemps(cle, changements, description))
+  });
+  const gestionScenes = creerGestionScenes({
+    liste: $('#liste-scenes'), sol: $('#plan-sol'), etat: $('#etat-sol'), reinitialiser: $('#positions-auto'),
+    sauter: x => sauter(x), retouches: () => historique.projet.retouches,
+    retoucher: (index, changements, description) => historique.executer(retoucherScene(index, changements, description))
+  });
+  let retouchesAppliquees = null;
+
   function generer() {
     const scenario = ScenarioParser.analyser(historique.projet.scenario);
-    plan = Director.construirePlan(scenario, { durees: dureesVoix() });
+    retouchesAppliquees = historique.projet.retouches;
+    plan = Director.construirePlan(scenario, { durees: dureesVoix(), retouches: retouchesAppliquees });
     plateau.charger(plan);
     attribuerVoix();
     const manquantes = construirePiste();
@@ -153,6 +169,11 @@ function demarrer() {
     t = Math.min(t, plan.duree);
     afficherDecoupage();
     afficherMessages(scenario);
+    timeline.afficher(plan);
+    gestionScenes.afficher(plan);
+    const n = Object.keys(retouchesAppliquees.temps).length + Object.keys(retouchesAppliquees.scenes).length;
+    $('#tout-automatique').disabled = n === 0;
+    $('#etat-retouches').textContent = n ? `${n} retouche${n > 1 ? 's' : ''} du réalisateur appliquée${n > 1 ? 's' : ''} au plan automatique.` : 'Plan entièrement automatique.';
     rendre(0);
   }
 
@@ -199,10 +220,10 @@ function demarrer() {
       li.innerHTML = `<button type="button">
           <span class="tc">${formaterTemps(b.debut)}</span>
           <span class="type" style="background:${COULEURS_TYPES[b.type]}">${NOMS_PLANS[b.plan.type] || b.plan.type}</span>
-          <span class="desc">${echapper(b.description)}${b.emotion && b.emotion !== 'neutre' ? ` <em>(${b.emotion})</em>` : ''}${b.coupes && b.coupes.length > 1 ? ' <em>+ réaction</em>' : ''}</span>
+          <span class="desc">${b.retouche ? '✎ ' : ''}${echapper(b.description)}${b.emotion && b.emotion !== 'neutre' ? ` <em>(${b.emotion})</em>` : ''}${b.coupes && b.coupes.length > 1 ? ' <em>+ réaction</em>' : ''}</span>
           ${sc && b.type === 'etablissement' ? `<span class="lieu">Sc. ${sc.numero} · ${echapper(sc.nomDecor)}</span>` : ''}
         </button>`;
-      li.querySelector('button').addEventListener('click', () => sauter(b.debut + 0.01));
+      li.querySelector('button').addEventListener('click', () => { sauter(b.debut + 0.01); timeline.selectionner(b.cle); });
       listeDecoupage.appendChild(li);
     });
   }
@@ -216,6 +237,8 @@ function demarrer() {
     curseur.value = t;
     affichageTemps.textContent = `${formaterTemps(t)} / ${formaterTemps(plan.duree)}`;
     tete.style.left = (t / plan.duree * 100) + '%';
+    timeline.placerTete(t);
+    gestionScenes.suivre(t);
     const actif = info && info.temps ? plan.temps.indexOf(info.temps) : -1;
     if (actif !== indexActif) {
       listeDecoupage.querySelectorAll('li.actif').forEach(e => e.classList.remove('actif'));
@@ -539,6 +562,8 @@ function demarrer() {
     if (origine !== 'execution' || editeur.value !== projet.scenario) {
       if (editeur.value !== projet.scenario) { editeur.value = projet.scenario; arreter(); t = 0; generer(); }
     }
+    // Retouche (timeline, caméra, scènes) ou son annulation : le plan est recalculé, la tête de lecture reste en place.
+    if (projet.retouches !== retouchesAppliquees) { const garde = t; arreter(); generer(); sauter(garde); }
     mettreAJourHistorique();
     clearTimeout(minuteurSauvegarde);
     minuteurSauvegarde = setTimeout(() => {
@@ -547,6 +572,7 @@ function demarrer() {
   });
   appliquerReglages(historique.projet.reglages);
   mettreAJourHistorique();
+  $('#tout-automatique').addEventListener('click', () => historique.executer(effacerRetouches()));
   $('#export-video').addEventListener('click', exporterMp4);
   $('#annuler-export').addEventListener('click', () => { if (exportEnCours) exportEnCours.abort(); });
   $('#export-image').addEventListener('click', exporterImage);
@@ -666,7 +692,7 @@ function demarrer() {
   requestAnimationFrame(boucle);
 
   // Accès pour le débogage et les tests automatisés.
-  racine.studio = { generer, jouer, arreter, sauter, historique, bibliotheque, get plan() { return plan; }, get t() { return t; } };
+  racine.studio = { generer, jouer, arreter, sauter, historique, bibliotheque, timeline, scenes: gestionScenes, get plan() { return plan; }, get t() { return t; } };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

@@ -236,7 +236,50 @@
     #atelier-canvas { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 8px; }
     #atelier-etat { margin: 8px 0 0; color: var(--encre-douce); font-size: 0.9rem; min-height: 1.2em; }
 
+    /* ---------- Timeline multipiste, inspecteur, scènes (phase 2) ---------- */
+    .entete-panneau { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+    .entete-panneau h2 { margin: 0 auto 0 0; }
+    .entete-panneau select, .entete-panneau button { padding: 5px 10px; font-size: 0.85rem; }
+    #etat-retouches { color: var(--encre-douce); font-size: 0.82rem; margin: 0; }
+    #timeline { overflow-x: auto; overflow-y: hidden; background: #100e14; border-radius: 6px; padding-bottom: 4px; position: relative; }
+    .tl-piste { display: flex; min-height: 26px; border-bottom: 1px solid #221e2a; }
+    .tl-nom { position: sticky; left: 0; z-index: 3; flex: 0 0 96px; background: #17141d; color: var(--encre-douce);
+              font-size: 0.75rem; padding: 5px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--bordure); }
+    .tl-zone { position: relative; flex: 0 0 auto; }
+    .tl-regle { min-height: 20px; }
+    .tl-regle .tl-zone { cursor: pointer; }
+    .tl-graduation { position: absolute; top: 3px; font-size: 0.68rem; color: #6d6579; border-left: 1px solid #3a3445; padding-left: 3px; }
+    .tl-bloc { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; overflow: hidden; font-size: 0.7rem; line-height: 18px;
+               padding: 0 4px; white-space: nowrap; text-overflow: ellipsis; color: #fff; cursor: pointer; box-sizing: border-box; }
+    .tl-scene { background: #2c3e48; color: #cfe6ee; cursor: default; }
+    .tl-plan { display: flex; padding: 0; background: var(--couleur); border: 1px solid rgba(0,0,0,.4); }
+    .tl-coupe { display: block; height: 100%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid rgba(0,0,0,.45); }
+    .tl-coupe.reaction { background: rgba(255,255,255,.12); }
+    .tl-poignee { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize; background: rgba(255,255,255,.25); }
+    .tl-replique { background: #7b3f98; }
+    .tl-action { background: #c27c2c; }
+    .tl-deplacement { top: auto; bottom: 1px; height: 4px; padding: 0; background: #6fcf97; cursor: default; }
+    .tl-lumiere { background: #4d4226; color: #f5e3a8; cursor: default; }
+    .tl-bloc.retouche { outline: 2px dashed #f2c94c; outline-offset: -2px; }
+    .tl-bloc.choisi { box-shadow: 0 0 0 2px #fff inset; }
+    .tl-tete { position: absolute; top: 0; width: 2px; background: #fff; pointer-events: none; z-index: 2; }
+    .grille-edition { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    #inspecteur .tl-titre { margin: 0 0 10px; font-size: 0.88rem; }
+    .tl-champs { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 0.86rem; margin-bottom: 8px; }
+    .tl-champs select, .tl-champs input, #liste-scenes select { padding: 5px 8px; font-size: 0.84rem; }
+    .tl-champs input { width: 80px; background: var(--panneau-clair); color: var(--encre); border: 1px solid var(--bordure); border-radius: 6px; }
+    .badge { display: inline-block; font-size: 0.72rem; padding: 1px 7px; border-radius: 10px; background: #f2c94c; color: #222; margin-left: 6px; }
+    .badge.auto { background: #3a3445; color: var(--encre-douce); }
+    #liste-scenes { list-style: none; margin: 0 0 10px; padding: 0; font-size: 0.84rem; max-height: 200px; overflow-y: auto; }
+    #liste-scenes li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--bordure); }
+    #liste-scenes li.active { background: var(--panneau-clair); }
+    #liste-scenes .entete { flex: 1 1 140px; color: var(--encre-douce); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #liste-scenes button { padding: 4px 9px; font-size: 0.8rem; }
+    #plan-sol { display: block; width: 100%; height: auto; border-radius: 6px; touch-action: none; cursor: grab; }
+    #etat-sol { color: var(--encre-douce); font-size: 0.82rem; margin: 6px 0 0; }
+
     @media (max-width: 1000px) {
+      .grille-edition { grid-template-columns: 1fr; }
       main { grid-template-columns: 1fr; padding: 16px; }
       .grille-bas { grid-template-columns: 1fr; }
       textarea { min-height: 300px; }
@@ -366,6 +409,37 @@
         </div>
         <p id="etat-voix" role="status"></p>
         <p id="etat-export" role="status"></p>
+      </div>
+
+      <div class="panneau">
+        <div class="entete-panneau">
+          <h2>Timeline</h2>
+          <p id="etat-retouches" role="status"></p>
+          <label>Zoom <select id="tl-zoom">
+            <option value="12">Vue d'ensemble</option>
+            <option value="24" selected>Normal</option>
+            <option value="48">Détail</option>
+          </select></label>
+          <button type="button" id="tout-automatique" title="Efface toutes les retouches (annulable)">Tout remettre en automatique</button>
+        </div>
+        <div id="timeline"></div>
+        <p class="aide" style="margin-top:8px">Clique un plan pour le modifier ; glisse son bord droit pour changer sa durée. Les plans retouchés sont encadrés en pointillés. Tout est annulable (Ctrl + Z).</p>
+      </div>
+
+      <div class="grille-edition">
+        <div class="panneau">
+          <h2>Plan sélectionné</h2>
+          <div id="inspecteur"></div>
+        </div>
+        <div class="panneau">
+          <div class="entete-panneau">
+            <h2>Scènes</h2>
+            <button type="button" id="positions-auto" disabled>Positions automatiques</button>
+          </div>
+          <ul id="liste-scenes"></ul>
+          <canvas id="plan-sol" width="560" height="300" aria-label="Plan au sol de la scène : positions de départ des personnages"></canvas>
+          <p id="etat-sol" role="status"></p>
+        </div>
       </div>
 
       <div class="grille-bas">

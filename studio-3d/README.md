@@ -24,6 +24,7 @@ Le code source est dans `src/`, organisé par module :
 | `src/outils/` | Diagnostic de la machine |
 | `src/bibliotheque/` | Bibliothèque des personnages Blender (dossier surveillé, manifeste) |
 | `blender/` | Extension Blender (Python) : vérification et export des personnages |
+| `src/interface/` | Timeline multipiste, inspecteur de plan, gestionnaire de scènes et plan au sol (phase 2) |
 | `src/app/` | Interface du studio |
 
 Il faut [Node.js](https://nodejs.org) (gratuit). Dans `studio-3d/` :
@@ -41,6 +42,20 @@ Le dossier `dist/` est versionné : le studio reste utilisable par un simple dou
 ## Projets
 
 Un projet (`.studio.json`) contient le scénario et les réglages. Il est versionné : un fichier ancien est migré automatiquement à l'ouverture. Chaque modification passe par une commande, ce qui permet de l'annuler (↶, `Ctrl + Z`) et de la rétablir (↷, `Ctrl + Y`). Le projet en cours est enregistré automatiquement dans le navigateur. « Enregistrer le projet » le télécharge, « Ouvrir… » accepte un projet `.studio.json` ou un scénario `.txt`.
+
+## Timeline et retouches du réalisateur (phase 2)
+
+Le réalisateur automatique **propose** un plan de tournage ; tu le corriges à la main, sans toucher au scénario :
+
+| Où | Ce que tu peux faire |
+|---|---|
+| **Timeline** | Pistes Scènes, Caméra, une piste par personnage (répliques, actions, déplacements), Lumière. Clique un plan pour le sélectionner ; **glisse son bord droit** pour changer sa durée. Trois niveaux de zoom. |
+| **Plan sélectionné** | Type de plan (large, à deux, champ/contrechamp, moyen, gros plan, plongée, contre-plongée, travelling), sujet, second personnage, durée exacte, **coupe** à la tête de lecture (la suite du plan passe sur un second cadrage), retour à l'automatique. |
+| **Scènes** | Décor et lumière de chaque scène (ou automatique), **plan au sol** : glisse un personnage pour choisir sa place de départ. |
+
+Les retouches sont enregistrées dans le projet (`.studio.json` version 2, champ `retouches`), annulables une par une et signalées (pointillés jaunes, ✎ dans le découpage). Elles sont repérées par le **contenu** du plan, pas par son numéro de ligne : ajouter une réplique ailleurs ne les déplace pas. Si tu réécris une réplique retouchée, sa retouche est conservée mais signalée comme sans effet dans « Analyse ». « Tout remettre en automatique » efface toutes les retouches (annulable aussi).
+
+Une réplique ne peut pas devenir plus courte que sa voix neuronale. Les personnages qui entrent en cours de scène ne se placent pas sur le plan au sol : leur trajet vient de l'action « entre ».
 
 ## Chaîne de fabrication
 
@@ -188,8 +203,8 @@ Chaque changement de format est une commande : on l'annule en une étape.
 - Dans mon environnement de test, l'encodeur H.264 logiciel de Chromium marque la vidéo en couleurs « pleine plage » (`yuvj420p`). Ce format est valide, mais je n'ai pas vérifié ce que produit l'encodeur matériel de ta carte graphique, ni comment TikTok le traite.
 - Les voix neuronales demandent une connexion Internet pour le premier téléchargement, et quelques secondes de calcul par réplique. Piper ne règle pas directement la hauteur de voix : le studio la module légèrement par la vitesse de lecture.
 - Il n'y a ni musique ni bruitages.
-- Les personnages et les décors sont modélisés par le code, à partir de formes simples (sphères, capsules, cônes). On ne peut pas importer de modèles faits dans Blender ou Maya, et le niveau de détail reste celui d'une figurine, loin d'un film de grand studio.
-- Les déformations sont celles d'un rig articulé : articulations rigides, squash and stretch appliqué à tout le corps, blend shapes sur la bouche. Il n'y a pas de peau déformée par un squelette (skinning) : les coudes et genoux sont des volumes qui pivotent.
+- Les personnages et décors **intégrés** sont modélisés par le code, à partir de formes simples (sphères, capsules, cônes), avec un rig articulé (articulations rigides, pas de skinning). Les personnages **importés de Blender** ont un vrai squelette avec skinning (voir « Personnages créés dans Blender »). Les décors ne s'importent pas encore.
+- Timeline (phase 2, première étape) : on ne peut pas encore déplacer ou réordonner une réplique ou une action dans la timeline (on le fait dans le scénario), ni manipuler directement la vue 3D, ni retoucher les déplacements en cours de scène. Il n'y a pas encore de bibliothèque de décors et d'objets.
 - L'analyse des actions repose sur une liste de verbes : une phrase non reconnue devient un plan d'ambiance, et le panneau « Analyse » l'indique.
 - L'export MP4 se fait image par image, donc sans saut d'image. Sa durée dépend de la machine : il est rapide avec une carte graphique, lent sans (environ 6 minutes pour 13 secondes de vidéo dans mon environnement de test, qui n'a pas de carte graphique). La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
 - La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.

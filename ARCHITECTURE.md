@@ -78,6 +78,8 @@ src/
   bibliotheque/bibliotheque.ts  classe Bibliotheque (IndexedDB 'studio3d-bibliotheque')
   bibliotheque/manifeste.ts     FORMAT_MANIFESTE 'studio-personnage/1', FORMAT_SQUELETTE 'studio-humanoide/1',
                          OS_OBLIGATOIRES, valider
+  interface/timeline.js  creerTimeline (timeline multipiste + inspecteur du plan) — phase 2
+  interface/scenes.js    creerGestionScenes (liste des scènes, décor/lumière, plan au sol, pointEcran) — phase 2
   audio/voix.js          PROSODIE, PIPER_VOIX, attribuer, creerMoteurNavigateur, creerMoteurPiper, creerPiste
   outils/diagnostic.js   profiler, lancer ; outils/diagnostic-page.js
 blender/
@@ -115,6 +117,11 @@ personnages.js 546, atelier.js 182, rig-importe.ts 416, bibliotheque.ts 185, voi
   cinemascope, vfx, resolution}}`. Défaut : 16:9, navigateur, true, true, true, 1280x720.
 - Toute modification passe par une `Commande` pure exécutée par `Historique` (limite 200, fusion des frappes
   à 1500 ms). Sauvegarde auto localStorage `studio3d.projet` (migration depuis `studio3d.scenario`).
+
+### 4.2 bis Retouches (phase 2)
+- Projet v2 : `retouches.temps[cle]` = `{duree?, plan?, coupe?{k, plan}}`, `retouches.scenes["<index>"]` = `{decor?, eclairage?, positions?}`.
+- `construirePlan(scenario, {durees, retouches})` les applique ; clé d'un temps : `<scène|*>|<type>|<contenu>|<occurrence>`.
+- Interface → `retoucherTemps` / `retoucherScene` / `effacerRetouches` → `Historique` → `generer()` (tête de lecture conservée).
 
 ### 4.3 Rendu (`stage.js`)
 - API : `charger`, `rendre(t, dt)`, `redimensionner`, `reglerOptions({sousTitres, cinemascope, nomsLocuteurs,

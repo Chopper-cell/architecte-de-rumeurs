@@ -30,7 +30,7 @@ Le fichier `index.html` à la racine est un jeu antérieur (« L'Architecte de R
 ## Commandes (depuis `studio-3d/`)
 ```bash
 npm ci
-npm run verifier        # typecheck + 53 tests + build
+npm run verifier        # typecheck + 63 tests + build
 npm run test:e2e        # build + Playwright (Chromium du conteneur)
 npm run build           # régénère dist/ (À COMMITER : l'app s'ouvre par double-clic, sans serveur)
 python3 -m unittest discover -s blender/tests   # 14 tests, nécessite pip install bpy==5.2.3
@@ -38,10 +38,11 @@ python3 blender/empaqueter.py                   # régénère blender/studio3d_e
 ```
 
 ## Conventions de code
-- Identifiants, UI et docs en français. Nouveaux modules en TypeScript strict ; JS hérité accepté (allowJs).
+- Identifiants, UI et docs en français. Logique nouvelle en TypeScript strict ; JS hérité accepté (allowJs). Exception assumée : les modules d'interface DOM de `src/interface/` sont en JavaScript (comme `app.js`).
 - Rendu **déterministe** : l'image ne dépend que du document et de `t` (ne pas introduire `Math.random()` non seedé ni l'horloge réelle dans le rendu).
 - Toute modification du document passe par une `Commande` (`src/noyau/commandes.ts`) pour l'annulation.
-- Format de document : `studio-projet` v1 ; toute évolution = incrément de version + `migrer`.
+- Format de document : `studio-projet` v2 (champ `retouches`) ; toute évolution = incrément de version + `migrer`.
+- Phase 2 : les corrections manuelles du plan sont des retouches (`retoucherTemps`, `retoucherScene`) appliquées par `construirePlan(…, { retouches })` ; ne pas modifier le plan généré directement.
 - Manifeste personnage `studio-personnage/1`, squelette `studio-humanoide/1`.
 - Après chaque changement : tests verts, `dist/` reconstruit, docs mises à jour.
 

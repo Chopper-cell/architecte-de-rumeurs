@@ -21,6 +21,7 @@ Phase 3a TikTok d'abord : cadrage 9:16 automatique, sous-titres TikTok, export M
          sur le moteur actuel (scènes générées, pas encore éditables) ✔
 Phase 1  Pont Blender 5.2 → studio ✔
 Phase 2  Document de scène, timeline et interface pro (le 9:16 devient éditable)
+         étape 1 ✔ (retouches, timeline, inspecteur, scènes, plan au sol) ; suite : voir bilan
 Phase 3b Montage, transitions, corrections de cadrage par format
 Phase 4+ IA d'interprétation (règles + modèle local facultatif), interactions, séries, R&D
 ```
@@ -436,6 +437,14 @@ Reste à faire :
 - Manipulations directes : déplacer un personnage, changer un plan, couper un clip.
 
 **Critère de fin :** une scène générée, modifiée à la main, enregistrée puis rouverte, est identique, et l'annulation fonctionne sur chaque type de modification.
+
+**Bilan de la phase 2, étape 1 (terminée le 2026-11-29).** Le critère de fin est atteint pour les retouches livrées, vérifié par le test de bout en bout (`tests/e2e/fumee.cjs`) : 7 types de modification (plan imposé, durée saisie, coupe, durée glissée dans la timeline, décor, éclairage, position au sol), annulation une à une 7/7, projet enregistré puis rouvert identique, retour à l'automatique.
+- Document **version 2** : champ `retouches` (`temps` par clé stable tirée du contenu, `scenes` par numéro d'ordre), migration automatique des fichiers v1.
+- Le réalisateur automatique est devenu un **générateur de propositions** : `construirePlan(scenario, { retouches })` applique les corrections ; sans retouche, le plan est strictement identique (test unitaire).
+- Interface : timeline multipiste (scènes, caméra, une piste par personnage, lumière, 3 zooms), inspecteur du plan sélectionné, gestionnaire de scènes avec plan au sol.
+- Choix techniques : pas de React ni de Vite (le DOM direct suffit, l'ouverture par double-clic est conservée) ; modules d'interface en JavaScript (`src/interface/`), logique du document en TypeScript strict.
+
+**Reste à faire pour clore toute la phase 2 :** bibliothèques de décors et d'objets (aucun objet n'existe encore) ; déplacer ou réordonner une réplique ou une action dans la timeline ; retoucher les déplacements en cours de scène ; manipulation directe dans la vue 3D ; cadrages retouchés séparément en 16:9 et 9:16 (aujourd'hui, une retouche vaut pour les deux formats, adaptée automatiquement).
 
 ### Phase 3 — Double format et export MP4 [R / E] · taille L
 - **Solveur de caméra par format** (16:9 et 9:16) à partir des intentions de cadrage, avec corrections par format.
