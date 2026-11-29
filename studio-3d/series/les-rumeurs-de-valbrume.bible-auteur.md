@@ -1,6 +1,6 @@
 # Les Rumeurs de Valbrume — bible de la série
 
-_Exportée le 2026-11-30 · mode série · 20 chapitre(s)._
+_Exportée le 2026-11-29 · mode série · 20 chapitre(s)._
 
 **Logline** : En 2041, dans un village coupé du réseau par une brume tenace, trois amis découvrent que les rumeurs qui divisent Valbrume sont fabriquées… et que la brume elle-même cache un secret.
 
@@ -430,13 +430,21 @@ Modèle 3D : `PERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c
 
 Compréhension du spectateur : aucune
 
+**Indices** :
+- ch-3 : Une lumière verte glisse dans la brume.
+- ch-3 : Nadia a une peur excessive de la brume.
+
 **Vérité** : La brume est produite par Nébule, un prototype d'Helix Climat enterré sous le moulin, qui tourne seul depuis l'incendie de 2021.
 
 **Savent** : Iris ; Lucas
 
 ### Qui est l'Architecte, l'inconnu qui fabrique les rumeurs ?
 
-Compréhension du spectateur : aucune
+Compréhension du spectateur : soupçons
+
+**Indices** :
+- ch-4 : Un bourdonnement mécanique précède la voix (Bruno y reconnaît un drone d'Helix).
+- ch-5 : La voix est un montage : le maire a été enregistré avant lundi (la cloche).
 
 **Vérité** : Lucas Ferrand, le père de Chloé, caché dans les ruines du moulin.
 
@@ -519,7 +527,7 @@ Compréhension du spectateur : aucune
 - objet_gagne — Alice : Billet triangulaire : « Demande-lui où il était en 2021. »
 - lieu — Alice : Place du village, nuit.
 
-### Chapitre 2 — Le démenti (brouillon)
+### Chapitre 2 — Le démenti (validé, v1)
 
 **Objectif** : Montrer la force de la rumeur ; présenter Chloé.
 
@@ -568,43 +576,155 @@ Compréhension du spectateur : aucune
 - lieu — Chloé : Place du village, matin.
 - lieu — Alice : Place du village, matin.
 
-### Chapitre 3 — Le premier numéro (idée)
+### Chapitre 3 — Le premier numéro (brouillon)
 
 **Objectif** : Montrer le défaut d'Alice et la pression de la faillite.
 
-**Lien avec le précédent** : Suite directe du chapitre 2 « Le démenti ».
+**Résumé** : Le soir même, à la rédaction de L'Écho, Alice prépare sa une : « La voix du maire ». Bruno lui demande de vérifier ; elle refuse, la faillite approche. Dans la rue, Nadia gronde Chloé, rentrée tard dans la brume. Restée seule, Chloé aperçoit une lumière verte qui glisse dans la brume.
+
+**Lien avec le précédent** : Le soir du chapitre 2 : Alice a rencontré Chloé le matin et a passé la journée à préparer sa une.
 
 **Accroche** : La rotative de L'Écho s'emballe.
 
 **Événement principal** : Alice publie la phrase ; Bruno lui dit de vérifier ; Nadia gronde Chloé pour être sortie dans la brume.
 
+**Conflit** : Alice (l'urgence de la une) contre Bruno (la prudence) ; Chloé contre l'inquiétude de sa mère.
+
+**Obstacles** : La faillite de L'Écho dans dix jours ; L'interdiction de Nadia
+
+**Évolution des personnages** :
+- Alice cède à son défaut : elle publie sans vérifier.
+- Nadia montre une peur excessive de la brume (indice).
+- Chloé, curieuse et frondeuse, voit ce que les autres ne voient pas.
+
+**Informations** : L'Écho a dix jours avant la faillite. ; Nadia a peur de la brume.
+
+**Indices** :
+- La peur de Nadia (elle sait que Lucas se cache dans la brume)
+- La lumière verte (drone : volé à Helix par Lucas)
+
+**Climax** : « La voix du maire. » Point. — Alice ignore Bruno.
+
+**Conclusion** : La une partira à l'impression.
+
 **Cliffhanger** (apparition mystérieuse) : Une lumière verte flotte dans la brume.
 
-### Chapitre 4 — Ce que la machine entend (idée)
+**Conséquences** :
+- Le maire va réagir à la une (chapitre 4).
+- Chloé cherchera l'origine de la lumière verte.
+
+**Effets sur le monde** :
+- evenement : L'Écho prépare une une non vérifiée : « La voix du maire ».
+- emotion — Alice : Déterminée, sourde aux conseils de Bruno.
+- relation — Bruno : Inquiet de son imprudence. (avec Alice)
+- emotion — Nadia : Inquiète, sèche ; peur de la brume.
+- relation — Chloé : Agacée par l'interdiction. (avec Nadia)
+- apprend — Chloé : Une lumière verte flotte dans la brume.
+- lieu — Alice : Rédaction de L'Écho, nuit.
+- lieu — Chloé : Rue des Lilas, nuit.
+
+### Chapitre 4 — Ce que la machine entend (brouillon)
 
 **Objectif** : Première analyse ; premier indice sur Bruno.
 
-**Lien avec le précédent** : Suite directe du chapitre 3 « Le premier numéro ».
+**Résumé** : Le lendemain, dans l'atelier de Bruno, Chloé lui fait écouter son enregistrement : un bourdonnement précède la voix. Rivalité de bricoleurs. Bruno passe le son sur son analyseur… et se fige. Alice arrive : le maire veut porter plainte contre L'Écho. À Chloé qui demande s'il connaît ce bruit, Bruno répond « Connais pas ce bruit » et se détourne.
+
+**Lien avec le précédent** : Lendemain de la une du chapitre 3 : le maire réagit ; Chloé enquête sur ce qu'elle a entendu et vu.
 
 **Accroche** : Un spectre sonore sur l'écran de Chloé.
 
 **Événement principal** : Rivalité Chloé–Bruno ; Bruno reconnaît un moteur de drone dans le bourdonnement.
 
-**Indices** : La main de Bruno qui tremble
+**Conflit** : Chloé contre Bruno (rivalité) ; Alice contre le maire (la plainte).
+
+**Obstacles** : Bruno refuse de prêter son matériel ; La plainte du maire
+
+**Évolution des personnages** :
+- Bruno ment pour la première fois devant ses amis.
+- Alice subit la conséquence de sa une non vérifiée.
+
+**Informations** :
+- Un bourdonnement mécanique précède la fausse voix.
+- Le maire veut porter plainte contre L'Écho.
+
+**Indices** :
+- Bruno reconnaît le moteur d'un drone (il a travaillé dix ans sur ceux d'Helix).
+
+**Climax** : Bruno se fige en écoutant le bourdonnement.
+
+**Conclusion** : Bruno ment et se détourne.
 
 **Cliffhanger** (indice) : « Connais pas ce bruit. » La main de Bruno tremble.
 
-### Chapitre 5 — Fausse voix (idée)
+**Conséquences** :
+- Chloé prouvera que la voix est fausse (chapitre 5).
+- Le mensonge de Bruno éclatera (chapitres 8 et 13).
+
+**Effets sur le monde** :
+- evenement : Le maire menace L'Écho d'un procès pour la une.
+- apprend — Chloé : Un bourdonnement mécanique précède la fausse voix.
+- apprend — Bruno : Le bourdonnement est celui d'un moteur de drone d'Helix.
+- emotion — Bruno : Troublé ; il ment à ses amis.
+- apprend — Alice : Le maire veut porter plainte contre L'Écho.
+- emotion — Alice : Inquiète pour L'Écho.
+- relation — Chloé : Rivalité de bricoleurs ; elle sent qu'il cache quelque chose. (avec Bruno)
+- lieu — Chloé : Atelier de Bruno, jour.
+- lieu — Alice : Atelier de Bruno, jour.
+
+### Chapitre 5 — Fausse voix (brouillon)
 
 **Objectif** : Tournant de l'acte 1 : la troupe est née.
 
-**Lien avec le précédent** : Suite directe du chapitre 4 « Ce que la machine entend ».
+**Résumé** : Au café du Coin, Chloé fait la preuve : la voix du maire ne respire jamais, et la cloche y sonne neuf coups alors qu'elle est en panne depuis lundi. C'est un montage. Bruno, à contrecœur, explique qu'une machine peut faire dire n'importe quoi à n'importe qui. Alice baptise le coupable « l'Architecte » : la troupe est née. En rentrant, Alice trouve un billet sous sa porte : « Bienvenue dans le jeu, Alice Roussel. »
+
+**Lien avec le précédent** : Suite du chapitre 4 : Chloé a fini l'analyse que Bruno refusait de faire ; la plainte du maire rend la vérité urgente pour Alice.
 
 **Accroche** : « Écoutez : il ne respire jamais. »
 
 **Événement principal** : Chloé prouve que la voix est fausse (et la cloche y sonne, alors qu'elle était en panne) ; Alice baptise l'inconnu « l'Architecte ».
 
+**Conflit** : La vérité (la voix est fausse) contre la une d'Alice (elle l'a publiée comme vraie).
+
+**Obstacles** : Bruno ne veut pas s'impliquer ; Le coupable est invisible
+
+**Évolution des personnages** :
+- Chloé gagne sa place dans le groupe.
+- Alice transforme sa faute en enquête (sans encore rectifier sa une).
+- Bruno accepte malgré lui.
+
+**Informations** :
+- La voix du maire était fausse : aucune respiration, la cloche en panne y sonne.
+- Quelques secondes de voix suffisent à une machine pour imiter quelqu'un (règle du monde).
+
+**Indices** :
+- La cloche (payée : indice du chapitre 1)
+- Celui qui fabrique la voix a enregistré le maire avant lundi.
+
+**Climax** : « La cloche ? Elle est en panne depuis lundi ! »
+
+**Conclusion** : La troupe est née : trouver l'Architecte.
+
 **Cliffhanger** (menace) : Un billet sur la porte d'Alice : « Bienvenue dans le jeu, Alice Roussel. »
+
+**Conséquences** :
+- Course-poursuite derrière un drone (chapitre 6).
+- L'Architecte sait désormais qui enquête.
+
+**Effets sur le monde** :
+- evenement : Chloé prouve que la voix du maire est un montage (aucune respiration ; la cloche en panne y sonne).
+- evenement : Naissance de la troupe : Alice, Bruno et Chloé décident de trouver « l'Architecte ».
+- apprend — Alice : La voix du maire était fausse : un montage.
+- apprend — Bruno : La voix du maire était fausse : un montage.
+- apprend — Chloé : La voix du maire était fausse : un montage.
+- apprend — Josette : La voix du maire était fausse : un montage.
+- objectif — Alice : Trouver l'Architecte.
+- objectif — Bruno : Trouver l'Architecte (à contrecœur).
+- objectif — Chloé : Trouver l'Architecte.
+- relation — Alice : Elle l'admire : la troupe est née. (avec Chloé)
+- relation — Chloé : Il a accepté de l'aider. (avec Bruno)
+- relation — Josette : Elle comprend qu'il était innocent de cette voix. (avec Gérard)
+- objet_gagne — Alice : Billet triangulaire : « Bienvenue dans le jeu, Alice Roussel. »
+- lieu — Alice : Devant L'Écho, rue des Lilas, nuit.
 
 ### Chapitre 6 — Le drone (idée)
 

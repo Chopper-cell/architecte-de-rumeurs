@@ -741,8 +741,17 @@
       {
         "id": "m-1",
         "question": "Pourquoi la brume monte-t-elle chaque soir sur Valbrume ?",
-        "introduitAu": null,
-        "indices": [],
+        "introduitAu": "ch-1",
+        "indices": [
+          {
+            "chapitre": "ch-3",
+            "texte": "Une lumière verte glisse dans la brume."
+          },
+          {
+            "chapitre": "ch-3",
+            "texte": "Nadia a une peur excessive de la brume."
+          }
+        ],
         "faussesPistes": [],
         "verite": "La brume est produite par Nébule, un prototype d'Helix Climat enterré sous le moulin, qui tourne seul depuis l'incendie de 2021.",
         "savent": [
@@ -756,15 +765,24 @@
       {
         "id": "m-2",
         "question": "Qui est l'Architecte, l'inconnu qui fabrique les rumeurs ?",
-        "introduitAu": null,
-        "indices": [],
+        "introduitAu": "ch-1",
+        "indices": [
+          {
+            "chapitre": "ch-4",
+            "texte": "Un bourdonnement mécanique précède la voix (Bruno y reconnaît un drone d'Helix)."
+          },
+          {
+            "chapitre": "ch-5",
+            "texte": "La voix est un montage : le maire a été enregistré avant lundi (la cloche)."
+          }
+        ],
         "faussesPistes": [],
         "verite": "Lucas Ferrand, le père de Chloé, caché dans les ruines du moulin.",
         "savent": [
           "lucas",
           "nadia"
         ],
-        "niveauSpectateur": 0,
+        "niveauSpectateur": 1,
         "resolutionPrevue": "ch. 16–17",
         "resoluAu": null
       },
@@ -949,7 +967,7 @@
         "numero": 2,
         "titre": "Le démenti",
         "saison": "s-1",
-        "statut": "brouillon",
+        "statut": "valide",
         "fiche": {
           "objectif": "Montrer la force de la rumeur ; présenter Chloé.",
           "resume": "Le lendemain matin, le maire dément sur la place ; personne ne le croit. Alice lui pose la question du billet — « Et en 2021, vous étiez où ? » — et il se trouble avant de fuir dans la mairie. Arrive Chloé, la nouvelle, qui cherche du réseau : la veille au soir, elle a enregistré la voix.",
@@ -1111,42 +1129,175 @@
           }
         ],
         "version": 1,
-        "valideLe": null
+        "valideLe": "2026-11-30T14:00:00.000Z"
       },
       {
         "id": "ch-3",
         "numero": 3,
         "titre": "Le premier numéro",
         "saison": "s-1",
-        "statut": "idee",
+        "statut": "brouillon",
         "fiche": {
           "objectif": "Montrer le défaut d'Alice et la pression de la faillite.",
-          "resume": "",
-          "lienPrecedent": "Suite directe du chapitre 2 « Le démenti ».",
-          "situationInitiale": "",
+          "resume": "Le soir même, à la rédaction de L'Écho, Alice prépare sa une : « La voix du maire ». Bruno lui demande de vérifier ; elle refuse, la faillite approche. Dans la rue, Nadia gronde Chloé, rentrée tard dans la brume. Restée seule, Chloé aperçoit une lumière verte qui glisse dans la brume.",
+          "lienPrecedent": "Le soir du chapitre 2 : Alice a rencontré Chloé le matin et a passé la journée à préparer sa une.",
+          "situationInitiale": "Nuit ; Alice et Bruno à la rédaction ; Chloé rentre chez elle dans la brume.",
           "accroche": "La rotative de L'Écho s'emballe.",
           "evenementPrincipal": "Alice publie la phrase ; Bruno lui dit de vérifier ; Nadia gronde Chloé pour être sortie dans la brume.",
-          "conflit": "",
-          "obstacles": [],
-          "evolutionPersonnages": [],
-          "informations": [],
-          "indices": [],
-          "climax": "",
-          "conclusion": "",
+          "conflit": "Alice (l'urgence de la une) contre Bruno (la prudence) ; Chloé contre l'inquiétude de sa mère.",
+          "obstacles": [
+            "La faillite de L'Écho dans dix jours",
+            "L'interdiction de Nadia"
+          ],
+          "evolutionPersonnages": [
+            "Alice cède à son défaut : elle publie sans vérifier.",
+            "Nadia montre une peur excessive de la brume (indice).",
+            "Chloé, curieuse et frondeuse, voit ce que les autres ne voient pas."
+          ],
+          "informations": [
+            "L'Écho a dix jours avant la faillite.",
+            "Nadia a peur de la brume."
+          ],
+          "indices": [
+            "La peur de Nadia (elle sait que Lucas se cache dans la brume)",
+            "La lumière verte (drone : volé à Helix par Lucas)"
+          ],
+          "climax": "« La voix du maire. » Point. — Alice ignore Bruno.",
+          "conclusion": "La une partira à l'impression.",
           "cliffhanger": {
             "type": "apparition mystérieuse",
             "texte": "Une lumière verte flotte dans la brume."
           },
-          "consequences": []
+          "consequences": [
+            "Le maire va réagir à la une (chapitre 4).",
+            "Chloé cherchera l'origine de la lumière verte."
+          ]
         },
-        "sequences": [],
-        "scenario": "TITRE: Chapitre 3 — Le premier numéro\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "sequences": [
+          {
+            "id": "seq-1",
+            "titre": "SCÈNE 1 — INT. RÉDACTION DE L'ÉCHO — NUIT",
+            "scenes": [
+              0
+            ]
+          },
+          {
+            "id": "seq-2",
+            "titre": "SCÈNE 2 — EXT. RUE DES LILAS — NUIT",
+            "scenes": [
+              1
+            ]
+          }
+        ],
+        "scenario": "TITRE: Chapitre 3 — Le premier numéro\nSÉRIE: Les Rumeurs de Valbrume\nOUVERTURE: froide\nFIN: à suivre\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\nPERSONNAGE: NADIA | couleur=#3f8f7a | taille=1.64 | cheveux=#2a1a12 | peau=#a86b43 | voix=aigue | genre=femme | age=adulte | silhouette=equilibree | coiffure=bouclee\n\nSCÈNE 1 — INT. RÉDACTION DE L'ÉCHO — NUIT\nDÉCOR: bureau\nLUMIÈRE: tamisée\nCAMÉRA: gros plan ALICE\nALICE: (enthousiaste) « La voix du maire. » Demain, tout Valbrume lira ma une !\nBRUNO: (sceptique) Tu publies une phrase que personne n'a vérifiée ?\nBRUNO: (ironique) Tout le village a aussi entendu le perroquet de Josette réciter la météo.\nALICE: (sérieuse) L'Écho a dix jours avant la faillite. J'ai besoin de cette une.\nBRUNO: (calme) Alors écris : « une voix qui ressemble à celle du maire ». C'est la vérité.\n[Alice réfléchit.]\nCAMÉRA: gros plan ALICE\nALICE: (décidée) « La voix du maire. » Point.\n\nSCÈNE 2 — EXT. RUE DES LILAS — NUIT\nAMBIANCE: brouillard\nNADIA: (en colère) Chloé ! Il est presque minuit. Tu étais où ?\nCHLOÉ: (joyeuse) À L'Écho ! Alice publie la voix du maire !\nNADIA: (inquiète) Je t'ai dit de ne pas traîner dehors quand la brume monte.\nCHLOÉ: (ironique) Maman, la brume, c'est de l'eau. De l'eau qui flotte.\nNADIA: (sèche) Rentre. Maintenant.\n[Nadia sort par la porte.]\n[Chloé se retourne.]\n# Production (phase N5) : une lumière verte glisse lentement dans la brume, au loin, avec un léger bourdonnement.\nCAMÉRA: gros plan CHLOÉ\nCHLOÉ: (chuchote) Une lumière verte… dans la brume ?\n",
         "retouches": {
-          "temps": {},
-          "scenes": {}
+          "temps": {
+            "1|etablissement||0": {
+              "duree": 1.2
+            },
+            "0|dialogue|alice|L'Écho a dix jours avant la faillite. J'ai besoin de cette une.|0": {
+              "plan": {
+                "type": "gros_plan",
+                "sujet": "alice",
+                "cible": "bruno"
+              }
+            },
+            "1|dialogue|nadia|Rentre. Maintenant.|0": {
+              "plan": {
+                "type": "gros_plan",
+                "sujet": "nadia",
+                "cible": "chloe"
+              }
+            }
+          },
+          "scenes": {
+            "0": {
+              "positions": {
+                "alice": [
+                  -0.9,
+                  0.2
+                ],
+                "bruno": [
+                  1.2,
+                  0.6
+                ]
+              }
+            }
+          }
         },
-        "effets": [],
-        "moments": [],
+        "effets": [
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "L'Écho prépare une une non vérifiée : « La voix du maire »."
+          },
+          {
+            "type": "emotion",
+            "sujet": "alice",
+            "valeur": "Déterminée, sourde aux conseils de Bruno."
+          },
+          {
+            "type": "relation",
+            "sujet": "bruno",
+            "cible": "alice",
+            "valeur": "Inquiet de son imprudence.",
+            "delta": -1
+          },
+          {
+            "type": "emotion",
+            "sujet": "nadia",
+            "valeur": "Inquiète, sèche ; peur de la brume."
+          },
+          {
+            "type": "relation",
+            "sujet": "chloe",
+            "cible": "nadia",
+            "valeur": "Agacée par l'interdiction.",
+            "delta": -1
+          },
+          {
+            "type": "apprend",
+            "sujet": "chloe",
+            "valeur": "Une lumière verte flotte dans la brume."
+          },
+          {
+            "type": "lieu",
+            "sujet": "alice",
+            "valeur": "Rédaction de L'Écho, nuit."
+          },
+          {
+            "type": "lieu",
+            "sujet": "chloe",
+            "valeur": "Rue des Lilas, nuit."
+          }
+        ],
+        "moments": [
+          {
+            "t": 0,
+            "type": "accroche",
+            "note": "Alice, exaltée : « La voix du maire. » en une."
+          },
+          {
+            "t": 12.3,
+            "type": "humour",
+            "note": "Le perroquet de Josette qui récite la météo."
+          },
+          {
+            "t": 33,
+            "type": "tension",
+            "note": "Alice ignore le conseil de Bruno."
+          },
+          {
+            "t": 52.6,
+            "type": "humour",
+            "note": "« De l'eau qui flotte. »"
+          },
+          {
+            "t": 64.8,
+            "type": "cliffhanger",
+            "note": "Une lumière verte dans la brume."
+          }
+        ],
         "version": 1,
         "valideLe": null
       },
@@ -1155,37 +1306,144 @@
         "numero": 4,
         "titre": "Ce que la machine entend",
         "saison": "s-1",
-        "statut": "idee",
+        "statut": "brouillon",
         "fiche": {
           "objectif": "Première analyse ; premier indice sur Bruno.",
-          "resume": "",
-          "lienPrecedent": "Suite directe du chapitre 3 « Le premier numéro ».",
-          "situationInitiale": "",
+          "resume": "Le lendemain, dans l'atelier de Bruno, Chloé lui fait écouter son enregistrement : un bourdonnement précède la voix. Rivalité de bricoleurs. Bruno passe le son sur son analyseur… et se fige. Alice arrive : le maire veut porter plainte contre L'Écho. À Chloé qui demande s'il connaît ce bruit, Bruno répond « Connais pas ce bruit » et se détourne.",
+          "lienPrecedent": "Lendemain de la une du chapitre 3 : le maire réagit ; Chloé enquête sur ce qu'elle a entendu et vu.",
+          "situationInitiale": "Jour ; Chloé a apporté son enregistrement à l'atelier de Bruno.",
           "accroche": "Un spectre sonore sur l'écran de Chloé.",
           "evenementPrincipal": "Rivalité Chloé–Bruno ; Bruno reconnaît un moteur de drone dans le bourdonnement.",
-          "conflit": "",
-          "obstacles": [],
-          "evolutionPersonnages": [],
-          "informations": [],
-          "indices": [
-            "La main de Bruno qui tremble"
+          "conflit": "Chloé contre Bruno (rivalité) ; Alice contre le maire (la plainte).",
+          "obstacles": [
+            "Bruno refuse de prêter son matériel",
+            "La plainte du maire"
           ],
-          "climax": "",
-          "conclusion": "",
+          "evolutionPersonnages": [
+            "Bruno ment pour la première fois devant ses amis.",
+            "Alice subit la conséquence de sa une non vérifiée."
+          ],
+          "informations": [
+            "Un bourdonnement mécanique précède la fausse voix.",
+            "Le maire veut porter plainte contre L'Écho."
+          ],
+          "indices": [
+            "Bruno reconnaît le moteur d'un drone (il a travaillé dix ans sur ceux d'Helix)."
+          ],
+          "climax": "Bruno se fige en écoutant le bourdonnement.",
+          "conclusion": "Bruno ment et se détourne.",
           "cliffhanger": {
             "type": "indice",
             "texte": "« Connais pas ce bruit. » La main de Bruno tremble."
           },
-          "consequences": []
+          "consequences": [
+            "Chloé prouvera que la voix est fausse (chapitre 5).",
+            "Le mensonge de Bruno éclatera (chapitres 8 et 13)."
+          ]
         },
-        "sequences": [],
-        "scenario": "TITRE: Chapitre 4 — Ce que la machine entend\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "sequences": [
+          {
+            "id": "seq-1",
+            "titre": "SCÈNE 1 — INT. ATELIER DE BRUNO — JOUR",
+            "scenes": [
+              0
+            ]
+          }
+        ],
+        "scenario": "TITRE: Chapitre 4 — Ce que la machine entend\nSÉRIE: Les Rumeurs de Valbrume\nOUVERTURE: froide\nFIN: à suivre\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — INT. ATELIER DE BRUNO — JOUR\nDÉCOR: bureau\nLUMIÈRE: intérieur\nCAMÉRA: gros plan CHLOÉ\nCHLOÉ: (excitée) Écoute. Juste avant la voix du maire… ce bourdonnement.\nBRUNO: (sceptique) Un frigo. Un vieux frigo de café.\nCHLOÉ: (moqueuse) Un frigo, à neuf heures du soir, au milieu d'une place vide ?\nCHLOÉ: (sérieuse) Prête-moi ton analyseur. Le mien, c'est une boîte de conserve.\nBRUNO: (ironique) Mon analyseur ne se prête pas. Il se mérite.\n[Chloé croise les bras.]\n[Bruno marche vers le bureau.]\n# Production (phase N5) : Bruno passe l'enregistrement ; le bourdonnement monte, régulier, mécanique.\n[Bruno sursaute.]\n[Alice entre par la porte.]\nALICE: (inquiète) Le maire a appelé L'Écho. Il veut porter plainte pour ma une.\nCHLOÉ: (surprise) Bruno ? Tu as une drôle de tête. Tu connais ce bruit ?\nCAMÉRA: gros plan BRUNO\nBRUNO: (nerveux) Connais pas ce bruit.\n[Bruno se retourne.]\n",
         "retouches": {
           "temps": {},
-          "scenes": {}
+          "scenes": {
+            "0": {
+              "positions": {
+                "chloe": [
+                  -1,
+                  0.4
+                ],
+                "bruno": [
+                  1,
+                  0.4
+                ]
+              }
+            }
+          }
         },
-        "effets": [],
-        "moments": [],
+        "effets": [
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "Le maire menace L'Écho d'un procès pour la une."
+          },
+          {
+            "type": "apprend",
+            "sujet": "chloe",
+            "valeur": "Un bourdonnement mécanique précède la fausse voix."
+          },
+          {
+            "type": "apprend",
+            "sujet": "bruno",
+            "valeur": "Le bourdonnement est celui d'un moteur de drone d'Helix."
+          },
+          {
+            "type": "emotion",
+            "sujet": "bruno",
+            "valeur": "Troublé ; il ment à ses amis."
+          },
+          {
+            "type": "apprend",
+            "sujet": "alice",
+            "valeur": "Le maire veut porter plainte contre L'Écho."
+          },
+          {
+            "type": "emotion",
+            "sujet": "alice",
+            "valeur": "Inquiète pour L'Écho."
+          },
+          {
+            "type": "relation",
+            "sujet": "chloe",
+            "cible": "bruno",
+            "valeur": "Rivalité de bricoleurs ; elle sent qu'il cache quelque chose.",
+            "delta": 0
+          },
+          {
+            "type": "lieu",
+            "sujet": "chloe",
+            "valeur": "Atelier de Bruno, jour."
+          },
+          {
+            "type": "lieu",
+            "sujet": "alice",
+            "valeur": "Atelier de Bruno, jour."
+          }
+        ],
+        "moments": [
+          {
+            "t": 0,
+            "type": "accroche",
+            "note": "Chloé : « Écoute… ce bourdonnement. »"
+          },
+          {
+            "t": 21,
+            "type": "humour",
+            "note": "« Il ne se prête pas. Il se mérite. »"
+          },
+          {
+            "t": 32.1,
+            "type": "tension",
+            "note": "La plainte du maire."
+          },
+          {
+            "t": 43.4,
+            "type": "cliffhanger",
+            "note": "Bruno ment."
+          },
+          {
+            "t": 43.4,
+            "type": "partageable",
+            "note": "Théorie : que sait Bruno ?"
+          }
+        ],
         "version": 1,
         "valideLe": null
       },
@@ -1194,35 +1452,208 @@
         "numero": 5,
         "titre": "Fausse voix",
         "saison": "s-1",
-        "statut": "idee",
+        "statut": "brouillon",
         "fiche": {
           "objectif": "Tournant de l'acte 1 : la troupe est née.",
-          "resume": "",
-          "lienPrecedent": "Suite directe du chapitre 4 « Ce que la machine entend ».",
-          "situationInitiale": "",
+          "resume": "Au café du Coin, Chloé fait la preuve : la voix du maire ne respire jamais, et la cloche y sonne neuf coups alors qu'elle est en panne depuis lundi. C'est un montage. Bruno, à contrecœur, explique qu'une machine peut faire dire n'importe quoi à n'importe qui. Alice baptise le coupable « l'Architecte » : la troupe est née. En rentrant, Alice trouve un billet sous sa porte : « Bienvenue dans le jeu, Alice Roussel. »",
+          "lienPrecedent": "Suite du chapitre 4 : Chloé a fini l'analyse que Bruno refusait de faire ; la plainte du maire rend la vérité urgente pour Alice.",
+          "situationInitiale": "Nuit ; le café du Coin ; Chloé a réuni Alice, Bruno et Josette.",
           "accroche": "« Écoutez : il ne respire jamais. »",
           "evenementPrincipal": "Chloé prouve que la voix est fausse (et la cloche y sonne, alors qu'elle était en panne) ; Alice baptise l'inconnu « l'Architecte ».",
-          "conflit": "",
-          "obstacles": [],
-          "evolutionPersonnages": [],
-          "informations": [],
-          "indices": [],
-          "climax": "",
-          "conclusion": "",
+          "conflit": "La vérité (la voix est fausse) contre la une d'Alice (elle l'a publiée comme vraie).",
+          "obstacles": [
+            "Bruno ne veut pas s'impliquer",
+            "Le coupable est invisible"
+          ],
+          "evolutionPersonnages": [
+            "Chloé gagne sa place dans le groupe.",
+            "Alice transforme sa faute en enquête (sans encore rectifier sa une).",
+            "Bruno accepte malgré lui."
+          ],
+          "informations": [
+            "La voix du maire était fausse : aucune respiration, la cloche en panne y sonne.",
+            "Quelques secondes de voix suffisent à une machine pour imiter quelqu'un (règle du monde)."
+          ],
+          "indices": [
+            "La cloche (payée : indice du chapitre 1)",
+            "Celui qui fabrique la voix a enregistré le maire avant lundi."
+          ],
+          "climax": "« La cloche ? Elle est en panne depuis lundi ! »",
+          "conclusion": "La troupe est née : trouver l'Architecte.",
           "cliffhanger": {
             "type": "menace",
             "texte": "Un billet sur la porte d'Alice : « Bienvenue dans le jeu, Alice Roussel. »"
           },
-          "consequences": []
+          "consequences": [
+            "Course-poursuite derrière un drone (chapitre 6).",
+            "L'Architecte sait désormais qui enquête."
+          ]
         },
-        "sequences": [],
-        "scenario": "TITRE: Chapitre 5 — Fausse voix\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — JOUR\n",
+        "sequences": [
+          {
+            "id": "seq-1",
+            "titre": "SCÈNE 1 — INT. CAFÉ DU COIN — NUIT",
+            "scenes": [
+              0
+            ]
+          },
+          {
+            "id": "seq-2",
+            "titre": "SCÈNE 2 — EXT. RUE DES LILAS — NUIT",
+            "scenes": [
+              1
+            ]
+          }
+        ],
+        "scenario": "TITRE: Chapitre 5 — Fausse voix\nSÉRIE: Les Rumeurs de Valbrume\nOUVERTURE: froide\nFIN: à suivre\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\nPERSONNAGE: JOSETTE | couleur=#b5651d | taille=1.58 | cheveux=#c8c8c8 | voix=aigue | genre=femme | age=senior | silhouette=ronde | coiffure=courte | accessoire=tablier\n\nSCÈNE 1 — INT. CAFÉ DU COIN — NUIT\nLUMIÈRE: tamisée\nCAMÉRA: gros plan CHLOÉ\nCHLOÉ: (excitée) Écoutez bien : il ne respire jamais. Pas une seule fois.\nJOSETTE: (étonnée) Gérard ? Il souffle comme un phoque, d'habitude.\nCHLOÉ: (sérieuse) Et derrière sa voix… la cloche sonne neuf coups.\nALICE: (surprise) La cloche ? Elle est en panne depuis lundi !\nCHLOÉ: (joyeuse) Exactement. Ce n'est pas un enregistrement de ce soir-là. C'est un montage.\n[Bruno réfléchit.]\nBRUNO: (calme) Avec quelques secondes de sa vraie voix, une machine peut lui faire dire n'importe quoi.\nALICE: (en colère) Alors quelqu'un a fabriqué cette rumeur. Pièce par pièce. Comme un architecte.\n[Josette hoche la tête.]\nALICE: (décidée) L'Architecte. Et on va le trouver. Tous les trois.\n[Chloé rit.]\nBRUNO: (ironique) Je n'ai pas dit oui.\n[Bruno hoche la tête.]\n\nSCÈNE 2 — EXT. RUE DES LILAS — NUIT\nAMBIANCE: brouillard\n[Alice marche vers la porte.]\n# Production : un billet plié en triangle, glissé sous la porte de L'Écho.\nCAMÉRA: gros plan ALICE\nALICE: (chuchote) « Bienvenue dans le jeu, Alice Roussel. »\n",
         "retouches": {
-          "temps": {},
-          "scenes": {}
+          "temps": {
+            "0|dialogue|alice|L'Architecte. Et on va le trouver. Tous les trois.|0": {
+              "plan": {
+                "type": "gros_plan",
+                "sujet": "alice",
+                "cible": "chloe"
+              }
+            }
+          },
+          "scenes": {
+            "0": {
+              "positions": {
+                "chloe": [
+                  0,
+                  -0.4
+                ],
+                "alice": [
+                  -1.4,
+                  0.6
+                ],
+                "bruno": [
+                  1.4,
+                  0.6
+                ],
+                "josette": [
+                  2.6,
+                  -1.2
+                ]
+              }
+            }
+          }
         },
-        "effets": [],
-        "moments": [],
+        "effets": [
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "Chloé prouve que la voix du maire est un montage (aucune respiration ; la cloche en panne y sonne)."
+          },
+          {
+            "type": "evenement",
+            "sujet": null,
+            "valeur": "Naissance de la troupe : Alice, Bruno et Chloé décident de trouver « l'Architecte »."
+          },
+          {
+            "type": "apprend",
+            "sujet": "alice",
+            "valeur": "La voix du maire était fausse : un montage."
+          },
+          {
+            "type": "apprend",
+            "sujet": "bruno",
+            "valeur": "La voix du maire était fausse : un montage."
+          },
+          {
+            "type": "apprend",
+            "sujet": "chloe",
+            "valeur": "La voix du maire était fausse : un montage."
+          },
+          {
+            "type": "apprend",
+            "sujet": "josette",
+            "valeur": "La voix du maire était fausse : un montage."
+          },
+          {
+            "type": "objectif",
+            "sujet": "alice",
+            "valeur": "Trouver l'Architecte."
+          },
+          {
+            "type": "objectif",
+            "sujet": "bruno",
+            "valeur": "Trouver l'Architecte (à contrecœur)."
+          },
+          {
+            "type": "objectif",
+            "sujet": "chloe",
+            "valeur": "Trouver l'Architecte."
+          },
+          {
+            "type": "relation",
+            "sujet": "alice",
+            "cible": "chloe",
+            "valeur": "Elle l'admire : la troupe est née.",
+            "delta": 1
+          },
+          {
+            "type": "relation",
+            "sujet": "chloe",
+            "cible": "bruno",
+            "valeur": "Il a accepté de l'aider.",
+            "delta": 1
+          },
+          {
+            "type": "relation",
+            "sujet": "josette",
+            "cible": "gerard",
+            "valeur": "Elle comprend qu'il était innocent de cette voix.",
+            "delta": 1
+          },
+          {
+            "type": "objet_gagne",
+            "sujet": "alice",
+            "valeur": "Billet triangulaire : « Bienvenue dans le jeu, Alice Roussel. »"
+          },
+          {
+            "type": "lieu",
+            "sujet": "alice",
+            "valeur": "Devant L'Écho, rue des Lilas, nuit."
+          }
+        ],
+        "moments": [
+          {
+            "t": 0,
+            "type": "accroche",
+            "note": "Chloé : « Il ne respire jamais. »"
+          },
+          {
+            "t": 7.4,
+            "type": "humour",
+            "note": "« Il souffle comme un phoque. »"
+          },
+          {
+            "t": 15.8,
+            "type": "revelation",
+            "note": "La cloche en panne prouve le montage."
+          },
+          {
+            "t": 41.7,
+            "type": "emotion",
+            "note": "La troupe est née."
+          },
+          {
+            "t": 48.5,
+            "type": "humour",
+            "note": "Bruno : « Je n'ai pas dit oui. »"
+          },
+          {
+            "t": 59.4,
+            "type": "cliffhanger",
+            "note": "Menace : « Bienvenue dans le jeu, Alice Roussel. »"
+          },
+          {
+            "t": 15.8,
+            "type": "partageable",
+            "note": "Qui a enregistré le maire avant lundi ?"
+          }
+        ],
         "version": 1,
         "valideLe": null
       },
@@ -1790,7 +2221,7 @@
         "valideLe": null
       }
     ],
-    "chapitreOuvert": "ch-2",
+    "chapitreOuvert": "ch-3",
     "memoire": {
       "instantanes": [
         {
@@ -1861,10 +2292,125 @@
             },
             "problemes": []
           }
+        },
+        {
+          "chapitre": "ch-2",
+          "version": 1,
+          "date": "2026-11-30T14:00:00.000Z",
+          "donnees": {
+            "etat": {
+              "jusquAu": 2,
+              "personnages": {
+                "alice": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [
+                    "Billet triangulaire : « Demande-lui où il était en 2021. »"
+                  ],
+                  "connaissances": [
+                    "Quelqu'un fait parler le maire.",
+                    "Le maire se trouble quand on parle de 2021.",
+                    "Chloé a enregistré la voix."
+                  ],
+                  "emotion": null,
+                  "lieu": "Place du village, matin.",
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {
+                    "chloe": {
+                      "delta": 1,
+                      "note": "Première rencontre : curiosité, sympathie."
+                    }
+                  },
+                  "premiereApparition": 1,
+                  "derniereApparition": 2
+                },
+                "josette": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [],
+                  "connaissances": [],
+                  "emotion": "Furieuse contre le maire.",
+                  "lieu": null,
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {
+                    "gerard": {
+                      "delta": -1,
+                      "note": "Elle le croit traître."
+                    }
+                  },
+                  "premiereApparition": 1,
+                  "derniereApparition": 2
+                },
+                "bruno": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [],
+                  "connaissances": [
+                    "Quelqu'un fait parler le maire."
+                  ],
+                  "emotion": null,
+                  "lieu": null,
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {},
+                  "premiereApparition": 1,
+                  "derniereApparition": 1
+                },
+                "gerard": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [],
+                  "connaissances": [
+                    "Quelqu'un a imité sa voix sur la place."
+                  ],
+                  "emotion": "Humilié ; troublé par la question sur 2021.",
+                  "lieu": null,
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {},
+                  "premiereApparition": 2,
+                  "derniereApparition": 2
+                },
+                "chloe": {
+                  "vivant": true,
+                  "blessures": [],
+                  "objets": [
+                    "Enregistrement de la voix du maire (nuit du chapitre 1)."
+                  ],
+                  "connaissances": [],
+                  "emotion": null,
+                  "lieu": "Place du village, matin.",
+                  "objectifs": [],
+                  "transformations": [],
+                  "relations": {
+                    "alice": {
+                      "delta": 1,
+                      "note": "Première rencontre : elle l'amuse."
+                    }
+                  },
+                  "premiereApparition": 2,
+                  "derniereApparition": 2
+                }
+              },
+              "evenements": [
+                {
+                  "chapitre": 1,
+                  "valeur": "La voix du maire résonne sur la place, dans la brume, alors qu'il est à Sarlenne (fausse voix)."
+                },
+                {
+                  "chapitre": 2,
+                  "valeur": "Le maire dément publiquement ; le village ne le croit pas."
+                }
+              ]
+            },
+            "problemes": []
+          }
         }
       ]
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-30T12:00:00.000Z"
+  "modifieLe": "2026-11-29T19:47:32.684Z"
 }

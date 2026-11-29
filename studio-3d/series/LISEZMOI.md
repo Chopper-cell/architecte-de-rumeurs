@@ -6,7 +6,7 @@
 2. Panneau **Scénario** → **Ouvrir…** → choisis `studio-3d/series/les-rumeurs-de-valbrume.studio.json`.
 3. Liste **Chapitre ouvert** : choisis un chapitre ; il s'ouvre dans le studio (scénario, rendu 3D, timeline). Sa fiche (objectif, accroche, fin prévue) s'affiche dessous.
 
-Seul le chapitre 1 est écrit pour l'instant ; les chapitres 2 à 20 sont des fiches (« à écrire »), écrits un par un après validation du précédent.
+Chapitres 1 et 2 validés ; 3 à 5 écrits (brouillons) ; 6 à 20 sont des fiches (« à écrire »).
 
 | Fichier | Rôle |
 |---|---|
@@ -24,5 +24,6 @@ Méthode (mission « studio de séries », partie 13) : chaque étape est propos
 | 5. Arc de la saison | Validé le 2026-11-29 (20 chapitres, 4 actes, final exceptionnel exigé) |
 | 6. Chapitres | Validés le 2026-11-29 (20 fiches dans le projet) |
 | 7–11. Chapitre 1 | **Validé** le 2026-11-30 par l'utilisateur ; mémoire enregistrée |
-| 7. Chapitre 2 | Écrit (brouillon, environ 72 s), en attente de validation |
+| 7–11. Chapitre 2 | **Validé** le 2026-11-30 par l'utilisateur ; mémoire enregistrée |
+| 7. Chapitres 3, 4, 5 | Écrits (brouillons : 73 s, 52 s, 68 s), en attente de validation, dans l'ordre |
 | 3. Antagoniste … 11. Mémorisation | À venir |
