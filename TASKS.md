@@ -20,7 +20,7 @@
 | Tâche | Bloquée par |
 |---|---|
 | Fusion de la phase 2 étape 1 dans `main` | Accord de l'utilisateur (« fusionne ») |
-| Kaito stylisé dans Blender (option A choisie : tête ≥ 16 %) | Travail de l'utilisateur dans Blender, puis réexport |
+| Kaito : validation visuelle de `Kaito_v002.blend` (stylisé par l'assistant) | Avis de l'utilisateur ; genre de voix de Kaito à renseigner (`studio_genre`) ; textures d'origine toujours absentes |
 | Textures de Kaito | L'utilisateur doit empaqueter les ressources dans Blender et renvoyer le `.blend` |
 | Cheveux de Kaito | Conversion des courbes en maillage (dans Blender) |
 | Peau de Kaito | Groupe de nœuds MPFB illisible par glTF → Principled BSDF simple ou texture cuite (méthode à choisir) |

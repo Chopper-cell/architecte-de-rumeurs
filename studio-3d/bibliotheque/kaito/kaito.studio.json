@@ -1,12 +1,12 @@
 {
   "format": "studio-personnage/1",
   "id": "kaito",
-  "nom": "Kaito",
+  "nom": "KAITO_Rig",
   "fichier": "kaito.glb",
   "source": {
     "blender": "5.2.3 LTS",
-    "fichier": "Kaito_v001.blend",
-    "exporte_le": "2026-11-29T10:59:07+00:00"
+    "fichier": "Kaito_v002.blend",
+    "exporte_le": "2026-11-29T15:55:49+00:00"
   },
   "squelette": "studio-humanoide/1",
   "os": {
@@ -33,9 +33,9 @@
     "orteils.R": "DEF-toe.R"
   },
   "pose_repos": "A",
-  "hauteur_m": 1.685,
-  "proportion_tete": 0.139,
-  "triangles": 41968,
+  "hauteur_m": 1.912,
+  "proportion_tete": 0.25,
+  "triangles": 56664,
   "formes": {
     "visemes": {
       "ouvert": "jawOpen",
@@ -70,36 +70,7 @@
   "validation": {
     "conforme": true,
     "erreurs": [],
-    "avertissements": [
-      "Tête proportionnellement petite (14% de la hauteur, du menton au sommet) : la bible du studio demande une tête cartoon agrandie (au moins 16 %).",
-      "« KAITO_Belt » : 303 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Body » : 2353 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Eyelashes » : 98 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Glove_L » : 122 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Glove_R » : 122 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Harness_ChestStrap » : 34 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Harness_Strap_L » : 127 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Harness_Strap_R » : 143 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Outfit » : 2180 sommets ont plus de 4 influences d'os (l'export garde les 4 plus fortes). Utilise Poids → Limiter le total.",
-      "« KAITO_Hair_Guides » est fait de courbes (cheveux) : le format glTF ne les exporte pas. Pour qu'ils apparaissent dans le studio, convertis-les en maillage (cartes de cheveux ou volume).",
-      "Matériau « KAITO_Body.body » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_Body.nipple » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_Body.lips » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_Body.fingernails » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_Body.toenails » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_Body.ears » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Matériau « KAITO_MAT_Skin » : pas de Principled BSDF au premier niveau (groupe de nœuds ?). glTF ne peut pas le lire : l'export utilise sa couleur d'affichage (0.72, 0.57, 0.43).",
-      "Texture « eyebrow012.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « eyebrow012.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « eyelashes02.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « blue_eye.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « male_casualsuit06_diffuse.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « male_casualsuit06_ao.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « male_casualsuit06_normal.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « KAITO_Shoes_diffuse_nologo » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « teeth.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre.",
-      "Texture « tongue01_diffuse.png » introuvable sur ce disque (non empaquetée) : Fichier → Données externes → Empaqueter les ressources, puis enregistre."
-    ],
+    "avertissements": [],
     "infos": {
       "os": {
         "bassin": "DEF-spine",
@@ -126,9 +97,9 @@
       },
       "os_non_reconnus": 160,
       "pose_repos": "A",
-      "hauteur_m": 1.685,
-      "proportion_tete": 0.139,
-      "triangles": 41968,
+      "hauteur_m": 1.912,
+      "proportion_tete": 0.25,
+      "triangles": 56664,
       "formes": {
         "visemes": {
           "ouvert": "jawOpen",

@@ -17,6 +17,13 @@ Historique : e8d8cbf, f76cf5b, 7df11c3, 8b107e7 (jeu, 2026-07-23) → ccaaedc (S
 
 ## 2. Dernier travail effectué (précisément)
 
+**Kaito stylisé (option A), fait par l'assistant à la demande de l'utilisateur** : `Kaito_v002.blend` (copie ; `Kaito_v001.blend`
+inchangé, SHA-256 ce438f49… vérifié avant et après), produit par `studio-3d/blender/exemples/styliser_kaito.py`, réexporté dans
+`studio-3d/bibliotheque/kaito/`. Mesures (extension Blender) : tête sans cheveux 0,139 → **0,169** ; avec cheveux 0,25 ;
+hauteur 1,912 m (cheveux compris) ; **56 664 triangles ; 0 erreur, 0 avertissement** ; planche du studio : conforme, 100 % cartoon (vérif. manuelle de la planche).
+Limites : textures d'origine toujours absentes (aplats), traits du visage MakeHuman inchangés, peau rendue très pâle dans le studio (à examiner),
+genre de voix non renseigné (`studio_genre` absent : je ne l'ai pas deviné).
+
 **Phase 2, étape 1** (après la passation) : retouches du réalisateur et timeline.
 - `src/noyau/projet.ts` : `VERSION_PROJET = 2`, types `CadreRetouche`, `RetoucheTemps`, `RetoucheScene`, `Retouches`,
   `retouchesVides()`, validation `validerRetouches`, migration v1 → v2.

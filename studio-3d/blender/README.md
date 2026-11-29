@@ -95,6 +95,22 @@ Le personnage importé :
 
 `exemples/creer_personnage_demo.py` fabrique `exemples/personnage_demo.blend`, un personnage minimal conforme : squelette du studio en pose T, poids, 5 shape keys, texture, clip « salut ». Ouvre-le dans Blender pour voir les conventions appliquées.
 
+## Kaito : stylisation cartoon (option A)
+
+`exemples/styliser_kaito.py` produit `Kaito_v002.blend` à partir de `Kaito_v001.blend`, **sans modifier l'original** :
+
+```bash
+python3 blender/exemples/styliser_kaito.py ../Kaito_v001.blend ../Kaito_v002.blend [facteur_tete=1.25]
+```
+
+- **Tête ×1,25** : maillages, 175 shape keys, os du visage, yeux, dents, langue, cuir chevelu ; le raccord au cou suit les poids de peau. Tête (menton → sommet du crâne) : **13,9 % → 16,9 %** de la hauteur ; 25 % avec les cheveux.
+- **Cheveux cartoon** : une mèche effilée en maillage par courbe guide (334 mèches).
+- **Aplats de couleur** repris des nœuds du fichier ; sourcils et cils de la couleur des cheveux ; iris bleus (la texture d'origine s'appelait `blue_eye.png`) et pupilles.
+- **Au plus 4 os par sommet**.
+
+Résultat exporté : 0 erreur, 0 avertissement, 56 664 triangles, planche de validation conforme.
+Ce que le script ne peut pas faire : retrouver les textures d'origine (absentes du fichier), ni redessiner le visage dans un style cartoon (yeux agrandis, traits simplifiés). Les traits du visage restent ceux de MakeHuman.
+
 ## Tests
 
 ```bash

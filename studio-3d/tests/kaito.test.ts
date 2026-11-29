@@ -1,4 +1,4 @@
-// Tests sur un vrai personnage : Kaito (MPFB + Rigify, exporté de Kaito_v001.blend par l'add-on) : npm test
+// Tests sur un vrai personnage : Kaito (MPFB + Rigify, exporté de Kaito_v002.blend — copie stylisée de Kaito_v001.blend — par l'add-on) : npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
