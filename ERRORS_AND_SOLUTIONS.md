@@ -22,8 +22,7 @@
 | 18 | Avertissements glTF « mesh not valid » | Géométrie dégénérée après application des modificateurs | `mesh.validate(clean_customdata=False)` |
 | 19 | Kaito : manches en « ailes », visage ne suivant pas la tête | 74 os DEF Rigify sans parent après export glTF ; puis chaînage glouton rattachant le visage au cou | `rattacherOsOrphelins` + règle de zone tête |
 | 20 | Ratio de tête faux (4 %, puis 21 %) | Mauvaise référence (os) | Menton géométrique `_menton` → 14 % |
-| 21 | **Message erroné** : j'ai dit que la planche de Kaito affichait « 4 % » | Erreur de légende de ma part | La planche affiche **14 %** — à rectifier auprès de l'utilisateur |
-
+| 21 | **Message erroné** : j'ai dit que la planche de Kaito affichait « 4 % » | Erreur de légende de ma part | La planche affiche **14 %** — rectifié auprès de l'utilisateur |
 | 22 | Kaito v002 : tache sombre au front | Sourcils collés par Surface Deform : la liaison « explose » quand le visage change ; sans texture, la carte entière se voit | Figer le modificateur sur la peau d'origine au début du script, puis suivre le squelette ; amincir la carte |
 | 23 | Kaito v002 : visage déformé jusqu'à 53 cm quand Blender évalue la pose (le .glb, exporté au repos, n'était pas touché) | (a) en mode édition, déplacer la queue d'un os déplace la tête des enfants connectés → double déplacement ; (b) longueurs de repos mémorisées par « Stretch To » / « Limit Distance » | Lire toutes les positions avant d'écrire ; remettre `rest_length` / `distance` à 0. Écart restant ≤ 1,6 mm |
 | 24 | Repères du visage incohérents (yeux « au sommet du crâne ») | Lecture du maillage de base au lieu de la forme réelle : 175 formes MakeHuman actives | Mesurer sur le mélange des shape keys (`positions_reelles`) |
