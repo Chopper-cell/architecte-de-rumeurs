@@ -1,7 +1,7 @@
-// Tests du choix des voix : node --test studio-3d/tests/*.test.js
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const Voix = require('../src/voix.js');
+// Tests du choix des voix : npm test (dans studio-3d)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as Voix from '../src/audio/voix.js';
 
 const voixAppareil = [
   { name: 'Microsoft Denise Online (Natural) - French (France)', lang: 'fr-FR', localService: false },

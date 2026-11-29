@@ -1,9 +1,9 @@
-// Tests de l'analyseur et du réalisateur : node --test studio-3d/tests/*.test.js
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const Parser = require('../src/parser.js');
-const Director = require('../src/director.js');
-const exemple = require('../exemples/la-rumeur-du-boulanger.js');
+// Tests de l'analyseur et du réalisateur : npm test (dans studio-3d)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as Parser from '../src/scenario/parser.js';
+import * as Director from '../src/scenario/director.js';
+import exemple from '../src/scenario/exemple.js';
 
 test('analyse le titre, les personnages et les scènes de l\'exemple', () => {
   const s = Parser.analyser(exemple);

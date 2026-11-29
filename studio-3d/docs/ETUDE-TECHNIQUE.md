@@ -363,10 +363,10 @@ Taille relative (estimation) : S < M < L < XL.
 ### Phase 0 — Fondations [R] · taille M
 **Objectifs :** mesurer la machine, donner au code une structure professionnelle, sans perdre ce qui marche.
 - Page de **diagnostic** et profils de qualité. **Fait** : `diagnostic.html` et `src/diagnostic.js`, testés (voir le README).
-- Passage en **TypeScript + Vite**, découpage en paquets (`noyau`, `scene`, `ia`, `export`, `interface`, `blender`).
-- **Schéma du document de projet** (version 1), système de **commandes** avec annulation et rétablissement.
-- Portage du prototype actuel sur cette base : mêmes fonctionnalités, mêmes tests.
-- Mise en place de l'intégration continue : tests unitaires et visuels.
+- Passage en **TypeScript**, découpage en paquets (`noyau`, `scene`, `ia`, `export`, `interface`, `blender`). **Fait**, avec un changement d'outil décidé pendant la phase 0 : **esbuild** au lieu de Vite. esbuild produit un script classique unique (`dist/studio.js`) qui fonctionne en double-cliquant sur `index.html`, sans serveur. Vite ne sera ajouté que si l'interface React de la phase 2 le justifie. Les modules hérités sont devenus des modules ES. Ils passeront en TypeScript strict un par un, au fil des phases qui les touchent.
+- **Schéma du document de projet** (version 1), système de **commandes** avec annulation et rétablissement. **Fait** : `src/noyau/projet.ts` et `src/noyau/commandes.ts`, 10 tests, intégrés à l'interface (Annuler, Rétablir, Nouveau, Ouvrir, Enregistrer le projet).
+- Portage du prototype actuel sur cette base : mêmes fonctionnalités, mêmes tests. **Fait** : les 24 tests d'origine passent, et le rendu est identique au pixel près avant et après la migration (comparaison automatique sur deux plans).
+- Mise en place des tests : unitaires (`npm test`, 34 tests), de bout en bout (`npm run test:e2e`, 14 contrôles dans Chromium). **Fait**. Il n'y a pas encore d'exécution automatique sur GitHub : elle est à ajouter si tu le souhaites.
 
 **Critère de fin :** les 21 tests actuels passent sur la nouvelle base, le diagnostic tourne sur ton ordinateur, l'exemple « La Rumeur du boulanger » s'affiche à l'identique.
 

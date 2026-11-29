@@ -1,9 +1,9 @@
-// Tests de la bible graphique : node --test studio-3d/tests/*.test.js
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const Bible = require('../src/bible.js');
-const Parser = require('../src/parser.js');
-const exemple = require('../exemples/la-rumeur-du-boulanger.js');
+// Tests de la bible graphique : npm test (dans studio-3d)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as Bible from '../src/personnages/bible.js';
+import * as Parser from '../src/scenario/parser.js';
+import exemple from '../src/scenario/exemple.js';
 
 test('les personnages de l\'exemple sont conformes et lisent leurs attributs de bible', () => {
   const s = Parser.analyser(exemple);

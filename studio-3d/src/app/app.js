@@ -1,0 +1,535 @@
+/*
+ * Interface du studio : éditeur, lecture, découpage, voix et exports.
+ */
+import * as THREE from 'three';
+import * as ScenarioParser from '../scenario/parser.js';
+import * as Director from '../scenario/director.js';
+import * as Stage from '../scene/stage.js';
+import * as Voix from '../audio/voix.js';
+import * as Atelier from '../personnages/atelier.js';
+import SCENARIO_EXEMPLE from '../scenario/exemple.js';
+import * as Projet from '../noyau/projet.ts';
+import { Historique, modifierScenario, reglerOption, remplacerProjet } from '../noyau/commandes.ts';
+
+const racine = globalThis;
+
+
+const $ = sel => document.querySelector(sel);
+// Enregistrement automatique du projet (et ancienne clé du prototype, migrée au premier lancement).
+const CLE_PROJET = 'studio3d.projet';
+const CLE_ANCIEN_SCENARIO = 'studio3d.scenario';
+
+const COULEURS_TYPES = { titre: '#5b4a6e', etablissement: '#3c6e71', dialogue: '#7b3f98', action: '#c27c2c', pause: '#555', fin: '#8a3b2e' };
+const NOMS_PLANS = {
+  titre: 'Titre', large: 'Plan large', deux: 'Plan à deux', amorce: 'Champ / contrechamp', moyen: 'Plan moyen',
+  gros_plan: 'Gros plan', plongee: 'Plongée', contre_plongee: 'Contre-plongée', travelling: 'Travelling', grue: 'Plan de grue'
+};
+
+function formaterTemps(s) {
+  const m = Math.floor(s / 60);
+  return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`;
+}
+
+function telecharger(nom, contenu, type) {
+  const blob = contenu instanceof Blob ? contenu : new Blob([contenu], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = nom;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function nomFichier(titre, extension) {
+  return (ScenarioParser.identifiant(titre) || 'sequence') + '.' + extension;
+}
+
+function demarrer() {
+    const editeur = $('#scenario');
+  const canvas = $('#rendu');
+  const curseur = $('#curseur');
+  const affichageTemps = $('#temps');
+  const boutonLecture = $('#lecture');
+  const listeDecoupage = $('#decoupage');
+  const frise = $('#frise');
+  const tete = $('#tete-lecture');
+  const messages = $('#messages');
+  const etatExport = $('#etat-export');
+
+  if (!THREE) {
+    messages.innerHTML = '<li class="erreur">Three.js n\'a pas pu être chargé (vendor/three.min.js manquant).</li>';
+    return;
+  }
+
+  // ---------- Projet : source de vérité, modifié uniquement par des commandes ----------
+  function projetInitial() {
+    try {
+      const enregistre = localStorage.getItem(CLE_PROJET);
+      if (enregistre) return Projet.charger(enregistre);
+      const ancien = localStorage.getItem(CLE_ANCIEN_SCENARIO);
+      if (ancien) return Projet.migrer(ancien);
+    } catch (e) { /* stockage indisponible ou projet illisible : on repart de l'exemple */ }
+    return Projet.nouveauProjet(SCENARIO_EXEMPLE);
+  }
+  const historique = new Historique(projetInitial());
+  editeur.value = historique.projet.scenario;
+
+  let plateau;
+  try {
+    plateau = Stage.creerPlateau(THREE, { canvas, largeur: 1280, hauteur: 720 });
+  } catch (e) {
+    messages.innerHTML = `<li class="erreur">WebGL indisponible dans ce navigateur : ${e.message}</li>`;
+    return;
+  }
+
+  let plan = null;
+  let t = 0;
+  let lecture = false;
+  let dernierInstant = null;
+  let dernierTempsParle = null;
+  let enregistrement = null;
+
+  // ---------- Voix ----------
+  const V = Voix;
+  const moteurNavigateur = V.creerMoteurNavigateur();
+  const moteurPiper = V.creerMoteurPiper();
+  const piste = V.creerPiste();
+  let moteurVoix = historique.projet.reglages.voix;   // 'aucune' | 'navigateur' | 'piper'
+  let attributions = new Map();          // id personnage → voix attribuées
+  const sons = new Map();                // clé de réplique → { audio, vitesse, volume, duree }
+  let preparationEnCours = false;
+
+  function fichesVoix() {
+    return plateau.conformite().map(c => ({ id: c.fiche.id, nom: c.nom, voix: c.fiche.voix }));
+  }
+
+  function attribuerVoix() {
+    attributions = V.attribuer(fichesVoix(), moteurNavigateur.voix());
+  }
+
+  // Durées réelles des voix neuronales, pour caler les répliques sur le son.
+  function dureesVoix() {
+    if (moteurVoix !== 'piper') return {};
+    const d = {};
+    for (const [cle, son] of sons) d[cle] = son.duree;
+    return d;
+  }
+
+  // Place chaque réplique synthétisée sur la piste audio, au début de son plan.
+  function construirePiste() {
+    const elements = [];
+    let manquantes = 0;
+    for (const b of plan.temps) {
+      if (b.type !== 'dialogue') continue;
+      const son = sons.get(Director.cleReplique(b.personnage, b.texte));
+      if (son) elements.push({ debut: b.debut, audio: son.audio, vitesse: son.vitesse, volume: son.volume });
+      else manquantes++;
+    }
+    piste.definir(moteurVoix === 'piper' ? elements : []);
+    return manquantes;
+  }
+
+  // ---------- Génération ----------
+
+  function generer() {
+    const scenario = ScenarioParser.analyser(historique.projet.scenario);
+    plan = Director.construirePlan(scenario, { durees: dureesVoix() });
+    plateau.charger(plan);
+    attribuerVoix();
+    const manquantes = construirePiste();
+    if (moteurVoix === 'piper' && !preparationEnCours) {
+      $('#etat-voix').textContent = manquantes
+        ? `${manquantes} réplique${manquantes > 1 ? 's' : ''} sans voix neuronale : clique sur « Préparer les voix ».`
+        : 'Voix neuronales prêtes, synchronisées et incluses dans l\'export vidéo.';
+    }
+    curseur.max = plan.duree;
+    t = Math.min(t, plan.duree);
+    afficherDecoupage();
+    afficherMessages(scenario);
+    rendre(0);
+  }
+
+  function afficherMessages() {
+    const s = plan.scenes.length, d = plan.temps.filter(b => b.type === 'dialogue').length;
+    const items = [`<li class="ok">${s} scène${s > 1 ? 's' : ''}, ${plan.personnages.length} personnage${plan.personnages.length > 1 ? 's' : ''}, ${d} réplique${d > 1 ? 's' : ''}, ${plan.temps.length} plans — durée ${formaterTemps(plan.duree)}.</li>`];
+    // Règle absolue du studio : chaque personnage est contrôlé par la bible graphique.
+    const controles = plateau.conformite();
+    const valides = controles.filter(c => c.rapport.conforme && c.audit.ratio === 1).length;
+    items.push(`<li class="${valides === controles.length ? 'ok' : 'erreur'}">Bible graphique : ${valides}/${controles.length} personnage${controles.length > 1 ? 's' : ''} conforme${valides > 1 ? 's' : ''}, cartoon intégral (${controles.map(c => `${echapper(c.nom)} ${Math.round(c.audit.ratio * 100)} %`).join(', ')}).</li>`);
+    for (const c of controles) for (const x of c.rapport.corrections) items.push(`<li class="alerte">${echapper(c.nom)} : ${echapper(x)}.</li>`);
+    for (const a of plan.avertissements) items.push(`<li class="alerte">${echapper(a)}</li>`);
+    // Distribution des voix.
+    for (const c of controles) {
+      const a = attributions.get(c.fiche.id);
+      if (!a) continue;
+      const nav = a.navigateur.voix ? a.navigateur.voix.name : 'aucune voix française sur cet appareil';
+      items.push(`<li class="ok">Voix de ${echapper(c.nom)} : ${a.genre}${c.fiche.voix.timbre ? ', ' + c.fiche.voix.timbre : ''} — navigateur : ${echapper(nav)} · neuronale : Piper ${echapper(a.piper.nom)}.</li>`);
+    }
+    messages.innerHTML = items.join('');
+  }
+
+  function echapper(x) {
+    return String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  function afficherDecoupage() {
+    frise.querySelectorAll('.segment').forEach(e => e.remove());
+    listeDecoupage.innerHTML = '';
+    plan.temps.forEach((b, i) => {
+      const seg = document.createElement('div');
+      seg.className = 'segment';
+      seg.style.left = (b.debut / plan.duree * 100) + '%';
+      seg.style.width = Math.max(0.2, (b.fin - b.debut) / plan.duree * 100) + '%';
+      seg.style.background = COULEURS_TYPES[b.type] || '#666';
+      seg.title = `${formaterTemps(b.debut)} — ${b.description}`;
+      seg.addEventListener('click', () => sauter(b.debut + 0.01));
+      frise.appendChild(seg);
+
+      const li = document.createElement('li');
+      li.dataset.index = i;
+      const sc = plan.scenes[b.scene];
+      li.innerHTML = `<button type="button">
+          <span class="tc">${formaterTemps(b.debut)}</span>
+          <span class="type" style="background:${COULEURS_TYPES[b.type]}">${NOMS_PLANS[b.plan.type] || b.plan.type}</span>
+          <span class="desc">${echapper(b.description)}${b.emotion && b.emotion !== 'neutre' ? ` <em>(${b.emotion})</em>` : ''}${b.coupes && b.coupes.length > 1 ? ' <em>+ réaction</em>' : ''}</span>
+          ${sc && b.type === 'etablissement' ? `<span class="lieu">Sc. ${sc.numero} · ${echapper(sc.nomDecor)}</span>` : ''}
+        </button>`;
+      li.querySelector('button').addEventListener('click', () => sauter(b.debut + 0.01));
+      listeDecoupage.appendChild(li);
+    });
+  }
+
+  // ---------- Lecture ----------
+
+  let indexActif = -1;
+  function rendre(dt) {
+    if (!plan) return;
+    const info = plateau.rendre(t, dt);
+    curseur.value = t;
+    affichageTemps.textContent = `${formaterTemps(t)} / ${formaterTemps(plan.duree)}`;
+    tete.style.left = (t / plan.duree * 100) + '%';
+    const actif = info && info.temps ? plan.temps.indexOf(info.temps) : -1;
+    if (actif !== indexActif) {
+      listeDecoupage.querySelectorAll('li.actif').forEach(e => e.classList.remove('actif'));
+      const li = listeDecoupage.querySelector(`li[data-index="${actif}"]`);
+      if (li) {
+        li.classList.add('actif');
+        if (lecture) li.scrollIntoView({ block: 'nearest' });
+      }
+      indexActif = actif;
+    }
+    if (lecture && moteurVoix === 'navigateur' && !enregistrement && info && info.dialogue && info.dialogue !== dernierTempsParle) {
+      dernierTempsParle = info.dialogue;
+      parler(info.dialogue);
+    }
+  }
+
+  function boucle(instant) {
+    // Pendant un export, on suit l'horloge réelle (quitte à sauter des images) pour que la vidéo garde le bon rythme.
+    const dt = dernierInstant === null ? 0 : Math.min(enregistrement ? 1 : 0.1, (instant - dernierInstant) / 1000);
+    dernierInstant = instant;
+    if (lecture && plan) {
+      // Avec les voix neuronales, l'image suit l'horloge audio : pas de dérive entre lèvres et son.
+      const tAudio = piste.temps();
+      t = tAudio !== null ? tAudio : t + dt;
+      if (t >= plan.duree) {
+        t = plan.duree;
+        arreter();
+        if (enregistrement) enregistrement.stop();
+      }
+    }
+    rendre(lecture ? dt : 0);
+    requestAnimationFrame(boucle);
+  }
+
+  function jouer() {
+    if (!plan) return;
+    if (t >= plan.duree - 0.05) t = 0;
+    lecture = true;
+    dernierTempsParle = null;
+    if (moteurVoix === 'piper' && !piste.vide()) piste.jouer(t);
+    boutonLecture.textContent = '❚❚ Pause';
+    boutonLecture.setAttribute('aria-label', 'Pause');
+  }
+
+  function arreter() {
+    lecture = false;
+    boutonLecture.textContent = '▶ Lecture';
+    boutonLecture.setAttribute('aria-label', 'Lecture');
+    moteurNavigateur.arreter();
+    piste.arreter();
+  }
+
+  function sauter(instant) {
+    if (!plan || enregistrement) return;
+    t = Math.max(0, Math.min(plan.duree, instant));
+    dernierTempsParle = null;
+    moteurNavigateur.arreter();
+    if (lecture && moteurVoix === 'piper' && !piste.vide()) piste.jouer(t);
+  }
+
+  // ---------- Voix du navigateur ----------
+
+  function parler(b) {
+    const fiche = plateau.conformite().find(c => c.fiche.id === b.personnage);
+    moteurNavigateur.parler(b.texte, attributions.get(b.personnage), fiche && fiche.fiche.voix, b.emotion);
+  }
+
+  // ---------- Voix neuronales (Piper) ----------
+
+  async function preparerVoix() {
+    if (!plan || preparationEnCours) return;
+    preparationEnCours = true;
+    const etat = $('#etat-voix');
+    const bouton = $('#preparer-voix');
+    bouton.disabled = true;
+    arreter();
+    try {
+      const repliques = plan.temps.filter(b => b.type === 'dialogue');
+      const fiches = new Map(plateau.conformite().map(c => [c.fiche.id, c.fiche]));
+      const modeles = [...new Set(repliques.map(b => attributions.get(b.personnage).piper.modele))];
+      etat.textContent = 'Chargement du moteur de voix…';
+      await moteurPiper.preparer(modeles, p => {
+        const mo = x => (x / 1048576).toFixed(0);
+        etat.textContent = `Téléchargement de la voix ${p.index + 1}/${p.nombre} (${p.modele}) : ${mo(p.recu)}${p.total ? ' / ' + mo(p.total) : ''} Mo`;
+      });
+      let i = 0;
+      for (const b of repliques) {
+        const cle = Director.cleReplique(b.personnage, b.texte);
+        i++;
+        if (sons.has(cle)) continue;
+        etat.textContent = `Synthèse des répliques : ${i}/${repliques.length}…`;
+        const a = attributions.get(b.personnage);
+        const fiche = fiches.get(b.personnage);
+        const pr = V.prosodie(fiche && fiche.voix, b.emotion);
+        const audio = await moteurPiper.synthetiser(b.texte, a.piper, pr.debit);
+        // Piper ne règle pas la hauteur : on la module légèrement par la vitesse de lecture.
+        const vitesse = Math.max(0.88, Math.min(1.15, 1 + (pr.hauteur - 1) * 0.5));
+        sons.set(cle, { audio, vitesse, volume: pr.volume, duree: audio.donnees.length / audio.frequence / vitesse + pr.pause });
+      }
+      preparationEnCours = false;
+      t = 0;
+      generer();
+      etat.textContent = `Voix neuronales prêtes : ${repliques.length} répliques, ${modeles.length} voix. Elles sont synchronisées et incluses dans l'export vidéo.`;
+    } catch (e) {
+      etat.textContent = `Voix neuronales indisponibles : ${e.message}. Vérifie la connexion Internet (premier téléchargement des modèles), ou utilise les voix du navigateur.`;
+    } finally {
+      preparationEnCours = false;
+      bouton.disabled = false;
+    }
+  }
+
+  function choisirMoteur(valeur) {
+    moteurVoix = valeur;
+    arreter();
+    $('#preparer-voix').hidden = valeur !== 'piper';
+    $('#etat-voix').textContent = valeur === 'navigateur'
+      ? (moteurNavigateur.disponible ? 'Voix du système : aperçu seulement, non enregistrées dans la vidéo.' : 'Synthèse vocale indisponible dans ce navigateur.')
+      : valeur === 'aucune' ? '' : '';
+    generer();
+  }
+
+  // ---------- Exports ----------
+
+  function exporterVideo() {
+    if (!plan || enregistrement) return;
+    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+      etatExport.textContent = 'Ce navigateur ne permet pas l\'enregistrement vidéo du canvas.';
+      return;
+    }
+    const types = moteurVoix === 'piper'
+      ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']
+      : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+    const type = types.find(x => MediaRecorder.isTypeSupported(x));
+    if (!type) { etatExport.textContent = 'Aucun format vidéo pris en charge par ce navigateur.'; return; }
+    // Avec les voix neuronales, la piste audio est mixée dans la vidéo.
+    const avecSon = moteurVoix === 'piper' && !piste.vide();
+    const flux = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...(avecSon ? piste.flux().getAudioTracks() : [])]);
+    const morceaux = [];
+    const rec = new MediaRecorder(flux, { mimeType: type, videoBitsPerSecond: 8000000 });
+    rec.ondataavailable = e => { if (e.data.size) morceaux.push(e.data); };
+    rec.onstop = () => {
+      flux.getTracks().forEach(p => p.stop());
+      enregistrement = null;
+      document.body.classList.remove('export-en-cours');
+      etatExport.textContent = 'Vidéo exportée.';
+      telecharger(nomFichier(plan.titre, type.includes('mp4') ? 'mp4' : 'webm'), new Blob(morceaux, { type: type.split(';')[0] }));
+    };
+    enregistrement = { stop: () => rec.stop() };
+    document.body.classList.add('export-en-cours');
+    etatExport.textContent = `Enregistrement en temps réel… (${formaterTemps(plan.duree)})` +
+      (avecSon ? ' avec les voix.' : moteurVoix === 'navigateur' ? ' Les voix du navigateur ne peuvent pas être enregistrées : vidéo muette.' : '');
+    t = 0;
+    rec.start(250);
+    jouer();
+  }
+
+  function exporterImage() {
+    if (!plan) return;
+    rendre(0);
+    canvas.toBlob(b => telecharger(nomFichier(plan.titre + '-' + t.toFixed(1), 'png'), b), 'image/png');
+  }
+
+  function exporterPlan() {
+    if (!plan) return;
+    const propre = { ...plan, personnages: plan.personnages.map(({ couleurRendu, ...p }) => p) };
+    telecharger(nomFichier(plan.titre + '-plan-de-tournage', 'json'), JSON.stringify(propre, null, 2), 'application/json');
+  }
+
+  // ---------- Événements ----------
+
+  $('#generer').addEventListener('click', () => { arreter(); t = 0; generer(); });
+  editeur.addEventListener('input', () => historique.executer(modifierScenario(editeur.value)));
+  $('#exemple').addEventListener('click', () => {
+    historique.executer(modifierScenario(SCENARIO_EXEMPLE));
+    arreter(); t = 0; generer();
+  });
+  // Ouvrir : un projet .studio.json, ou un scénario .txt (qui devient un nouveau projet).
+  $('#importer').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    f.text().then(texte => {
+      try {
+        const projet = /\.json$/i.test(f.name) ? Projet.charger(texte) : Projet.nouveauProjet(texte);
+        historique.executer(remplacerProjet(projet, `ouvrir « ${f.name} »`));
+        arreter(); t = 0; generer();
+        etatExport.textContent = `« ${f.name} » ouvert.`;
+      } catch (err) {
+        etatExport.textContent = `Impossible d'ouvrir « ${f.name} » : ${err.message}`;
+      }
+    });
+    e.target.value = '';
+  });
+  $('#enregistrer').addEventListener('click', () => {
+    const p = historique.projet;
+    telecharger(nomFichier(p.titre, 'studio.json'), Projet.serialiser(p), 'application/json');
+  });
+  $('#exporter-txt').addEventListener('click', () => telecharger(nomFichier(historique.projet.titre, 'txt'), historique.projet.scenario, 'text/plain'));
+  $('#nouveau').addEventListener('click', () => {
+    historique.executer(remplacerProjet(Projet.nouveauProjet('TITRE: Nouveau projet\n\nSCÈNE 1 — EXT. RUE — JOUR\n'), 'nouveau projet'));
+    arreter(); t = 0; generer();
+  });
+  $('#annuler').addEventListener('click', () => historique.annuler());
+  $('#retablir').addEventListener('click', () => historique.retablir());
+  boutonLecture.addEventListener('click', () => (lecture ? arreter() : jouer()));
+  $('#debut').addEventListener('click', () => sauter(0));
+  curseur.addEventListener('input', () => sauter(parseFloat(curseur.value)));
+  frise.addEventListener('click', e => {
+    if (e.target !== frise) return;
+    const r = frise.getBoundingClientRect();
+    sauter((e.clientX - r.left) / r.width * plan.duree);
+  });
+  $('#opt-soustitres').addEventListener('change', e => historique.executer(reglerOption('sousTitres', e.target.checked)));
+  $('#opt-cinema').addEventListener('change', e => historique.executer(reglerOption('cinemascope', e.target.checked)));
+  $('#opt-vfx').addEventListener('change', e => historique.executer(reglerOption('vfx', e.target.checked)));
+  if (!plateau.vfxDisponible) {
+    $('#opt-vfx').checked = false;
+    $('#opt-vfx').disabled = true;
+    etatExport.textContent = 'Post-production indisponible sur ce navigateur : rendu standard.';
+  }
+  $('#opt-voix').value = moteurVoix;
+  $('#preparer-voix').hidden = moteurVoix !== 'piper';
+  $('#opt-voix').addEventListener('change', e => historique.executer(reglerOption('voix', e.target.value)));
+  $('#preparer-voix').addEventListener('click', preparerVoix);
+  // Les voix du système arrivent parfois après le chargement de la page.
+  moteurNavigateur.quandPret(() => { if (plan) { attribuerVoix(); afficherMessages(); } });
+  $('#opt-resolution').addEventListener('change', e => historique.executer(reglerOption('resolution', e.target.value)));
+
+  // Le projet a changé (commande, annulation, rétablissement) : on aligne l'interface et le rendu dessus.
+  let reglagesAppliques = null;
+  function appliquerReglages(r) {
+    $('#opt-soustitres').checked = r.sousTitres;
+    $('#opt-cinema').checked = r.cinemascope;
+    if (plateau.vfxDisponible) $('#opt-vfx').checked = r.vfx;
+    $('#opt-voix').value = r.voix;
+    $('#opt-resolution').value = r.resolution;
+    plateau.reglerOptions({ sousTitres: r.sousTitres, cinemascope: r.cinemascope, vfx: r.vfx && plateau.vfxDisponible });
+    if (!reglagesAppliques || reglagesAppliques.resolution !== r.resolution) {
+      const [l, h] = r.resolution.split('x').map(Number);
+      plateau.redimensionner(l, h);
+    }
+    const changementVoix = reglagesAppliques && reglagesAppliques.voix !== r.voix;
+    reglagesAppliques = r;
+    if (changementVoix) choisirMoteur(r.voix);
+  }
+
+  let minuteurSauvegarde = null;
+  function mettreAJourHistorique() {
+    const a = historique.prochaineAnnulation(), r = historique.prochainRetablissement();
+    $('#annuler').disabled = !a; $('#annuler').title = a ? `Annuler : ${a} (Ctrl+Z)` : 'Rien à annuler';
+    $('#retablir').disabled = !r; $('#retablir').title = r ? `Rétablir : ${r} (Ctrl+Y)` : 'Rien à rétablir';
+  }
+  historique.abonner((projet, origine) => {
+    if (projet.reglages !== reglagesAppliques) appliquerReglages(projet.reglages);
+    if (origine !== 'execution' || editeur.value !== projet.scenario) {
+      if (editeur.value !== projet.scenario) { editeur.value = projet.scenario; arreter(); t = 0; generer(); }
+    }
+    mettreAJourHistorique();
+    clearTimeout(minuteurSauvegarde);
+    minuteurSauvegarde = setTimeout(() => {
+      try { localStorage.setItem(CLE_PROJET, Projet.serialiser(projet)); } catch (e) { /* stockage plein ou indisponible */ }
+    }, 400);
+  });
+  appliquerReglages(historique.projet.reglages);
+  mettreAJourHistorique();
+  $('#export-video').addEventListener('click', exporterVideo);
+  $('#export-image').addEventListener('click', exporterImage);
+  $('#export-plan').addEventListener('click', exporterPlan);
+
+  // ---------- Atelier : planches de validation des personnages ----------
+  const dialogue = $('#atelier');
+  const choixPersonnage = $('#atelier-personnage');
+  const toileAtelier = $('#atelier-canvas');
+  let atelier = null;
+
+  function dessinerPlanche() {
+    const p = plan && plan.personnages.find(x => x.id === choixPersonnage.value);
+    if (!p) return;
+    $('#atelier-etat').textContent = 'Rendu de la planche…';
+    // Laisse le navigateur afficher le message avant le rendu (quelques centaines de ms).
+    setTimeout(() => {
+      try {
+        atelier = atelier || Atelier.creerAtelier(THREE);
+        const r = atelier.rendrePlanche(p, toileAtelier);
+        $('#atelier-etat').textContent = r.conforme
+          ? `${p.nom} : conforme à la bible graphique, ${Math.round(r.audit.ratio * 100)} % cartoon.`
+          : `${p.nom} : non conforme, voir la planche.`;
+      } catch (e) {
+        $('#atelier-etat').textContent = 'Impossible de rendre la planche : ' + e.message;
+      }
+    }, 30);
+  }
+
+  $('#ouvrir-atelier').addEventListener('click', () => {
+    if (!plan || !plan.personnages.length) { etatExport.textContent = 'Aucun personnage dans le scénario.'; return; }
+    arreter();
+    choixPersonnage.innerHTML = plan.personnages.map(p => `<option value="${echapper(p.id)}">${echapper(p.nom)}</option>`).join('');
+    dialogue.showModal();
+    dessinerPlanche();
+  });
+  choixPersonnage.addEventListener('change', dessinerPlanche);
+  $('#atelier-fermer').addEventListener('click', () => dialogue.close());
+  $('#atelier-png').addEventListener('click', () => {
+    toileAtelier.toBlob(b => telecharger(nomFichier('planche-' + choixPersonnage.value, 'png'), b), 'image/png');
+  });
+  editeur.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); arreter(); t = 0; generer(); jouer(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target === editeur || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && e.key.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); historique.annuler(); return; }
+    if (ctrl && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) { e.preventDefault(); historique.retablir(); return; }
+    if (e.code === 'Space') { e.preventDefault(); lecture ? arreter() : jouer(); }
+    if (e.code === 'ArrowRight') sauter(t + 2);
+    if (e.code === 'ArrowLeft') sauter(t - 2);
+  });
+
+  generer();
+  requestAnimationFrame(boucle);
+
+  // Accès pour le débogage et les tests automatisés.
+  racine.studio = { generer, jouer, arreter, sauter, historique, get plan() { return plan; }, get t() { return t; } };
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+else demarrer();

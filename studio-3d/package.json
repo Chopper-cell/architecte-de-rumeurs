@@ -1,0 +1,25 @@
+{
+  "name": "studio-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Studio d'animation 3D : du scénario aux séquences animées (16:9 et 9:16).",
+  "type": "module",
+  "scripts": {
+    "build": "node outils/build.mjs",
+    "watch": "node outils/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts tests/*.test.js",
+    "verifier": "npm run typecheck && npm test && npm run build",
+    "test:e2e": "npm run build && node tests/e2e/fumee.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.12",
+    "@types/three": "0.159.0",
+    "esbuild": "0.25.11",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "three": "0.159.0"
+  }
+}

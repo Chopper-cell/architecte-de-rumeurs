@@ -8,7 +8,37 @@ Logiciel web qui transforme un scénario écrit en séquences 3D jouables et exp
 
 ## Lancer
 
-Ouvre `studio-3d/index.html` dans un navigateur récent (Chrome, Edge, Firefox). Aucun serveur, aucune installation, aucune connexion : Three.js est fourni dans `vendor/`.
+Ouvre `studio-3d/index.html` dans un navigateur récent (Chrome, Edge, Firefox). Aucun serveur, aucune installation, aucune connexion : la page charge `dist/studio.js`, un script unique déjà compilé qui contient Three.js.
+
+## Développer
+
+Le code source est dans `src/`, organisé par module :
+
+| Dossier | Contenu |
+|---|---|
+| `src/noyau/` | Fichier de projet versionné et commandes avec annulation (TypeScript strict) |
+| `src/scenario/` | Analyse du scénario, réalisation automatique, exemple |
+| `src/personnages/` | Bible graphique, personnages cartoon, planches de validation |
+| `src/scene/` | Plateau 3D et post-production |
+| `src/audio/` | Voix |
+| `src/outils/` | Diagnostic de la machine |
+| `src/app/` | Interface du studio |
+
+Il faut [Node.js](https://nodejs.org) (gratuit). Dans `studio-3d/` :
+
+```bash
+npm install          # une seule fois
+npm run build        # recompile dist/ après chaque modification de src/
+npm run watch        # recompile automatiquement pendant le développement
+npm run verifier     # vérification TypeScript, tests, compilation
+npm run test:e2e     # test de bout en bout dans Chromium (Playwright requis)
+```
+
+Le dossier `dist/` est versionné : le studio reste utilisable par un simple double-clic, sans rien installer. Les modules hérités du prototype sont des modules ES en JavaScript. Ils passeront en TypeScript strict un par un. Le nouveau code est écrit directement en TypeScript strict.
+
+## Projets
+
+Un projet (`.studio.json`) contient le scénario et les réglages. Il est versionné : un fichier ancien est migré automatiquement à l'ouverture. Chaque modification passe par une commande, ce qui permet de l'annuler (↶, `Ctrl + Z`) et de la rétablir (↷, `Ctrl + Y`). Le projet en cours est enregistré automatiquement dans le navigateur. « Enregistrer le projet » le télécharge, « Ouvrir… » accepte un projet `.studio.json` ou un scénario `.txt`.
 
 ## Chaîne de fabrication
 
@@ -140,5 +170,5 @@ Il en déduit un profil (modeste, standard ou confortable) et des réglages cons
 ## Tests
 
 ```bash
-node --test studio-3d/tests/*.test.js
+cd studio-3d && npm test
 ```

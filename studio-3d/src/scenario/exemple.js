@@ -1,6 +1,5 @@
 // Scénario d'exemple chargé par défaut dans l'éditeur (script classique pour fonctionner en file://).
-(function (racine) {
-  const texte = `TITRE: La Rumeur du boulanger
+const texte = `TITRE: La Rumeur du boulanger
 
 # Personnages : couleur, taille (m), voix (grave/aigue), genre de voix (homme/femme), et fiche de la bible graphique (âge, silhouette, coiffure, accessoires)
 PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe
@@ -35,6 +34,5 @@ LUMIÈRE: orage
 BRUNO: (déterminé) Alors on va rectifier. Calmement, avec des faits.
 [Bruno et Chloé sortent par la porte.]
 `;
-  if (typeof module === 'object' && module.exports) module.exports = texte;
-  else racine.SCENARIO_EXEMPLE = texte;
-})(typeof self !== 'undefined' ? self : this);
+
+export default texte;

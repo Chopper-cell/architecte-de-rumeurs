@@ -1,7 +1,7 @@
-// Tests du profil de machine : node --test studio-3d/tests/*.test.js
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { profiler } = require('../src/diagnostic.js');
+// Tests du profil de machine : npm test (dans studio-3d)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { profiler } from '../src/outils/diagnostic.js';
 
 const mesures = (ips3vfx, ips3, extra = {}) => ({
   gpu: 'ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_0 ps_5_0, D3D11)', webgl2: true, voixFr: 2, memoireGo: 8,

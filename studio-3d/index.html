@@ -92,6 +92,7 @@
     }
 
     button:hover, .bouton-fichier:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: default; }
 
     .principal {
       background: var(--accent-fonce);
@@ -256,9 +257,15 @@
         <textarea id="scenario" spellcheck="false"></textarea>
         <div class="boutons">
           <button type="button" id="generer" class="principal" title="Ctrl + Entrée pour générer et lire">Générer les séquences</button>
+          <button type="button" id="annuler" aria-label="Annuler">↶ Annuler</button>
+          <button type="button" id="retablir" aria-label="Rétablir">↷ Rétablir</button>
+        </div>
+        <div class="boutons">
+          <button type="button" id="nouveau">Nouveau</button>
+          <label class="bouton-fichier">Ouvrir…<input type="file" id="importer" accept=".json,.txt,.fountain,application/json,text/plain"></label>
+          <button type="button" id="enregistrer" title="Projet complet : scénario et réglages (.studio.json)">Enregistrer le projet</button>
+          <button type="button" id="exporter-txt">Exporter le scénario (.txt)</button>
           <button type="button" id="exemple">Exemple</button>
-          <label class="bouton-fichier">Importer .txt<input type="file" id="importer" accept=".txt,.fountain,text/plain"></label>
-          <button type="button" id="enregistrer">Enregistrer</button>
         </div>
       </div>
 
@@ -348,6 +355,7 @@
               <li><code>Espace</code> : lecture / pause</li>
               <li><code>←</code> <code>→</code> : reculer / avancer de 2 s</li>
               <li><code>Ctrl + Entrée</code> dans l'éditeur : générer et lire</li>
+              <li><code>Ctrl + Z</code> / <code>Ctrl + Y</code> (hors de l'éditeur) : annuler / rétablir</li>
             </ul>
           </details>
         </div>
@@ -366,17 +374,7 @@
     <canvas id="atelier-canvas" width="1800" height="1320" aria-label="Planche de validation du personnage"></canvas>
   </dialog>
 
-  <!-- Scripts classiques : le studio fonctionne en ouvrant ce fichier directement, sans serveur ni connexion. -->
-  <script src="vendor/three.min.js"></script>
-  <script src="exemples/la-rumeur-du-boulanger.js"></script>
-  <script src="src/parser.js"></script>
-  <script src="src/director.js"></script>
-  <script src="src/bible.js"></script>
-  <script src="src/personnages.js"></script>
-  <script src="src/vfx.js"></script>
-  <script src="src/stage.js"></script>
-  <script src="src/voix.js"></script>
-  <script src="src/atelier.js"></script>
-  <script src="src/app.js"></script>
+  <!-- Script unique généré par « npm run build » (dossier dist/) : la page fonctionne en l'ouvrant directement, sans serveur. -->
+  <script src="dist/studio.js"></script>
 </body>
 </html>
