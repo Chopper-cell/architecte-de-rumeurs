@@ -131,28 +131,67 @@
       {
         "id": "alice",
         "nom": "Alice",
-        "role": "principal",
+        "role": "protagoniste",
         "visuel": "PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe",
         "fiche": {
-          "identite": "",
-          "age": "",
-          "apparence": "",
-          "personnalite": "",
-          "famille": "",
-          "enfance": "",
-          "milieu": "",
-          "qualites": [],
-          "defauts": [],
-          "peurs": [],
-          "faiblesses": [],
-          "forces": [],
-          "objectifs": [],
-          "motivations": [],
-          "secrets": [],
-          "blessures": [],
-          "evolutionPrevue": ""
+          "identite": "Alice Roussel, rédactrice (et seule journaliste) de L'Écho de Valbrume.",
+          "age": "34 ans",
+          "apparence": "Silhouette fine, chignon brun, écharpe rouge qu'elle ne quitte jamais.",
+          "personnalite": "Curieuse, chaleureuse, drôle, impulsive : elle fonce avant de réfléchir.",
+          "famille": "Fille unique de Paul Roussel, journaliste respecté du village, mort il y a cinq ans ; mère partie vivre à Sarlenne.",
+          "enfance": "A grandi entre les rotatives de L'Écho et les conversations du café du Coin.",
+          "milieu": "Ancienne du village ; tout le monde la connaît, beaucoup lui confient leurs secrets.",
+          "qualites": [
+            "Courage",
+            "Empathie",
+            "Sait faire parler les gens"
+          ],
+          "defauts": [
+            "Répète avant de vérifier",
+            "Veut être la première à savoir",
+            "Orgueilleuse quand elle a tort"
+          ],
+          "peurs": [
+            "Se tromper en public",
+            "Voir mourir L'Écho"
+          ],
+          "faiblesses": [
+            "Ses impulsions",
+            "Le besoin d'être aimée du village"
+          ],
+          "forces": [
+            "Connaît tout le monde",
+            "Ne lâche jamais une piste"
+          ],
+          "objectifs": [
+            "Sauver L'Écho de la faillite",
+            "Découvrir qui fabrique les rumeurs"
+          ],
+          "motivations": [
+            "Prouver qu'une information peut encore être vraie"
+          ],
+          "secrets": [
+            "En 2021, l'article de son père a lancé la rumeur contre Lucas Ferrand. Alice, 14 ans, avait rapporté le bruit qui courait au café. Elle n'en a jamais parlé."
+          ],
+          "blessures": [
+            "La culpabilité, enfouie, d'avoir participé à la rumeur qui a chassé les Ferrand."
+          ],
+          "evolutionPrevue": "De colporteuse à chercheuse de vérité : elle devra reconnaître publiquement la faute de son père et la sienne."
         },
-        "relations": []
+        "relations": [
+          {
+            "avec": "bruno",
+            "nature": "vieille amitié, taquineries quotidiennes",
+            "intensite": 2,
+            "note": "Confiance totale… jusqu'à ce que le passé de Bruno chez Helix éclate."
+          },
+          {
+            "avec": "chloe",
+            "nature": "complicité de grande sœur",
+            "intensite": 2,
+            "note": "Bombe à retardement : l'article de son père a détruit la famille de Chloé."
+          }
+        ]
       },
       {
         "id": "bruno",
@@ -160,25 +199,61 @@
         "role": "principal",
         "visuel": "PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate",
         "fiche": {
-          "identite": "",
-          "age": "",
-          "apparence": "",
-          "personnalite": "",
-          "famille": "",
-          "enfance": "",
-          "milieu": "",
-          "qualites": [],
-          "defauts": [],
-          "peurs": [],
-          "faiblesses": [],
-          "forces": [],
-          "objectifs": [],
-          "motivations": [],
-          "secrets": [],
-          "blessures": [],
-          "evolutionPrevue": ""
+          "identite": "Bruno Kessler, réparateur de tout ce qui a un moteur ou une batterie (atelier derrière le café du Coin).",
+          "age": "41 ans",
+          "apparence": "Costaud, cheveux courts noirs, toujours une cravate, même en forêt.",
+          "personnalite": "Rationnel, pince-sans-rire, loyal, calme sous la pression ; fuit les conflits.",
+          "famille": "Célibataire ; une sœur à Lyon qu'il appelle rarement.",
+          "enfance": "Fils de mécanicien, passionné de modèles réduits volants.",
+          "milieu": "Néo-rural, installé à Valbrume en 2038 « pour le calme ».",
+          "qualites": [
+            "Rigueur",
+            "Sang-froid",
+            "Génie technique"
+          ],
+          "defauts": [
+            "Se moque de tout",
+            "Cache ses émotions",
+            "Ment par omission"
+          ],
+          "peurs": [
+            "Que son passé chez Helix Climat ressorte"
+          ],
+          "faiblesses": [
+            "La culpabilité"
+          ],
+          "forces": [
+            "Connaît le fonctionnement des machines d'Helix Climat"
+          ],
+          "objectifs": [
+            "Rester tranquille",
+            "Puis protéger Alice et Chloé"
+          ],
+          "motivations": [
+            "Se racheter"
+          ],
+          "secrets": [
+            "Ingénieur drones chez Helix Climat de 2028 à 2038 : il a signé des rapports de sécurité qu'il savait incomplets, concernant la vallée de Valbrume. Il a démissionné du jour au lendemain."
+          ],
+          "blessures": [
+            "Avoir fermé les yeux par confort."
+          ],
+          "evolutionPrevue": "Du silence complice au lanceur d'alerte."
         },
-        "relations": []
+        "relations": [
+          {
+            "avec": "alice",
+            "nature": "vieille amitié",
+            "intensite": 2,
+            "note": "Il lui cache son passé."
+          },
+          {
+            "avec": "chloe",
+            "nature": "rivalité de bricoleurs",
+            "intensite": 1,
+            "note": "Deviendra une relation de mentor."
+          }
+        ]
       },
       {
         "id": "chloe",
@@ -186,25 +261,63 @@
         "role": "principal",
         "visuel": "PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes",
         "fiche": {
-          "identite": "",
-          "age": "",
-          "apparence": "",
-          "personnalite": "",
-          "famille": "",
-          "enfance": "",
-          "milieu": "",
-          "qualites": [],
-          "defauts": [],
-          "peurs": [],
-          "faiblesses": [],
-          "forces": [],
-          "objectifs": [],
-          "motivations": [],
-          "secrets": [],
-          "blessures": [],
-          "evolutionPrevue": ""
+          "identite": "Chloé Benali, lycéenne et inventrice.",
+          "age": "16 ans",
+          "apparence": "Silhouette ronde, couettes, lunettes, toujours des bouts de fil électrique dans les poches.",
+          "personnalite": "Bavarde, observatrice, inventive ; déteste perdre.",
+          "famille": "Élevée par sa mère, Nadia Benali, à Sarlenne. Son père est « parti quand elle était petite » ; sa mère refuse d'en parler.",
+          "enfance": "Une enfance en appartement, à démonter tout ce qui lui tombait sous la main.",
+          "milieu": "Arrivée à Valbrume au printemps 2041 ; prend le car chaque matin pour le lycée de Sarlenne.",
+          "qualites": [
+            "Ingéniosité",
+            "Humour",
+            "Sens du détail (elle repère les défauts des fausses voix)"
+          ],
+          "defauts": [
+            "Désobéit",
+            "Prend des risques",
+            "Ses gadgets ne marchent qu'à moitié"
+          ],
+          "peurs": [
+            "Être un fardeau",
+            "Être abandonnée"
+          ],
+          "faiblesses": [
+            "L'impatience"
+          ],
+          "forces": [
+            "La technologie",
+            "Un regard neuf sur le village"
+          ],
+          "objectifs": [
+            "Construire un relais pour capter le réseau dans la vallée",
+            "Comprendre pourquoi sa mère a peur de Valbrume"
+          ],
+          "motivations": [
+            "Trouver sa place"
+          ],
+          "secrets": [
+            "Elle l'ignore au début : son père est Lucas Ferrand. Sa mère a repris son nom de jeune fille."
+          ],
+          "blessures": [
+            "L'absence de son père, et le silence de sa mère."
+          ],
+          "evolutionPrevue": "De la tentation de la vengeance au choix de la vérité."
         },
-        "relations": []
+        "relations": [
+          {
+            "avec": "alice",
+            "nature": "admiration, complicité",
+            "intensite": 2,
+            "note": "Se brisera à la révélation de l'article de 2021."
+          },
+          {
+            "avec": "bruno",
+            "nature": "rivalité de bricoleurs",
+            "intensite": 1,
+            "note": "Elle veut lui prouver qu'elle est meilleure."
+          }
+        ]
       }
     ],
     "mysteres": [
@@ -266,5 +379,5 @@
     }
   },
   "creeLe": "2026-11-29T18:00:00.000Z",
-  "modifieLe": "2026-11-29T18:00:00.000Z"
+  "modifieLe": "2026-11-29T19:00:00.000Z"
 }
