@@ -95,11 +95,11 @@ test('les retouches qui ne correspondent plus au scénario sont signalées', () 
   assert.ok(p.avertissements.some((a: string) => a.includes('2 retouches')));
 });
 
-test('document v2 : migration depuis v1, aller-retour identique, validation', () => {
+test('migration depuis v1 et v2 (retouches conservées), aller-retour identique, validation', () => {
   const v1 = { format: 'studio-projet', version: 1, titre: 'X', scenario: 'TITRE: X', creeLe: T0.toISOString(), modifieLe: T0.toISOString(), reglages: {} };
   const p = Projet.migrer(v1, T0);
-  assert.equal(p.version, 2);
-  assert.deepEqual(p.retouches, { temps: {}, scenes: {} });
+  assert.equal(p.version, Projet.VERSION_PROJET);
+  assert.deepEqual(Projet.retouchesCourantes(p), { temps: {}, scenes: {} });
   const q = retoucherScene(0, { positions: { alice: [1, 2] } }, 'déplacer', { maintenant: T0 }).appliquer(
     retoucherTemps('0|action|x|0', { duree: 3, plan: { type: 'moyen', sujet: 'alice' } }, 'durée', { maintenant: T0 }).appliquer(p));
   assert.deepEqual(Projet.charger(Projet.serialiser(q)), q);
@@ -112,17 +112,17 @@ test('commandes de retouche : fusion des champs, retrait par null, aucune étape
   const h = new Historique(Projet.nouveauProjet('TITRE: X', T0));
   h.executer(retoucherTemps('k', { duree: 3 }, 'durée'), 0);
   h.executer(retoucherTemps('k', { plan: { type: 'large' } }, 'plan'), 10_000);
-  assert.deepEqual(h.projet.retouches.temps.k, { duree: 3, plan: { type: 'large' } });
+  assert.deepEqual(Projet.retouchesCourantes(h.projet).temps.k, { duree: 3, plan: { type: 'large' } });
   const avant = h.projet;
   h.executer(retoucherTemps('k', { duree: 3 }, 'même durée'), 20_000);
   assert.equal(h.projet, avant, 'une retouche identique ne change rien');
   h.executer(retoucherTemps('k', { duree: null, plan: null }, 'automatique'), 30_000);
-  assert.equal(h.projet.retouches.temps.k, undefined, 'une retouche vide disparaît');
+  assert.equal(Projet.retouchesCourantes(h.projet).temps.k, undefined, 'une retouche vide disparaît');
   h.annuler();
-  assert.deepEqual(h.projet.retouches.temps.k, { duree: 3, plan: { type: 'large' } });
+  assert.deepEqual(Projet.retouchesCourantes(h.projet).temps.k, { duree: 3, plan: { type: 'large' } });
   h.executer(retoucherScene(0, { decor: 'rue' }, 'décor'), 40_000);
   h.executer(effacerRetouches(), 50_000);
-  assert.deepEqual(h.projet.retouches, { temps: {}, scenes: {} });
+  assert.deepEqual(Projet.retouchesCourantes(h.projet), { temps: {}, scenes: {} });
   h.annuler();
-  assert.equal(h.projet.retouches.scenes['0'].decor, 'rue');
+  assert.equal(Projet.retouchesCourantes(h.projet).scenes['0'].decor, 'rue');
 });

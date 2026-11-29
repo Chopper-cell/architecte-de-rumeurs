@@ -4,10 +4,15 @@
  * le lisent, et ne le modifient que par des commandes (voir commandes.ts).
  *
  * Le format est versionné : chaque fichier ancien est migré vers la version courante au chargement.
+ *
+ * Version 3 (studio de séries) : le projet contient une narration (univers, série, saisons, chapitres,
+ * personnages, mystères, mémoire). Chaque chapitre porte son scénario et ses retouches ; le studio 3D
+ * travaille sur le « chapitre ouvert » (voir chapitreCourant, scenarioCourant, retouchesCourantes).
  */
+import { narrationIndependante, validerNarration, type Chapitre, type Narration } from '../narration/modele.js';
 
 export const FORMAT_PROJET = 'studio-projet';
-export const VERSION_PROJET = 2;
+export const VERSION_PROJET = 3;
 
 export type FormatImage = '16:9' | '9:16';
 export type MoteurVoix = 'aucune' | 'navigateur' | 'piper';
@@ -61,14 +66,28 @@ export function retouchesVides(): Retouches {
 export interface Projet {
   format: typeof FORMAT_PROJET;
   version: number;
+  /** Titre du projet : titre de la série (mode série) ou du scénario (mode indépendant). */
   titre: string;
-  /** Texte du scénario (syntaxe décrite dans le README). */
-  scenario: string;
   reglages: ReglagesProjet;
-  /** Version 2 : corrections manuelles du plan automatique (timeline, caméra, scènes). */
-  retouches: Retouches;
+  /** Version 3 : univers, série, saisons, chapitres (chacun avec son scénario et ses retouches), personnages… */
+  narration: Narration;
   creeLe: string;
   modifieLe: string;
+}
+
+/** Chapitre ouvert dans le studio 3D. */
+export function chapitreCourant(p: Projet): Chapitre {
+  return p.narration.chapitres.find(c => c.id === p.narration.chapitreOuvert) || p.narration.chapitres[0];
+}
+
+/** Scénario du chapitre ouvert (ce que le studio 3D produit). */
+export function scenarioCourant(p: Projet): string {
+  return chapitreCourant(p).scenario;
+}
+
+/** Retouches du réalisateur du chapitre ouvert. */
+export function retouchesCourantes(p: Projet): Retouches {
+  return chapitreCourant(p).retouches;
 }
 
 export const REGLAGES_PAR_DEFAUT: Readonly<ReglagesProjet> = Object.freeze({
@@ -89,9 +108,8 @@ export function nouveauProjet(scenario = '', maintenant = new Date()): Projet {
     format: FORMAT_PROJET,
     version: VERSION_PROJET,
     titre: titreDuScenario(scenario),
-    scenario,
     reglages: { ...REGLAGES_PAR_DEFAUT },
-    retouches: retouchesVides(),
+    narration: narrationIndependante(scenario, titreDuScenario(scenario)),
     creeLe: date,
     modifieLe: date
   };
@@ -116,7 +134,6 @@ export function valider(objet: unknown): ResultatValidation {
   if (o.format !== FORMAT_PROJET) erreurs.push(`format attendu « ${FORMAT_PROJET} »`);
   if (o.version !== VERSION_PROJET) erreurs.push(`version attendue ${VERSION_PROJET}, reçue ${String(o.version)}`);
   if (typeof o.titre !== 'string') erreurs.push('titre manquant');
-  if (typeof o.scenario !== 'string') erreurs.push('scénario manquant');
   for (const champ of ['creeLe', 'modifieLe'] as const) {
     if (typeof o[champ] !== 'string' || Number.isNaN(Date.parse(o[champ] as string))) erreurs.push(`date ${champ} invalide`);
   }
@@ -128,7 +145,13 @@ export function valider(objet: unknown): ResultatValidation {
     for (const b of ['sousTitres', 'cinemascope', 'vfx'] as const) if (typeof r[b] !== 'boolean') erreurs.push(`réglage ${b} invalide`);
     if (typeof r.resolution !== 'string' || !/^\d{3,4}x\d{3,4}$/.test(r.resolution)) erreurs.push(`résolution invalide : ${String(r.resolution)}`);
   }
-  erreurs.push(...validerRetouches(o.retouches));
+  const n = validerNarration(o.narration);
+  erreurs.push(...n);
+  if (!n.length) {
+    for (const c of (o.narration as Narration).chapitres) {
+      erreurs.push(...validerRetouches(c.retouches).map(x => `chapitre ${c.numero} : ${x}`));
+    }
+  }
   return { ok: erreurs.length === 0, erreurs };
 }
 
@@ -183,17 +206,29 @@ export function migrer(donnees: unknown, maintenant = new Date()): Projet {
   if (typeof o.version !== 'number' || o.version > VERSION_PROJET) {
     throw new Error(`Version de projet non prise en charge (${String(o.version)}) : mets le studio à jour.`);
   }
-  // Version 1 → 2 : ajout des retouches (vides). Dans tous les cas, on complète les réglages et les
-  // retouches absents par les valeurs par défaut (tolérance aux fichiers édités à la main).
-  const r = o.retouches as Partial<Retouches> | undefined;
-  const projet: Projet = {
-    ...nouveauProjet(typeof o.scenario === 'string' ? o.scenario : '', maintenant),
-    ...o,
-    reglages: { ...REGLAGES_PAR_DEFAUT, ...(o.reglages || {}) },
-    retouches: { temps: { ...((r && r.temps) || {}) }, scenes: { ...((r && r.scenes) || {}) } },
-    version: VERSION_PROJET,
-    format: FORMAT_PROJET
-  } as Projet;
+  let projet: Projet;
+  if (o.version < 3) {
+    // Versions 1 et 2 : un scénario unique (et ses retouches en v2) → une série en mode indépendant,
+    // avec un seul chapitre qui reprend tout. Rien n'est perdu.
+    const ancien = o as Partial<Projet> & { scenario?: unknown; retouches?: Partial<Retouches> };
+    const scenario = typeof ancien.scenario === 'string' ? ancien.scenario : '';
+    const r = ancien.retouches;
+    const retouches = { temps: { ...((r && r.temps) || {}) }, scenes: { ...((r && r.scenes) || {}) } };
+    const titre = typeof o.titre === 'string' ? o.titre : titreDuScenario(scenario);
+    const { scenario: _s, retouches: _r, ...reste } = ancien;
+    projet = {
+      ...nouveauProjet(scenario, maintenant),
+      ...reste,
+      titre,
+      reglages: { ...REGLAGES_PAR_DEFAUT, ...(o.reglages || {}) },
+      narration: narrationIndependante(scenario, titre, retouches),
+      version: VERSION_PROJET,
+      format: FORMAT_PROJET
+    } as Projet;
+  } else {
+    // Version 3 : on complète seulement les réglages absents (tolérance aux fichiers édités à la main).
+    projet = { ...o, reglages: { ...REGLAGES_PAR_DEFAUT, ...(o.reglages || {}) }, format: FORMAT_PROJET } as Projet;
+  }
   const v = valider(projet);
   if (!v.ok) throw new Error('Projet invalide : ' + v.erreurs.join(' ; '));
   return projet;

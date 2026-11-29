@@ -17,6 +17,17 @@ Historique : e8d8cbf, f76cf5b, 7df11c3, 8b107e7 (jeu, 2026-07-23) → ccaaedc (S
 
 ## 2. Dernier travail effectué (précisément)
 
+**Studio de séries — audit puis phase N1 (socle narratif)**, demande « MISSION GLOBALE » de l'utilisateur :
+- Audit : `studio-3d/docs/AUDIT-STUDIO-NARRATIF.md`. Décisions de l'utilisateur : Claude Code écrit ; un chapitre = une
+  scène ; série avec Alice, Bruno, Chloé ; ordre N1 → N5, N6 (écriture) après N1.
+- N1 : projet **v3** (`src/narration/modele.ts`, `commandes-narration.ts`, `export-markdown.ts`, `src/noyau/stockage.ts`),
+  migration v0/v1/v2 → v3 sans perte, studio sur le chapitre ouvert, chapitres validés protégés, IndexedDB + copies de
+  sécurité, bible Markdown. Détails : `studio-3d/docs/NARRATION.md`.
+- Tests : 84 unitaires (dont `narration.test.ts` 8, `stockage.test.ts` 4) ; e2e : IndexedDB, copie, restauration, bible.
+- Bogue trouvé par l'e2e et corrigé : la copie « avant ouverture » écrasait aussi le projet courant enregistré.
+- `main` = `109add0` (fusionné avant l'audit) ; l'audit et N1 sont sur la branche, non fusionnés.
+
+
 **Dix histoires prêtes à jouer** (demande : « Avec les personnages que tu avais faits au tout départ, refais le logiciel
 séquence 3D, avec 10 histoires différentes … et qu'il y ait de l'action réalisable ») :
 - Interprétation (signalée à l'utilisateur) : troupe d'origine **Alice, Bruno, Chloé** (personnages procéduraux cartoon) ;
@@ -123,11 +134,11 @@ comparaison de pixels) ; **U** = confirmé par l'utilisateur sur sa machine ; **
 
 | Commande (depuis `studio-3d/`) | Résultat |
 |---|---|
-| `npm run verifier` (typecheck + test + build) | typecheck OK ; **72/72** tests (après les dix histoires ; tests Kaito retirés) ; build OK |
+| `npm run verifier` (typecheck + test + build) | typecheck OK ; **84/84** tests (après N1) ; build OK |
 | `python3 -m unittest discover -s blender/tests` | **14/14** OK (1,7 s) |
-| `npm run test:e2e` | **36 contrôles OK** + 1 info (après les dix histoires) ; « Tous les contrôles de bout en bout sont passés. » |
+| `npm run test:e2e` | **40 contrôles OK** + 1 info (après N1) ; « Tous les contrôles de bout en bout sont passés. » |
 
-Répartition des 72 tests : bible 5, diagnostic 3, histoires 14, projet 10, retouches 10, rig-importe 8, studio 11, tiktok 6, voix 5.
+Répartition des 84 tests : bible 5, diagnostic 3, histoires 14, narration 8, projet 10, retouches 10, rig-importe 8, stockage 4, studio 11, tiktok 6, voix 5.
 
 ## 5. Limites connues et incertitudes
 

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as Projet from '../src/noyau/projet.js';
 import { Historique, modifierScenario, reglerOption, remplacerProjet } from '../src/noyau/commandes.js';
+const sc = Projet.scenarioCourant;
 
 const T0 = new Date('2026-11-29T10:00:00Z');
 const T1 = new Date('2026-11-29T10:05:00Z');
@@ -41,8 +42,8 @@ test('les réglages manquants sont complétés, les fichiers invalides refusés'
 test('une commande produit un nouveau projet sans modifier l\'ancien', () => {
   const p = Projet.nouveauProjet('A', T0);
   const q = modifierScenario('TITRE: B', T1).appliquer(p);
-  assert.equal(p.scenario, 'A');
-  assert.equal(q.scenario, 'TITRE: B');
+  assert.equal(sc(p), 'A');
+  assert.equal(sc(q), 'TITRE: B');
   assert.equal(q.titre, 'B');
   assert.equal(q.modifieLe, T1.toISOString());
   const r = reglerOption('voix', 'piper', T1).appliquer(q);
@@ -74,9 +75,9 @@ test('la frappe continue ne fait qu\'une étape d\'annulation, une pause en cré
   h.executer(modifierScenario('Bon', T1), 2000);
   h.executer(modifierScenario('Bonjour', T1), 10_000); // pause de 8 s : nouvelle étape
   h.annuler();
-  assert.equal(h.projet.scenario, 'Bon');
+  assert.equal(sc(h.projet), 'Bon');
   h.annuler();
-  assert.equal(h.projet.scenario, '');
+  assert.equal(sc(h.projet), '');
 });
 
 test('une nouvelle action après une annulation efface le futur', () => {

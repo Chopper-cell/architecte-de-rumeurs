@@ -330,6 +330,18 @@
           </div>
           <p id="resume-histoire" class="aide" style="margin-top:6px"></p>
         </div>
+        <div class="histoires">
+          <p id="etat-narration" class="aide" role="status"></p>
+          <label for="copies">Copies de sécurité (automatiques, dans ce navigateur)</label>
+          <div class="boutons" style="margin-top:6px">
+            <select id="copies" style="flex:1 1 220px"></select>
+            <button type="button" id="restaurer-copie" disabled title="Remplace le projet par cette copie (annulable avec Ctrl + Z)">Restaurer</button>
+          </div>
+          <div class="boutons">
+            <button type="button" id="exporter-bible" title="Univers, personnages, mystères, saisons et chapitres en Markdown">Exporter la bible de la série (.md)</button>
+            <label title="Inclure les fiches secrètes des antagonistes et la vérité des mystères"><input type="checkbox" id="bible-secrets"> avec les secrets</label>
+          </div>
+        </div>
       </div>
 
       <div class="panneau">

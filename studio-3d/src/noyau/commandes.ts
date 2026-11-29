@@ -4,7 +4,8 @@
  * Une commande est une fonction pure (projet → nouveau projet), ce qui donne gratuitement
  * l'annulation, le rétablissement et la garantie que personne ne modifie le projet « en douce ».
  */
-import { titreDuScenario, type FormatImage, type Projet, type ReglagesProjet, type RetoucheScene, type RetoucheTemps } from './projet.js';
+import { chapitreCourant, titreDuScenario, type FormatImage, type Projet, type ReglagesProjet, type Retouches, type RetoucheScene, type RetoucheTemps } from './projet.js';
+import { verifierModifiable, type Chapitre } from '../narration/modele.js';
 
 export interface Commande {
   /** Identifiant du type, pour le journal et les tests. */
@@ -20,12 +21,23 @@ function touche(projet: Projet, changements: Partial<Projet>, maintenant: Date):
   return { ...projet, ...changements, modifieLe: maintenant.toISOString() };
 }
 
+/** Modifie le chapitre ouvert (scénario, retouches…). En mode indépendant, le titre du projet suit celui du scénario. */
+export function modifierChapitreCourant(p: Projet, changements: Partial<Chapitre>, maintenant: Date): Projet {
+  const courant = chapitreCourant(p);
+  verifierModifiable(courant);
+  const chapitre = { ...courant, ...changements };
+  if (changements.scenario !== undefined && p.narration.mode === 'independant') chapitre.titre = titreDuScenario(changements.scenario);
+  const narration = { ...p.narration, chapitres: p.narration.chapitres.map(c => (c.id === courant.id ? chapitre : c)) };
+  const titre = p.narration.mode === 'independant' ? chapitre.titre : p.titre;
+  return touche(p, { narration, titre }, maintenant);
+}
+
 export function modifierScenario(texte: string, maintenant = new Date()): Commande {
   return {
     type: 'modifier-scenario',
     description: 'modifier le scénario',
     fusion: 'scenario',
-    appliquer: p => touche(p, { scenario: texte, titre: titreDuScenario(texte) }, maintenant)
+    appliquer: p => modifierChapitreCourant(p, { scenario: texte }, maintenant)
   };
 }
 
@@ -76,10 +88,11 @@ export function retoucherTemps(cle: string, changements: Changements<RetoucheTem
     description,
     fusion: options.fusion,
     appliquer: p => {
-      const avant = p.retouches.temps[cle];
+      const r: Retouches = chapitreCourant(p).retouches;
+      const avant = r.temps[cle];
       const apres = fusionner(avant, changements);
       if (JSON.stringify(avant) === JSON.stringify(apres)) return p;
-      return touche(p, { retouches: { ...p.retouches, temps: avecEntree(p.retouches.temps, cle, apres) } }, options.maintenant || new Date());
+      return modifierChapitreCourant(p, { retouches: { ...r, temps: avecEntree(r.temps, cle, apres) } }, options.maintenant || new Date());
     }
   };
 }
@@ -93,10 +106,11 @@ export function retoucherScene(index: number, changements: Changements<RetoucheS
     description,
     fusion: options.fusion,
     appliquer: p => {
-      const avant = p.retouches.scenes[cle];
+      const r: Retouches = chapitreCourant(p).retouches;
+      const avant = r.scenes[cle];
       const apres = fusionner(avant, changements);
       if (JSON.stringify(avant) === JSON.stringify(apres)) return p;
-      return touche(p, { retouches: { ...p.retouches, scenes: avecEntree(p.retouches.scenes, cle, apres) } }, options.maintenant || new Date());
+      return modifierChapitreCourant(p, { retouches: { ...r, scenes: avecEntree(r.scenes, cle, apres) } }, options.maintenant || new Date());
     }
   };
 }
@@ -106,8 +120,11 @@ export function effacerRetouches(maintenant = new Date()): Commande {
   return {
     type: 'effacer-retouches',
     description: 'revenir au plan automatique',
-    appliquer: p => (Object.keys(p.retouches.temps).length || Object.keys(p.retouches.scenes).length)
-      ? touche(p, { retouches: { temps: {}, scenes: {} } }, maintenant) : p
+    appliquer: p => {
+      const r = chapitreCourant(p).retouches;
+      return (Object.keys(r.temps).length || Object.keys(r.scenes).length)
+        ? modifierChapitreCourant(p, { retouches: { temps: {}, scenes: {} } }, maintenant) : p;
+    }
   };
 }
 
@@ -116,7 +133,7 @@ export function chargerHistoire(texte: string, titre: string, maintenant = new D
   return {
     type: 'charger-histoire',
     description: `charger « ${titre} »`,
-    appliquer: p => touche(p, { scenario: texte, titre: titreDuScenario(texte), retouches: { temps: {}, scenes: {} } }, maintenant)
+    appliquer: p => modifierChapitreCourant(p, { scenario: texte, retouches: { temps: {}, scenes: {} } }, maintenant)
   };
 }
 

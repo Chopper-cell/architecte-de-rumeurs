@@ -12,6 +12,7 @@
 - **Phase 1** : pont Blender (extension, vérification, export glTF + manifeste, bibliothèque, reciblage, planches).
 - Export de Kaito + prise en charge MPFB/Rigify — commit `628d52b`, fusionné dans `main`.
 - Dossier de passation (8 fichiers à la racine du dépôt) — fusionné dans `main` (52d5dab).
+- **Studio de séries : audit** (`docs/AUDIT-STUDIO-NARRATIF.md`) et **phase N1** (socle narratif v3, sauvegarde, bible) — sur la branche, non fusionné. Suivant : N6 (écriture de la série avec l'utilisateur, étape 1 : univers) puis N2.
 - **Dix histoires prêtes à jouer** avec Alice, Bruno, Chloé (actions vérifiées jouables) ; Kaito retiré du studio — sur la branche, non fusionné.
 - **Phase 2, étape 1** : retouches du réalisateur (document v2), timeline multipiste, inspecteur, gestionnaire de scènes,
   plan au sol — **sur la branche, non fusionné**.

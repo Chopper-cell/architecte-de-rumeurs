@@ -63,7 +63,7 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   const chemin = path.join(os.tmpdir(), 'studio-e2e.studio.json');
   await fichier.saveAs(chemin);
   const projet = JSON.parse(fs.readFileSync(chemin, 'utf8'));
-  verifier(projet.format === 'studio-projet' && projet.version === 2 && projet.reglages.sousTitres === false, `projet enregistré (${fichier.suggestedFilename()})`);
+  verifier(projet.format === 'studio-projet' && projet.version === 3 && projet.reglages.sousTitres === false, `projet enregistré (${fichier.suggestedFilename()})`);
   await page.click('#nouveau');
   verifier(await page.evaluate(() => studio.plan.titre === 'Nouveau projet'), 'Nouveau projet');
   await page.setInputFiles('#importer', chemin);
@@ -71,10 +71,32 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   verifier(!(await page.isChecked('#opt-soustitres')), 'le projet rouvert retrouve ses réglages');
 
   // Enregistrement automatique : la page rechargée retrouve le projet.
-  await page.waitForTimeout(600);
+  await page.evaluate(() => studio.enregistrerMaintenant());
   await page.reload();
   await page.waitForFunction(() => window.studio && window.studio.plan, null, { timeout: 30000 });
   verifier(!(await page.isChecked('#opt-soustitres')), 'le projet est restauré après rechargement de la page');
+
+  // Phase N1 : enregistrement dans IndexedDB, copies de sécurité, bible de la série.
+  const n1 = await page.evaluate(async () => {
+    await studio.copieDeSecurite(studio.historique.projet, 'test');
+    await studio.afficherCopies();
+    return { version: studio.historique.projet.version, copies: document.querySelectorAll('#copies option').length,
+             etat: document.querySelector('#etat-narration').textContent, idb: !!studio.stockage };
+  });
+  verifier(n1.idb && n1.version === 3 && n1.copies >= 1, `projet v3 enregistré dans IndexedDB, ${n1.copies} copie(s) de sécurité`);
+  verifier(/Mode indépendant/.test(n1.etat), 'état de la narration affiché (mode indépendant)');
+  const titreAvant = await page.evaluate(() => studio.historique.projet.titre);
+  await page.fill('#scenario', 'TITRE: Brouillon perdu\n');
+  await page.click('#generer');
+  await page.click('#restaurer-copie');
+  await page.waitForFunction(t => studio.historique.projet.titre === t, titreAvant, { timeout: 10000 });
+  verifier(true, `copie de sécurité restaurée (« ${titreAvant} »)`);
+  const telechBible = page.waitForEvent('download');
+  await page.click('#exporter-bible');
+  const bible = await telechBible;
+  const cheminBible = path.join(os.tmpdir(), 'studio-e2e-bible.md');
+  await bible.saveAs(cheminBible);
+  verifier(fs.readFileSync(cheminBible, 'utf8').includes('bible de la série'), `bible exportée (${bible.suggestedFilename()})`);
 
   // Format vertical 9:16 : aperçu, résolutions, annulation.
   await page.selectOption('#opt-format', '9:16');
@@ -148,7 +170,7 @@ const verifier = (cond, message) => { console.log((cond ? 'ok   ' : 'ÉCHEC') + 
   await page.mouse.move(pt.x + pt.pixelsParMetre, pt.y + pt.pixelsParMetre, { steps: 5 });
   await page.mouse.up();
   await page.waitForTimeout(200);
-  const deplace = await page.evaluate(() => [studio.plan.scenes[0].positionsInitiales.alice, studio.historique.projet.retouches.scenes['0'].positions.alice]);
+  const deplace = await page.evaluate(() => [studio.plan.scenes[0].positionsInitiales.alice, (n => n.chapitres.find(c => c.id === n.chapitreOuvert))(studio.historique.projet.narration).retouches.scenes['0'].positions.alice]);
   verifier(!!deplace[1] && JSON.stringify(deplace[0]) === JSON.stringify(deplace[1]), `plan au sol : Alice déplacée en [${deplace[0]}]`);
   etats.push(await signature());
   await page.waitForTimeout(300);

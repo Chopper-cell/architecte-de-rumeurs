@@ -16,6 +16,8 @@ import { creerGestionScenes } from '../interface/scenes.js';
 import * as Cadrage from '../scene/cadrage.ts';
 import * as Mp4 from '../export/mp4.ts';
 import { Bibliotheque } from '../bibliotheque/bibliotheque.ts';
+import { Stockage, supportIndexedDB } from '../noyau/stockage.ts';
+import { exporterBible } from '../narration/export-markdown.ts';
 
 const racine = globalThis;
 
@@ -49,7 +51,7 @@ function nomFichier(titre, extension) {
   return (ScenarioParser.identifiant(titre) || 'sequence') + '.' + extension;
 }
 
-function demarrer() {
+async function demarrer() {
     const editeur = $('#scenario');
   const canvas = $('#rendu');
   const curseur = $('#curseur');
@@ -67,7 +69,19 @@ function demarrer() {
   }
 
   // ---------- Projet : source de vérité, modifié uniquement par des commandes ----------
-  function projetInitial() {
+  // Enregistrement automatique dans IndexedDB (copies de sécurité horodatées) ; l'ancien enregistrement
+  // dans localStorage (versions précédentes du studio) est repris une fois, puis migré.
+  let stockage = null;
+  try { if (typeof indexedDB !== 'undefined') stockage = new Stockage(supportIndexedDB()); } catch (e) { stockage = null; }
+  let alerteDemarrage = '';
+  async function projetInitial() {
+    if (stockage) {
+      try {
+        const { projet, erreur } = await stockage.chargerCourant();
+        if (projet) return projet;
+        if (erreur) alerteDemarrage = `Le projet enregistré n'a pas pu être relu (${erreur}) : restaure une copie de sécurité si besoin.`;
+      } catch (e) { stockage = null; }
+    }
     try {
       const enregistre = localStorage.getItem(CLE_PROJET);
       if (enregistre) return Projet.charger(enregistre);
@@ -76,8 +90,22 @@ function demarrer() {
     } catch (e) { /* stockage indisponible ou projet illisible : on repart de l'exemple */ }
     return Projet.nouveauProjet(SCENARIO_EXEMPLE);
   }
-  const historique = new Historique(projetInitial());
-  editeur.value = historique.projet.scenario;
+  const historique = new Historique(await projetInitial());
+  const scenarioCourant = () => Projet.scenarioCourant(historique.projet);
+  const retouchesCourantes = () => Projet.retouchesCourantes(historique.projet);
+  editeur.value = scenarioCourant();
+
+  // Toute modification passe par ici : une commande refusée (chapitre validé, référence manquante…) est
+  // expliquée à l'utilisateur au lieu d'interrompre l'interface.
+  function executer(commande) {
+    try {
+      return historique.executer(commande);
+    } catch (e) {
+      etatExport.textContent = e.message;
+      if (editeur.value !== scenarioCourant()) editeur.value = scenarioCourant();
+      return historique.projet;
+    }
+  }
 
   let plateau;
   try {
@@ -145,18 +173,18 @@ function demarrer() {
   const timeline = creerTimeline({
     conteneur: $('#timeline'), inspecteur: $('#inspecteur'), zoom: $('#tl-zoom'),
     nomsPlans: NOMS_PLANS, couleurs: COULEURS_TYPES, sauter: x => sauter(x), temps: () => t,
-    retoucher: (cle, changements, description) => historique.executer(retoucherTemps(cle, changements, description))
+    retoucher: (cle, changements, description) => executer(retoucherTemps(cle, changements, description))
   });
   const gestionScenes = creerGestionScenes({
     liste: $('#liste-scenes'), sol: $('#plan-sol'), etat: $('#etat-sol'), reinitialiser: $('#positions-auto'),
-    sauter: x => sauter(x), retouches: () => historique.projet.retouches,
-    retoucher: (index, changements, description) => historique.executer(retoucherScene(index, changements, description))
+    sauter: x => sauter(x), retouches: () => retouchesCourantes(),
+    retoucher: (index, changements, description) => executer(retoucherScene(index, changements, description))
   });
   let retouchesAppliquees = null;
 
   function generer() {
-    const scenario = ScenarioParser.analyser(historique.projet.scenario);
-    retouchesAppliquees = historique.projet.retouches;
+    const scenario = ScenarioParser.analyser(scenarioCourant());
+    retouchesAppliquees = retouchesCourantes();
     plan = Director.construirePlan(scenario, { durees: dureesVoix(), retouches: retouchesAppliquees });
     plateau.charger(plan);
     attribuerVoix();
@@ -466,7 +494,7 @@ function demarrer() {
   // ---------- Événements ----------
 
   $('#generer').addEventListener('click', () => { arreter(); t = 0; generer(); });
-  editeur.addEventListener('input', () => historique.executer(modifierScenario(editeur.value)));
+  editeur.addEventListener('input', () => executer(modifierScenario(editeur.value)));
   // Dix histoires prêtes à jouer (troupe d'origine : Alice, Bruno, Chloé).
   const choixHistoire = $('#histoire');
   choixHistoire.innerHTML = HISTOIRES.map((h, i) => `<option value="${h.id}">${i + 1}. ${echapper(h.titre)}</option>`).join('');
@@ -480,7 +508,7 @@ function demarrer() {
     const h = HISTOIRES.find(x => x.id === choixHistoire.value);
     if (!h) return;
     // L'abonnement à l'historique met l'éditeur à jour et régénère la séquence.
-    historique.executer(chargerHistoire(h.texte, h.titre));
+    executer(chargerHistoire(h.texte, h.titre));
   });
   // Ouvrir : un projet .studio.json, ou un scénario .txt (qui devient un nouveau projet).
   $('#importer').addEventListener('change', e => {
@@ -489,7 +517,8 @@ function demarrer() {
     f.text().then(texte => {
       try {
         const projet = /\.json$/i.test(f.name) ? Projet.charger(texte) : Projet.nouveauProjet(texte);
-        historique.executer(remplacerProjet(projet, `ouvrir « ${f.name} »`));
+        copieDeSecurite(historique.projet, 'avant ouverture d\'un autre projet');
+        executer(remplacerProjet(projet, `ouvrir « ${f.name} »`));
         arreter(); t = 0; generer();
         etatExport.textContent = `« ${f.name} » ouvert.`;
       } catch (err) {
@@ -502,9 +531,10 @@ function demarrer() {
     const p = historique.projet;
     telecharger(nomFichier(p.titre, 'studio.json'), Projet.serialiser(p), 'application/json');
   });
-  $('#exporter-txt').addEventListener('click', () => telecharger(nomFichier(historique.projet.titre, 'txt'), historique.projet.scenario, 'text/plain'));
+  $('#exporter-txt').addEventListener('click', () => telecharger(nomFichier(historique.projet.titre, 'txt'), scenarioCourant(), 'text/plain'));
   $('#nouveau').addEventListener('click', () => {
-    historique.executer(remplacerProjet(Projet.nouveauProjet('TITRE: Nouveau projet\n\nSCÈNE 1 — EXT. RUE — JOUR\n'), 'nouveau projet'));
+    copieDeSecurite(historique.projet, 'avant nouveau projet');
+    executer(remplacerProjet(Projet.nouveauProjet('TITRE: Nouveau projet\n\nSCÈNE 1 — EXT. RUE — JOUR\n'), 'nouveau projet'));
     arreter(); t = 0; generer();
   });
   $('#annuler').addEventListener('click', () => historique.annuler());
@@ -517,9 +547,9 @@ function demarrer() {
     const r = frise.getBoundingClientRect();
     sauter((e.clientX - r.left) / r.width * plan.duree);
   });
-  $('#opt-soustitres').addEventListener('change', e => historique.executer(reglerOption('sousTitres', e.target.checked)));
-  $('#opt-cinema').addEventListener('change', e => historique.executer(reglerOption('cinemascope', e.target.checked)));
-  $('#opt-vfx').addEventListener('change', e => historique.executer(reglerOption('vfx', e.target.checked)));
+  $('#opt-soustitres').addEventListener('change', e => executer(reglerOption('sousTitres', e.target.checked)));
+  $('#opt-cinema').addEventListener('change', e => executer(reglerOption('cinemascope', e.target.checked)));
+  $('#opt-vfx').addEventListener('change', e => executer(reglerOption('vfx', e.target.checked)));
   if (!plateau.vfxDisponible) {
     $('#opt-vfx').checked = false;
     $('#opt-vfx').disabled = true;
@@ -527,14 +557,14 @@ function demarrer() {
   }
   $('#opt-voix').value = moteurVoix;
   $('#preparer-voix').hidden = moteurVoix !== 'piper';
-  $('#opt-voix').addEventListener('change', e => historique.executer(reglerOption('voix', e.target.value)));
+  $('#opt-voix').addEventListener('change', e => executer(reglerOption('voix', e.target.value)));
   $('#preparer-voix').addEventListener('click', preparerVoix);
   // Les voix du système arrivent parfois après le chargement de la page.
   moteurNavigateur.quandPret(() => { if (plan) { attribuerVoix(); afficherMessages(); } });
-  $('#opt-resolution').addEventListener('change', e => historique.executer(reglerOption('resolution', e.target.value)));
+  $('#opt-resolution').addEventListener('change', e => executer(reglerOption('resolution', e.target.value)));
   $('#opt-format').addEventListener('change', e => {
     const format = e.target.value;
-    historique.executer(changerFormat(format, Cadrage.RESOLUTIONS[format][0].valeur));
+    executer(changerFormat(format, Cadrage.RESOLUTIONS[format][0].valeur));
   });
 
   // Le projet a changé (commande, annulation, rétablissement) : on aligne l'interface et le rendu dessus.
@@ -571,20 +601,89 @@ function demarrer() {
   }
   historique.abonner((projet, origine) => {
     if (projet.reglages !== reglagesAppliques) appliquerReglages(projet.reglages);
-    if (origine !== 'execution' || editeur.value !== projet.scenario) {
-      if (editeur.value !== projet.scenario) { editeur.value = projet.scenario; arreter(); t = 0; generer(); }
+    const scenario = Projet.scenarioCourant(projet);
+    if (origine !== 'execution' || editeur.value !== scenario) {
+      if (editeur.value !== scenario) { editeur.value = scenario; arreter(); t = 0; generer(); }
     }
     // Retouche (timeline, caméra, scènes) ou son annulation : le plan est recalculé, la tête de lecture reste en place.
-    if (projet.retouches !== retouchesAppliquees) { const garde = t; arreter(); generer(); sauter(garde); }
+    if (Projet.retouchesCourantes(projet) !== retouchesAppliquees) { const garde = t; arreter(); generer(); sauter(garde); }
     mettreAJourHistorique();
+    afficherNarration();
     clearTimeout(minuteurSauvegarde);
-    minuteurSauvegarde = setTimeout(() => {
-      try { localStorage.setItem(CLE_PROJET, Projet.serialiser(projet)); } catch (e) { /* stockage plein ou indisponible */ }
-    }, 400);
+    minuteurSauvegarde = setTimeout(() => enregistrer(projet), 400);
   });
+  // ---------- Enregistrement, copies de sécurité, bible de la série (phase N1) ----------
+  // Écritures enchaînées : chacune attend la précédente (l'ordre des enregistrements est garanti).
+  let fileEnregistrement = Promise.resolve();
+  function enregistrer(projet) {
+    fileEnregistrement = fileEnregistrement.then(async () => {
+      if (!stockage) {
+        try { localStorage.setItem(CLE_PROJET, Projet.serialiser(projet)); } catch (e) { /* stockage plein ou indisponible */ }
+        return;
+      }
+      try {
+        const copie = await stockage.enregistrer(projet, new Date());
+        if (copie) afficherCopies();
+      } catch (e) { etatExport.textContent = `Enregistrement automatique impossible : ${e.message}. Enregistre le projet en fichier.`; }
+    });
+    return fileEnregistrement;
+  }
+
+  // Copie de sécurité seule (avant une opération risquée) : le projet courant enregistré n'est pas touché.
+  function copieDeSecurite(projet, raison) {
+    if (!stockage) return Promise.resolve();
+    fileEnregistrement = fileEnregistrement.then(() => stockage.copier(projet, new Date(), raison).then(afficherCopies)).catch(() => {});
+    return fileEnregistrement;
+  }
+
+  /** Enregistre tout de suite ce qui attend (fermeture de la page, tests). */
+  function enregistrerMaintenant() {
+    clearTimeout(minuteurSauvegarde);
+    return enregistrer(historique.projet);
+  }
+  addEventListener('pagehide', enregistrerMaintenant);
+
+  async function afficherCopies() {
+    const choix = $('#copies');
+    if (!stockage) { choix.innerHTML = '<option value="">Copies indisponibles (navigateur sans IndexedDB)</option>'; return; }
+    const copies = await stockage.copies();
+    choix.innerHTML = copies.length
+      ? copies.map(c => `<option value="${echapper(c.cle)}">${new Date(c.date).toLocaleString('fr-FR')} — ${echapper(c.titre)} (${c.chapitres} ch., ${echapper(c.raison)})</option>`).join('')
+      : '<option value="">Aucune copie pour l\'instant</option>';
+    $('#restaurer-copie').disabled = !copies.length;
+  }
+
+  $('#restaurer-copie').addEventListener('click', async () => {
+    const cle = $('#copies').value;
+    if (!cle || !stockage) return;
+    try {
+      await copieDeSecurite(historique.projet, 'avant restauration');
+      const projet = await stockage.lireCopie(cle);
+      executer(remplacerProjet(projet, 'restaurer une copie de sécurité'));
+      arreter(); t = 0; generer();
+      etatExport.textContent = 'Copie restaurée (annulable avec Ctrl + Z).';
+    } catch (e) { etatExport.textContent = `Impossible de restaurer : ${e.message}`; }
+  });
+
+  $('#exporter-bible').addEventListener('click', () => {
+    const avecSecrets = $('#bible-secrets').checked;
+    telecharger(nomFichier(historique.projet.titre + '-bible', 'md'), exporterBible(historique.projet, { avecSecrets }), 'text/markdown');
+  });
+
+  function afficherNarration() {
+    const n = historique.projet.narration;
+    const c = Projet.chapitreCourant(historique.projet);
+    $('#etat-narration').textContent = n.mode === 'serie'
+      ? `Série « ${n.serie.titre} » · chapitre ${c.numero} « ${c.titre} » (${c.statut}) · ${n.chapitres.length} chapitre(s), ${n.personnages.length} personnage(s), ${n.mysteres.length} mystère(s).`
+      : `Mode indépendant : une histoire seule (chapitre ${c.numero}).`;
+  }
+
   appliquerReglages(historique.projet.reglages);
   mettreAJourHistorique();
-  $('#tout-automatique').addEventListener('click', () => historique.executer(effacerRetouches()));
+  afficherNarration();
+  afficherCopies();
+  if (alerteDemarrage) etatExport.textContent = alerteDemarrage;
+  $('#tout-automatique').addEventListener('click', () => executer(effacerRetouches()));
   $('#export-video').addEventListener('click', exporterMp4);
   $('#annuler-export').addEventListener('click', () => { if (exportEnCours) exportEnCours.abort(); });
   $('#export-image').addEventListener('click', exporterImage);
@@ -660,10 +759,10 @@ function demarrer() {
     const entree = bibliotheque.liste.find(x => x.id === id);
     const ligne = `PERSONNAGE: ${entree.nom.toUpperCase()} | modele=${id}`;
     // Après les déclarations existantes (ou après le titre), pour rester lisible.
-    const lignes = historique.projet.scenario.split('\n');
+    const lignes = scenarioCourant().split('\n');
     const i = lignes.reduce((dernier, l, k) => (/^\s*(titre|personnage)\s*:/i.test(l) ? k : dernier), -1);
     lignes.splice(i + 1, 0, ligne);
-    historique.executer(modifierScenario(lignes.join('\n')));
+    executer(modifierScenario(lignes.join('\n')));
     arreter(); t = 0; generer();
   });
   if (Bibliotheque.dossierPossible) $('#choisir-dossier').hidden = false;
@@ -704,7 +803,7 @@ function demarrer() {
   requestAnimationFrame(boucle);
 
   // Accès pour le débogage et les tests automatisés.
-  racine.studio = { generer, jouer, arreter, sauter, historique, bibliotheque, timeline, scenes: gestionScenes, get plan() { return plan; }, get t() { return t; } };
+  racine.studio = { generer, jouer, arreter, sauter, historique, bibliotheque, executer, get stockage() { return stockage; }, copieDeSecurite, enregistrerMaintenant, afficherCopies, timeline, scenes: gestionScenes, get plan() { return plan; }, get t() { return t; } };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);

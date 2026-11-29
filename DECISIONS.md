@@ -21,6 +21,9 @@ Statuts : **VALIDÉ (utilisateur)** = choisi ou confirmé explicitement par l'ut
 | U11 | Kaito : **option A** — l'utilisateur stylise Kaito dans Blender (tête ≥ 16 %), pas d'exception ni de stylisation automatique | « Option A et lance la phase 2 » |
 | U12 | Fusion de 628d52b + passation dans `main` | « Oui fusionne dans main » |
 | U13 | Phase 2 lancée (après la phase 1) | « lance la phase 2 » |
+| U18 | Studio de séries : **Claude Code écrit** ; **un chapitre = une scène** (chaque chapitre a son scénario, une `SCÈNE` par défaut) ; série avec Alice, Bruno, Chloé ; phases N1 → N5, N6 après N1 | Réponse à l'audit : « 1. Claude Code 2. Un chapitre = Une scène 3. Elle les utilise 4. Oui » |
+| T23 | Projet v3 : la narration est dans le document ; chaque chapitre porte scénario + retouches ; accesseurs du chapitre ouvert | Une seule source de vérité, pas de copie à synchroniser |
+| T24 | Sauvegarde : IndexedDB (`courant` + copies horodatées, 30 max, une / 10 min + avant opérations risquées) ; fichier `.studio.json` = référence | Plus de place que localStorage, retour en arrière possible |
 | U17 | Kaito retiré du studio ; travail Léo/Lila abandonné ; **10 histoires** avec la troupe d'origine (Alice, Bruno, Chloé) et actions réellement jouables | « Enlève Kaito… » puis « Avec les personnages que tu avais faits au tout départ… 10 histoires… action réalisable » |
 | U16 | Kaito : poursuite de la stylisation **par script** (option A : proportions visage, mains, pieds), après explication que l'assistant n'a pas l'interface de Blender ni la sculpture | « Choix A » |
 | U15 | Visage de Kaito refait « naturel, style cartoon » ; voix d'homme | « refais le visage en le rendant naturelle dans un style cartoon, puis donne-lui une voix d'homme » |
