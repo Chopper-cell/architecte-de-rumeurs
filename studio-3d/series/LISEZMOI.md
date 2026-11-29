@@ -1,0 +1,14 @@
+# Séries du studio
+
+| Fichier | Rôle |
+|---|---|
+| `les-rumeurs-de-valbrume.studio.json` | **Projet de la série** (source de vérité) : univers, saisons, chapitres, personnages, mystères, mémoire. Ouvrir dans le studio : « Ouvrir… ». |
+| `les-rumeurs-de-valbrume.bible-auteur.md` | Bible générée depuis le projet, **avec les secrets** (version auteur, à ne pas publier). |
+
+Méthode (mission « studio de séries », partie 13) : chaque étape est proposée par Claude, validée par l'utilisateur, puis enregistrée dans le projet par les commandes du studio (données vérifiées).
+
+| Étape | État |
+|---|---|
+| 1. Univers | Validé le 2026-11-29 (2041, brume artificielle, fausses voix, aventure tout public, sans surnaturel) |
+| 2. Personnages | Proposé, en attente de validation |
+| 3. Antagoniste … 11. Mémorisation | À venir |

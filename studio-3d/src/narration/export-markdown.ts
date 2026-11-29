@@ -6,7 +6,12 @@
 import type { Projet } from '../noyau/projet.js';
 import type { Chapitre, Personnage } from './modele.js';
 
-const liste = (titre: string, items: string[]) => (items.length ? `**${titre}** : ${items.join(' ; ')}\n\n` : '');
+// Listes courtes sur une ligne, listes longues en puces (plus lisibles).
+const liste = (titre: string, items: string[]) => {
+  if (!items.length) return '';
+  if (items.every(x => x.length < 40)) return `**${titre}** : ${items.join(' ; ')}\n\n`;
+  return `**${titre}** :\n${items.map(x => `- ${x}`).join('\n')}\n\n`;
+};
 const champ = (titre: string, valeur: string) => (valeur ? `**${titre}** : ${valeur}\n\n` : '');
 const STATUTS = { idee: 'idée', brouillon: 'brouillon', pret: 'prêt', valide: 'validé' } as const;
 

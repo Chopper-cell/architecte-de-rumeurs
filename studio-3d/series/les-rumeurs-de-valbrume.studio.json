@@ -1,0 +1,270 @@
+{
+  "format": "studio-projet",
+  "version": 3,
+  "titre": "Les Rumeurs de Valbrume",
+  "reglages": {
+    "format": "9:16",
+    "voix": "navigateur",
+    "sousTitres": true,
+    "cinemascope": false,
+    "vfx": true,
+    "resolution": "720x1280"
+  },
+  "narration": {
+    "mode": "serie",
+    "univers": {
+      "nom": "Valbrume",
+      "epoque": "2041 (proche futur)",
+      "contexte": "Le monde est hyperconnecté : voix et images de synthèse sont partout, et n'importe qui peut en fabriquer. Valbrume est une « zone blanche » : ni réseau mobile ni internet rapide. On s'y informe encore de bouche à oreille, au café du Coin, au marché de la place et par L'Écho de Valbrume, la gazette locale.",
+      "geographie": "Une vallée encaissée, à 40 minutes de route de la ville de Sarlenne. La place du village (fontaine, mairie, boulangerie), la rue des Lilas, le café du Coin, la forêt communale au nord, la rivière, et les ruines du moulin Ferrand à la lisière de la forêt. Chaque soir, une brume épaisse monte et recouvre tout.",
+      "societes": [
+        "Les anciens du village : attachés aux traditions, gardiens des souvenirs (et des vieilles rancunes).",
+        "Les néo-ruraux : arrivés pour fuir la connexion permanente des villes.",
+        "Les jeunes : ils prennent le car pour le lycée de Sarlenne et rêvent de réseau."
+      ],
+      "regles": [
+        "Rien de surnaturel : chaque mystère a une explication scientifique ou humaine.",
+        "Toute technologie a un prix : autonomie, portée, bruit, traces laissées.",
+        "À Valbrume, une rumeur vaut une vérité : la réputation fait et défait les vies.",
+        "Une fausse voix ou une fausse image se fabrique en quelques minutes, mais laisse des défauts détectables (souffle, décalage, erreurs de détail).",
+        "Tout le monde se connaît : personne ne disparaît, n'arrive ou ne ment longtemps sans qu'on le remarque."
+      ],
+      "organisations": [
+        "La mairie de Valbrume (le même maire depuis 18 ans).",
+        "Le café du Coin : le lieu où tout se dit, QG de la troupe.",
+        "L'Écho de Valbrume : gazette papier hebdomadaire, 300 exemplaires, au bord de la faillite.",
+        "Helix Climat : entreprise de géo-ingénierie climatique, qui veut racheter la forêt communale.",
+        "Le comité des fêtes."
+      ],
+      "conflits": [
+        "La vente de la forêt communale à Helix Climat : vote du conseil municipal dans trois mois.",
+        "La méfiance entre anciens et néo-ruraux.",
+        "L'affaire Ferrand : un incendie jamais élucidé, une famille chassée par une rumeur."
+      ],
+      "technologies": [
+        "Drones de livraison et de surveillance (environ 25 minutes d'autonomie, bruyants, perdus dans la brume épaisse).",
+        "Imitation de voix par IA : quelques secondes d'enregistrement suffisent, mais la copie a des défauts audibles.",
+        "Capteurs atmosphériques et stations météo.",
+        "Ensemencement des nuages et contrôle de l'humidité (techniques réelles, poussées plus loin en 2041).",
+        "Réseau satellite : coûteux, presque absent de la vallée."
+      ],
+      "histoire": [
+        {
+          "date": "2021",
+          "titre": "L'incendie du moulin Ferrand",
+          "description": "Le vieux moulin de la famille Ferrand brûle une nuit d'octobre. Une rumeur accuse le fils, Lucas Ferrand. Aucune preuve, aucun procès.",
+          "consequences": [],
+          "id": "h-1"
+        },
+        {
+          "date": "2021",
+          "titre": "Le départ des Ferrand",
+          "description": "Rejetée par le village, la famille Ferrand quitte Valbrume. L'affaire est classée.",
+          "consequences": [],
+          "id": "h-2"
+        },
+        {
+          "date": "2022",
+          "titre": "La brume devient quotidienne",
+          "description": "La brume, autrefois réservée à l'automne, monte désormais chaque soir. Les anciens accusent le réchauffement climatique.",
+          "consequences": [],
+          "id": "h-3"
+        },
+        {
+          "date": "2039",
+          "titre": "La fermeture de l'école",
+          "description": "Faute d'élèves, l'école ferme ; les enfants partent en car pour Sarlenne.",
+          "consequences": [],
+          "id": "h-4"
+        },
+        {
+          "date": "2041 (printemps)",
+          "titre": "L'offre d'Helix Climat",
+          "description": "Helix Climat propose de racheter la forêt communale pour y installer « une station de recherche sur le climat ». Le conseil votera dans trois mois.",
+          "consequences": [],
+          "id": "h-5"
+        }
+      ],
+      "identite": {
+        "directionArtistique": "Cartoon chaleureux et coloré le jour ; la nuit, la brume bleu-vert dévore les décors et les silhouettes.",
+        "ambiance": "Une aventure lumineuse traversée d'inquiétude : on rit, on court, on frissonne.",
+        "universSonore": "Cloche du village, vent dans la forêt, bourdonnement lointain des drones, craquements du vieux moulin.",
+        "styleDialogue": "Répliques courtes et vives ; humour de caractère (Chloé bricole, Bruno doute, Alice fonce).",
+        "codesVisuels": [
+          "Billets anonymes pliés en triangle.",
+          "La brume bleu-vert du soir.",
+          "La lumière verte des drones d'Helix Climat."
+        ],
+        "themes": [
+          "La vérité face à la rumeur.",
+          "La technologie et la confiance.",
+          "Réparer les erreurs du passé.",
+          "L'amitié qui résiste aux secrets."
+        ],
+        "musique": "Accordéon et synthétiseurs analogiques, cordes pincées pour le suspense (musiques libres à choisir en phase N5)."
+      }
+    },
+    "serie": {
+      "titre": "Les Rumeurs de Valbrume",
+      "logline": "En 2041, dans un village coupé du réseau par une brume tenace, trois amis découvrent que les rumeurs qui divisent Valbrume sont fabriquées… et que la brume elle-même cache un secret.",
+      "saisons": [
+        {
+          "id": "s-1",
+          "numero": 1,
+          "titre": "Saison 1",
+          "theme": "",
+          "conflitCentral": "",
+          "antagoniste": null,
+          "intriguesSecondaires": [],
+          "mysteres": [],
+          "revelationsPrevues": [],
+          "climax": "",
+          "conclusion": "",
+          "ouvertureSuite": "",
+          "chapitres": [
+            "ch-1"
+          ]
+        }
+      ]
+    },
+    "personnages": [
+      {
+        "id": "alice",
+        "nom": "Alice",
+        "role": "principal",
+        "visuel": "PERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe",
+        "fiche": {
+          "identite": "",
+          "age": "",
+          "apparence": "",
+          "personnalite": "",
+          "famille": "",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [],
+          "defauts": [],
+          "peurs": [],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [],
+          "motivations": [],
+          "secrets": [],
+          "blessures": [],
+          "evolutionPrevue": ""
+        },
+        "relations": []
+      },
+      {
+        "id": "bruno",
+        "nom": "Bruno",
+        "role": "principal",
+        "visuel": "PERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate",
+        "fiche": {
+          "identite": "",
+          "age": "",
+          "apparence": "",
+          "personnalite": "",
+          "famille": "",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [],
+          "defauts": [],
+          "peurs": [],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [],
+          "motivations": [],
+          "secrets": [],
+          "blessures": [],
+          "evolutionPrevue": ""
+        },
+        "relations": []
+      },
+      {
+        "id": "chloe",
+        "nom": "Chloé",
+        "role": "principal",
+        "visuel": "PERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes",
+        "fiche": {
+          "identite": "",
+          "age": "",
+          "apparence": "",
+          "personnalite": "",
+          "famille": "",
+          "enfance": "",
+          "milieu": "",
+          "qualites": [],
+          "defauts": [],
+          "peurs": [],
+          "faiblesses": [],
+          "forces": [],
+          "objectifs": [],
+          "motivations": [],
+          "secrets": [],
+          "blessures": [],
+          "evolutionPrevue": ""
+        },
+        "relations": []
+      }
+    ],
+    "mysteres": [
+      {
+        "id": "m-1",
+        "question": "Pourquoi la brume monte-t-elle chaque soir sur Valbrume ?",
+        "introduitAu": null,
+        "indices": [],
+        "faussesPistes": [],
+        "verite": "La brume n'est pas naturelle. (Détails à fixer à l'étape 3, avec l'antagoniste.)",
+        "savent": [],
+        "niveauSpectateur": 0,
+        "resolutionPrevue": null,
+        "resoluAu": null
+      }
+    ],
+    "chapitres": [
+      {
+        "id": "ch-1",
+        "numero": 1,
+        "titre": "À écrire",
+        "saison": "s-1",
+        "statut": "idee",
+        "fiche": {
+          "objectif": "",
+          "resume": "",
+          "lienPrecedent": "",
+          "situationInitiale": "",
+          "accroche": "",
+          "evenementPrincipal": "",
+          "conflit": "",
+          "obstacles": [],
+          "evolutionPersonnages": [],
+          "informations": [],
+          "indices": [],
+          "climax": "",
+          "conclusion": "",
+          "cliffhanger": {
+            "type": "",
+            "texte": ""
+          },
+          "consequences": []
+        },
+        "sequences": [],
+        "scenario": "TITRE: Chapitre 1 (à écrire)\n\nPERSONNAGE: ALICE | couleur=#d1495b | taille=1.66 | cheveux=#3b2418 | voix=aigue | genre=femme | age=adulte | silhouette=fine | coiffure=chignon | accessoire=echarpe\nPERSONNAGE: BRUNO | couleur=#2e86ab | taille=1.82 | cheveux=#1c1c1c | voix=grave | genre=homme | age=adulte | silhouette=costaud | coiffure=courte | accessoire=cravate\nPERSONNAGE: CHLOÉ | couleur=#edae49 | taille=1.50 | cheveux=#5a2a14 | peau=#a86b43 | genre=femme | age=ado | silhouette=ronde | coiffure=couettes | accessoire=lunettes\n\nSCÈNE 1 — EXT. PLACE DU VILLAGE — NUIT\nAMBIANCE: brouillard\n",
+        "retouches": {
+          "temps": {},
+          "scenes": {}
+        },
+        "effets": [],
+        "moments": [],
+        "version": 1,
+        "valideLe": null
+      }
+    ],
+    "chapitreOuvert": "ch-1",
+    "memoire": {
+      "instantanes": []
+    }
+  },
+  "creeLe": "2026-11-29T18:00:00.000Z",
+  "modifieLe": "2026-11-29T18:00:00.000Z"
+}
