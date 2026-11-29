@@ -4,6 +4,8 @@ Logiciel web qui transforme un scénario écrit en séquences 3D jouables et exp
 
 ![Aperçu d'un plan à deux généré automatiquement](apercu.png)
 
+> Évolution prévue vers un studio d'animation 3D intelligent (import Blender, IA de mise en scène, 16:9 et 9:16, export MP4) : voir l'[étude technique et la feuille de route](docs/ETUDE-TECHNIQUE.md).
+
 ## Lancer
 
 Ouvre `studio-3d/index.html` dans un navigateur récent (Chrome, Edge, Firefox). Aucun serveur, aucune installation, aucune connexion : Three.js est fourni dans `vendor/`.
