@@ -4,6 +4,29 @@ Version 1 — novembre 2026. Ce document précède tout développement. Il ne d�
 
 ---
 
+## Décisions prises (29 novembre 2026)
+
+| Sujet | Décision | Conséquence |
+|---|---|---|
+| Machine | Lenovo Legion Y540-15IRH, Intel Core i5-9300HF (4 cœurs, 8 threads, sans puce graphique intégrée), Windows 10 (version 10.0.19045). Carte graphique NVIDIA et quantité de RAM **à confirmer** | La page `diagnostic.html` mesure la carte graphique vue par le navigateur, les encodeurs et la fluidité en 1080 × 1920 |
+| Blender | Version **5.2.3** | L'add-on cible Blender 5.2. Les tests automatiques utilisent `bpy` 5.2.3, la même version, disponible sur PyPI |
+| Priorité | **Vidéos TikTok en 9:16** | La production verticale passe avant les autres chantiers (voir la feuille de route révisée) |
+| Budget | **100 % gratuit** | Pas d'API Claude. L'IA d'interprétation repose sur les règles, plus un modèle local (Ollama) seulement si le diagnostic le permet |
+
+### Feuille de route révisée pour la priorité TikTok
+
+```text
+Phase 0  Fondations (diagnostic ✔, puis TypeScript, document de projet, commandes)
+Phase 3a TikTok d'abord : cadrage 9:16 automatique, sous-titres TikTok, export MP4 H.264 1080 × 1920
+         sur le moteur actuel (scènes générées, pas encore éditables)
+Phase 1  Pont Blender 5.2 → studio
+Phase 2  Document de scène, timeline et interface pro (le 9:16 devient éditable)
+Phase 3b Montage, transitions, corrections de cadrage par format
+Phase 4+ IA d'interprétation (règles + modèle local facultatif), interactions, séries, R&D
+```
+
+La phase 3a avance une partie de la phase 3 pour obtenir rapidement des vidéos TikTok publiables. Elle est conçue pour être reprise telle quelle par la phase 2 : le solveur de caméra 9:16 et l'export MP4 sont des modules indépendants de l'interface.
+
 ## 0. Résumé pour décider
 
 **Verdict.** Le projet est réalisable avec des outils gratuits, à une condition : construire l'« intelligence » comme un **traducteur vers un langage de mise en scène contrôlé**, et non comme une IA qui inventerait librement des animations. L'IA comprend le texte et produit une liste d'événements structurée. Un moteur déterministe exécute ensuite cette liste avec des personnages, objets et animations qui existent réellement dans la bibliothèque. C'est ce qui rend le résultat fiable, modifiable à la main et testable.
@@ -339,7 +362,7 @@ Taille relative (estimation) : S < M < L < XL.
 
 ### Phase 0 — Fondations [R] · taille M
 **Objectifs :** mesurer la machine, donner au code une structure professionnelle, sans perdre ce qui marche.
-- Page de **diagnostic** et profils de qualité.
+- Page de **diagnostic** et profils de qualité. **Fait** : `diagnostic.html` et `src/diagnostic.js`, testés (voir le README).
 - Passage en **TypeScript + Vite**, découpage en paquets (`noyau`, `scene`, `ia`, `export`, `interface`, `blender`).
 - **Schéma du document de projet** (version 1), système de **commandes** avec annulation et rétablissement.
 - Portage du prototype actuel sur cette base : mêmes fonctionnalités, mêmes tests.

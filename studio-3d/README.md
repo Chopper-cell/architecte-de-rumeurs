@@ -127,6 +127,16 @@ Avec Piper, la durée de chaque réplique s'aligne sur la durée réelle de la v
 - Sur une machine lente, l'export vidéo garde le bon rythme mais peut sauter des images. La post-production demande une carte graphique correcte : sur un ordinateur modeste, décoche « Post-production cinéma (VFX) » pour retrouver de la fluidité.
 - La post-production exige WebGL 2 ; sans lui, le studio bascule automatiquement sur le rendu standard.
 
+## Diagnostic de la machine
+
+`diagnostic.html` mesure, dans ton navigateur et sans rien envoyer sur Internet :
+- la carte graphique et WebGL 2, WebGPU ;
+- les encodeurs vidéo et audio disponibles (H.264, AAC, Opus, en matériel ou en logiciel) ;
+- les voix françaises du système ;
+- la fluidité réelle du rendu en 1080 × 1920, avec 1, 3 et 6 personnages, avec et sans post-production.
+
+Il en déduit un profil (modeste, standard ou confortable) et des réglages conseillés. Le rapport se copie ou se télécharge en JSON.
+
 ## Tests
 
 ```bash
